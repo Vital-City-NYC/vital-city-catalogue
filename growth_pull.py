@@ -109,7 +109,18 @@ _FUND_RE = re.compile(
     r"new mayor.{0,3}new moment|this is why we exist|"
     r"what people who shape cities need|best ideas need the best people", re.I)
 
+# Weekly newsletters sent on a day other than Thursday (holiday weeks), by
+# Mailchimp campaign id. Josh, Nov. 30, 2026: the Nov. 24 Thanksgiving email
+# (both of that day's sends) was that week's newsletter, sent early.
+KIND_OVERRIDES = {
+    "66893d760d": "newsletter",
+    "8c95779285": "newsletter",
+}
+
+
 def _campaign_kind(entry):
+    if entry.get("id") in KIND_OVERRIDES:
+        return KIND_OVERRIDES[entry["id"]]
     txt = " ".join([entry.get("subject") or "", entry.get("winner_subject") or ""]
                    + (entry.get("variate_subjects") or []))
     if _FUND_RE.search(txt):
