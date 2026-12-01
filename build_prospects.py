@@ -1449,6 +1449,9 @@ def main():
                 "social": sum(1 for x in press if x.get("kind") == "social"),
                 "y2026": sum(1 for x in press if (x.get("published_iso") or "").startswith(str(TODAY.year))),
                 "permonth": round(sum(1 for x in press if (x.get("published_iso") or "").startswith(str(TODAY.year))) / max(1, TODAY.month - 0.5), 1),
+                # the same two without social posts, for funder-facing counts
+                "y2026_ns": sum(1 for x in press if x.get("kind") != "social" and (x.get("published_iso") or "").startswith(str(TODAY.year))),
+                "permonth_ns": round(sum(1 for x in press if x.get("kind") != "social" and (x.get("published_iso") or "").startswith(str(TODAY.year))) / max(1, TODAY.month - 0.5), 1),
                 "by_year": [{"y": y, "n": n} for y, n in sorted(MENTIONS_ARCHIVE.items()) if y >= "2022"],
                 "by_year_asof": MENTIONS_ARCHIVE_ASOF,
                 "top": [{"outlet": TOP_OUT[k], "n": v} for k, v in p_out.most_common(30) if k in TOP_OUT][:8],

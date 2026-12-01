@@ -461,11 +461,11 @@ async function exportPptx(){
   // 4 media influence
   { const s=slide("Media influence","When New York's press corps needs intelligent, honest analysis, it comes here.");
     let y=figs(s,s._bodyY||2.3,[
-      {v:P.total||"—",k:"Press and social citations tracked",n:"Across "+(P.outlets||"—")+" outlets and platforms since "+(P.since||""),hero:true},
+      {v:(citeN(P)||"—").toLocaleString("en-US"),k:"Citations in the news and by government",n:"Across "+(P.outlets_ns||P.outlets||"—")+" outlets since "+citeSince(P),hero:true},
       {v:tile("New York Times").n||"—",k:"New York Times citations",n:"More than any other national outlet"},
-      {v:P.y2026||"—",k:"Citations in "+asof.slice(0,4),n:P.permonth?("~"+P.permonth+" a month — one every day and a half"):""}]);
-    if((P.by_year||[]).length){
-      barchart(s,L,y,5.6,2.35,"Mentions per year (hand-kept archive)",P.by_year.map(r=>r.y),P.by_year.map(r=>r.n),ORG);
+      {v:citeYr(P)||"—",k:"Citations in "+asof.slice(0,4),n:citePace(P)}]);
+    if(fullYears(P).length){
+      barchart(s,L,y,5.6,2.35,"Mentions per year (hand-kept archive)",fullYears(P).map(r=>r.y),fullYears(P).map(r=>r.n),ORG);
       TX(s,(P.top||[]).map(o=>o.outlet+"  "+o.n).join("    ·    "),{x:L+6,y:y+0.35,w:CW-6,h:0.9,fontSize:10,bold:true,color:BLK,fontFace:SANS,valign:"top",fit:"shrink"});
       (P.samples||[]).slice(0,2).forEach((x,i)=>{
         s.addShape(pptx.ShapeType.rect,{x:L+6,y:y+1.35+i*0.42,w:0.04,h:0.34,fill:{color:ORG},line:{color:ORG,width:0}});
@@ -514,7 +514,7 @@ async function exportPptx(){
   // 8 reach
   { const s=slide("Reach","Growing, in a year when publisher traffic is collapsing.");
     let y=figs(s,s._bodyY||2.2,[
-      {v:tile("Site visitors").n||"—",k:"Site visitors, last 30 days",n:tile("Site visitors").s||"",hero:true},
+      {v:tile("Visitors, Jan").n||"—",k:tile("Visitors, Jan").l||"Visitors this year",n:tile("Visitors, Jan").s||"",hero:true},
       {v:tile("Pieces published").n||"—",k:"Pieces published",n:tile("Pieces published").s||""}]);
     y=lede(s,y,"Publisher search traffic fell by a third globally last year; small publishers lost more. Vital City's weekly visitors rose instead — the archive keeps ranking because the analyses keep being the source.",{h:0.9});
     caveat(s,y,"On subscriber growth.","The 2025 signup surge is inflated by bot registrations; 2024 is the cleaner volume baseline for growth claims."); }
@@ -544,7 +544,7 @@ async function exportPptx(){
   { const s=slide("The ask","Fund the room where it is decided.");
     let y=lede(s,s._bodyY||2.2,"Vital City is built on one conviction: tough urban problems have pragmatic solutions, and the gap between the two is evidence put in the right hands. A gift here buys a specific piece of that machine.",{h:0.95});
     bullets(s,y,[
-      {b:"More original analysis.",t:"The data work is what gets cited — "+(P.total||"")+" times and counting — and it is the most expensive thing we do."},
+      {b:"More original analysis.",t:"The data work is what gets cited — "+(citeN(P)||"").toLocaleString("en-US")+" times in the news and by government, and counting — and it is the most expensive thing we do."},
       {b:"More convening.",t:"The people who decide and the people with the evidence"+(((FF.senior||{}).count)?" — starting with the "+(FF.senior||{}).count+" senior contributors —":",")+" in one room, on the record."},
       {b:"More reach into City Hall.",t:"The readers are already there; the work is getting the right piece in front of them at the right moment."},
       {b:"Capacity to answer fast.",t:"The permitting fixes ran days before City Hall's own report. That speed took standing capacity."}]);
@@ -552,7 +552,7 @@ async function exportPptx(){
   // 13 sources
   { const s=slide("Sources","Every number in this deck, and where it comes from.");
     const paras=[
-      [{text:"Every figure is computed from a primary system; none is typed in by hand. ",options:{bold:true}},{text:"Each number is read from the fundraising-prospects dataset, rebuilt from the primary systems on every nightly run and last refreshed "+asof+". Audience and engagement come from Mailchimp; website traffic from Ghost analytics; press citations from a Google News search across about 25 named outlets; giving from Donorbox; the catalogue from the Ghost publishing platform; the senior-contributor roster from vitalcitynyc.org/contributors; audience composition from the Vital City contact database."}],
+      [{text:"Every figure is computed from a primary system; none is typed in by hand. ",options:{bold:true}},{text:"Each number is read from the fundraising-prospects dataset, rebuilt from the primary systems on every nightly run and last refreshed "+asof+". Audience and engagement come from Mailchimp; website traffic from Google Analytics; press citations from a Google News search across about 25 named outlets; giving from Donorbox; the catalogue from the Ghost publishing platform; the senior-contributor roster from vitalcitynyc.org/contributors; audience composition from the Vital City contact database."}],
       [{text:"Caveats that travel with these numbers. ",options:{bold:true}},{text:"Giving is Donorbox only. The 2025 signup surge is bot-inflated; 2024 is the volume baseline. Open rates are inflated industry-wide by Apple Mail, which is why click-to-open leads. Press counts are floors, since only those outlets are watched."}],
       [{text:"Impact claims ",options:{bold:true}},{text:"are Vital City's own accounting, each carrying its source links on the impact slide. The Mamdani conversation took place while he was a candidate. Quotations are as delivered publicly or in writing."}],
       [{text:"This deck was assembled with AI assistance. ",options:{bold:true}},{text:"Every figure comes from a primary Vital City system; verify any figure before it goes to a funder."}]];
@@ -585,6 +585,13 @@ const money=n=>"$"+Number(n||0).toLocaleString();
 // quietly drift from the data the way a pasted figure does.
 let FF={}, D={};
 const tile=l=>((FF.tiles||[]).find(t=>(t.l||"").toLowerCase().startsWith(l.toLowerCase())))||{};
+// Funder-facing citation counts leave out social posts (Josh, Sept. 29, 2026).
+function citeN(P){return P.media!=null?P.media+(P.govpol||0):P.total;}
+function citeYr(P){return P.y2026_ns!=null?P.y2026_ns:P.y2026;}
+function citePace(P){const pm=P.permonth_ns!=null?P.permonth_ns:P.permonth;if(!pm)return "";const d=30.4/pm;return "About "+Math.round(pm)+" a month, "+(d<1.25?"roughly one a day":"one every "+(Math.round(d*2)/2)+" days");}
+function citeSince(P){const m=String(P.since||"").match(/^(\d{4})-(\d{2})/);if(!m)return P.since||"";return ["Jan.","Feb.","March","April","May","June","July","Aug.","Sept.","Oct.","Nov.","Dec."][+m[2]-1]+" "+m[1];}
+// The hand-kept archive stops partway through the current year; show full years only.
+function fullYears(P){const y=String(new Date().getFullYear());return (P.by_year||[]).filter(r=>r.y!==y);}
 const arow=(arr,l)=>((arr||[]).find(r=>(r.label||"").toLowerCase().startsWith(l.toLowerCase())))||{};
 
 function figs(items){
@@ -650,16 +657,16 @@ function slides(){
   S.push({eyebrow:"Media influence",html:`
     <h2>When New York's press corps needs intelligent, honest analysis, it comes here.</h2>
     ${figs([
-      {v:String(P.total||"—"),k:"Press and social citations tracked",n:"Across "+(P.outlets||"—")+" outlets and platforms since "+esc(P.since||""),hero:true},
+      {v:(citeN(P)||"—").toLocaleString("en-US"),k:"Citations in the news and by government",n:"Across "+esc(String(P.outlets_ns||P.outlets||"—"))+" outlets since "+esc(citeSince(P)),hero:true},
       {v:String(tile("New York Times").n||"—"),k:"New York Times citations",n:"More than any other national outlet"},
-      {v:String(P.y2026||"—"),k:"Citations in "+asof.slice(0,4),n:(P.permonth?("~"+P.permonth+" a month — one every day and a half"):"")}
+      {v:String(citeYr(P)||"—"),k:"Citations in "+asof.slice(0,4),n:esc(citePace(P))}
     ])}
-    ${(P.by_year||[]).length?`<h3 style="margin-top:18px">Mentions per year</h3>
-    ${(()=>{const rows=P.by_year;const mx=Math.max(...rows.map(r=>r.n),1);
+    ${fullYears(P).length?`<h3 style="margin-top:18px">Mentions per year</h3>
+    ${(()=>{const rows=fullYears(P);const mx=Math.max(...rows.map(r=>r.n),1);
       return `<div class="yrchart" style="max-width:520px">${rows.map(r=>`
         <div class="yrrow"><span class="yl">${esc(r.y)}</span>
           <span class="ytrack"><span class="yb" style="width:${Math.max(1,(r.n/mx*100)).toFixed(1)}%"></span></span>
-          <span class="ymeta"><span class="yv">${r.n}</span>${r.y==="2026"?`<span class="yn">through ${esc(P.by_year_asof||"")} in the hand-kept archive — the automated count separately finds ${esc(String(P.y2026||""))} in 2026 across its narrower set of outlets</span>`:""}</span>
+          <span class="ymeta"><span class="yv">${r.n}</span></span>
         </div>`).join("")}</div>`;})()}
     <div class="bf-cap">From the hand-maintained mentions archive (methodology constant since 2022, broader than the automated count's set of outlets). The two counting systems are shown side by side, never merged.</div>`:""}
     <div class="chips" style="margin-top:14px">${(P.top||[]).map((o,i)=>`<span class="chip${i===0?" first":""}">${esc(o.outlet)}<b>${o.n}</b></span>`).join("")}</div>
@@ -705,7 +712,7 @@ function slides(){
   S.push({eyebrow:"Reach",html:`
     <h2>Growing, in a year when publisher traffic is collapsing.</h2>
     ${figs([
-      {v:esc(tile("Site visitors").n||"—"),k:"Site visitors, last 30 days",n:esc(tile("Site visitors").s||""),hero:true},
+      {v:esc(tile("Visitors, Jan").n||"—"),k:esc(tile("Visitors, Jan").l||"Visitors this year"),n:esc(tile("Visitors, Jan").s||""),hero:true},
       {v:esc(tile("Pieces published").n||"—"),k:"Pieces published",n:esc(tile("Pieces published").s||"")}
     ])}
     <p class="lede">Publisher search traffic fell by a third globally last year; small publishers lost more. Vital City's weekly visitors rose instead — the archive keeps ranking because the analyses keep being the source.</p>
@@ -738,7 +745,7 @@ function slides(){
           ${chart(lv.pieces||[],false,r=>String(yr)===r.y?"to date":"")}</div>
       </div>`;
     })()}
-    <div class="caveat"><b>How to read these:</b> visitor counts start in 2023 because that is when analytics begin — earlier years are unmeasured, not zero, and 2026 is on pace to pass 2025 with a third of the year left. The 2025 list-size jump includes a wave of bot registrations, since cleaned; 2024 is the cleaner baseline for organic list-growth claims. The visitor and output numbers carry no such caveat.</div>`});
+    <div class="caveat"><b>How to read these:</b> visitor counts start in 2023 because that is when analytics begin — earlier years are unmeasured, not zero${(()=>{const v=lv.visitors||[];const a=v.find(r=>r.y===String(yr)),b=v.find(r=>r.y===String(yr-1));return a&&b&&a.n>b.n?`, and ${yr} has already passed ${yr-1}`:"";})()}. The 2025 list-size jump includes a wave of bot registrations, since cleaned; 2024 is the cleaner baseline for organic list-growth claims. The visitor and output numbers carry no such caveat.</div>`});
 
   S.push({eyebrow:"The products",html:`
     <h2>Formats built to get things fixed.</h2>
@@ -773,7 +780,7 @@ function slides(){
     <h2>Fund the room where it is decided.</h2>
     <p class="lede">Vital City is built on one conviction: tough urban problems have pragmatic solutions, and the gap between the two is evidence put in the right hands. A gift here buys a specific piece of that machine.</p>
     <ul class="bullets">
-      <li><b>More original analysis.</b> The data work is what gets cited — ${esc(String((FF.press||{}).total||""))} times and counting — and it is the most expensive thing we do.</li>
+      <li><b>More original analysis.</b> The data work is what gets cited — ${esc((citeN(FF.press||{})||"").toLocaleString("en-US"))} times in the news and by government, and counting — and it is the most expensive thing we do.</li>
       <li><b>More convening.</b> The people who decide and the people with the evidence${(FF.senior&&FF.senior.count)?` &mdash; starting with the ${esc(String(FF.senior.count))} senior contributors &mdash;`:","} in one room, on the record.</li>
       <li><b>More reach into City Hall.</b> The readers are already there; the work is getting the right piece in front of them at the right moment.</li>
       <li><b>Capacity to answer fast.</b> The permitting fixes ran days before City Hall's own report. That speed took standing capacity.</li>
@@ -783,7 +790,7 @@ function slides(){
   S.push({eyebrow:"Sources",html:`
     <h2>Every number in this deck, and where it comes from.</h2>
     <div class="src">
-      <p><b>Every figure is computed from a primary system; none is typed in by hand.</b> Each number is read from the fundraising-prospects dataset, rebuilt from the primary systems on every nightly run and last refreshed <b>${esc(asof)}</b>. Audience and engagement come from Mailchimp; website traffic from Ghost analytics; press citations from a Google News search across about 25 named outlets; giving from Donorbox; the catalogue from the Ghost publishing platform; the senior-contributor roster from vitalcitynyc.org/contributors; audience composition from the Vital City contact database, which fuses subscribers, contributors and contacts.</p>
+      <p><b>Every figure is computed from a primary system; none is typed in by hand.</b> Each number is read from the fundraising-prospects dataset, rebuilt from the primary systems on every nightly run and last refreshed <b>${esc(asof)}</b>. Audience and engagement come from Mailchimp; website traffic from Google Analytics; press citations from a Google News search across about 25 named outlets; giving from Donorbox; the catalogue from the Ghost publishing platform; the senior-contributor roster from vitalcitynyc.org/contributors; audience composition from the Vital City contact database, which fuses subscribers, contributors and contacts.</p>
       <p><b>Caveats that travel with these numbers.</b> Giving is Donorbox only. The 2025 signup surge is bot-inflated; 2024 is the volume baseline. Open rates are inflated industry-wide by Apple Mail, which is why click-to-open leads. Press counts are floors, since only those outlets are watched.</p>
       <p><b>Impact claims</b> are Vital City's own accounting, each carrying its source links on the impact slide. The Mamdani conversation took place while he was a candidate. Quotations are as delivered publicly or in writing.</p>
       <p><b>This deck was assembled with AI assistance.</b> Every figure comes from a primary Vital City system; verify any figure before it goes to a funder.</p>
