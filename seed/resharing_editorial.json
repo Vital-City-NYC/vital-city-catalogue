@@ -16,9 +16,13 @@
     {
      "slug": "zohran-mamdanis-real-world-constraints",
      "title": "Zohran Mamdani's Real-World Constraints"
+    },
+    {
+     "slug": "zohran-mamdanis-good-fortune",
+     "title": "How Strong Are the Winds at Mamdani's Back?"
     }
    ],
-   "also_note": "Also: Zohran Mamdani's Real-World Constraints (13,075 views)  -  the limits of mayoral power, which every January tests.",
+   "also_note": "Also: Zohran Mamdani's Real-World Constraints (13,075 views), on the limits of mayoral power, which every January tests. For the first-anniversary peg itself, Ross Barkan's How Strong Are the Winds at Mamdani's Back? argues the mayor's first year ran on luck that may not last.",
    "match": {
     "window": [
      "01-01",
@@ -463,8 +467,13 @@
     }
    ],
    "why": "Why now: the preliminary budget is the first full statement of what the mayor means to spend, and this piece says where a mayor serious about management should look for savings. Read it next to the document and it works as a checklist.",
-   "also": [],
-   "also_note": "",
+   "also": [
+    {
+     "slug": "union-contracts-mamdani-budget",
+     "title": "The Fiscal Significance of Mamdani's Union Contracts"
+    }
+   ],
+   "also_note": "Also: Tal Roded's The Fiscal Significance of Mamdani's Union Contracts. The labor deals will largely set the size of future budget gaps, so it is the piece to read against the preliminary budget's out-year numbers.",
    "match": {
     "window": [
      "01-10",
@@ -524,9 +533,13 @@
     {
      "slug": "daniel-penny-jordan-neely-and-all-of-us-in-between",
      "title": "Daniel Penny, Jordan Neely and All of Us In Between"
+    },
+    {
+     "slug": "nyc-subway-safety-data-2026",
+     "title": "How Safe Are the Subways?"
     }
    ],
-   "also_note": "Also: Fix the Subway, Not Society (1,759 views) and Daniel Penny, Jordan Neely and All of Us In Between (8,107 views)  -  the latter only when the story is specifically about bystanders and culpability.",
+   "also_note": "Also: Fix the Subway, Not Society (1,759 views) and Daniel Penny, Jordan Neely and All of Us In Between (8,107 views), the latter only when the story is specifically about bystanders and culpability. When the coverage turns to whether riding is dangerous at all, Paul Reeping's How Safe Are the Subways? puts the crime numbers in context.",
    "signals": [
     "subway",
     "platform",
