@@ -1359,10 +1359,15 @@ def main():
                             "title": x.get("title") or "", "url": x.get("url") or ""})
             seen_out.add(d0)
         if len(samples) >= 5: break
+    # Josh, Dec. 1, 2026: show 12,099 until the Ghost and Mailchimp counts are
+    # reconciled (Mailchimp says 11,511, Ghost 12,548 subscribed). Set to None
+    # to go back to Mailchimp's live count.
+    SUBSCRIBERS_OVERRIDE = 12099
+    _list_n = SUBSCRIBERS_OVERRIDE or mc.get('total_subscribers', len(sub))
     funder_facts = {
       "asof": TODAY.isoformat(),
       "tiles": [
-        {"n": f"{mc.get('total_subscribers', len(sub)):,}", "l": "Newsletter subscribers",
+        {"n": f"{_list_n:,}", "l": "Newsletter subscribers",
          "s": list_growth_txt},
         {"n": f"{len(press):,}", "l": "Press and social citations",
          "s": (f"{sum(1 for x in press if x.get('kind') == 'media'):,} in news outlets, "
@@ -1491,7 +1496,7 @@ def main():
         {"label": "Open rate", "value": f"{_avg(m26,'open_pct')}%", "note": "30-40% is 'solid' for media; inflated industry-wide by Apple Mail"},
       ],
       "audience": [
-        {"label": "Email list, full size", "value": f"{mc.get('total_subscribers', len(sub)):,}",
+        {"label": "Email list, full size", "value": f"{_list_n:,}",
          "note": list_growth_txt},
         {"label": "Nonprofit addresses", "value": f"{len(org):,}", "note": "Vera, Osborne, Arnold Ventures, CBC, Court Innovation among the densest"},
         {"label": "Staff at grantmaking foundations", "value": "Arnold Ventures, Bloomberg Philanthropies, Robin Hood, Guggenheim, Revson, Tiger, Clark, MacArthur", "note": "counts and names in the warm-doors table"},
