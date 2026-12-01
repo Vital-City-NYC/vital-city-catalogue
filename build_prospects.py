@@ -1375,7 +1375,11 @@ def main():
              "s": (f"visits up {ytd_visits_pct}% from the same dates in {TODAY.year-1}" if ytd_visits_pct is not None
                    else "unique visitors, Google Analytics")}] if ytd_users else []) + [
         {"n": f"{gt.get('visitors_30d') or 0:,}", "l": f"Site visitors, {_md(TODAY - timedelta(days=29))} to {_md(TODAY)}",
-         "s": (f"{'up' if _v30_pct >= 0 else 'down'} {abs(_v30_pct)}% on the same four weeks of {TODAY.year-1}" if _v30_pct is not None else "the last 30 days, Ghost analytics")},
+         # Compared with Ghost's own previous 30 days, as the analytics dashboard does
+         # (Dec. 1, 2026): the old line set Ghost visitors against Google's
+         # year-ago weeks, which held the November 2025 election spike.
+         "s": (lambda c, p: f"{'up' if c >= p else 'down'} {abs(round(100 * (c - p) / p))}% on the 30 days before, Ghost analytics"
+               if c and p else "the last 30 days, Ghost analytics")(gt.get("visitors_30d"), gt.get("visitors_prev_30d"))},
       ] + ([{"n": f"{_sct['impressions']:,}", "l": "Times shown in Google results, last 28 days",
              "s": f"{_sct.get('clicks') or 0:,} clicks through to the site in those 28 days"}] if _sct.get("impressions") else []) + [
         {"n": f"{len(gov)+len(edu):,}", "l": "Government + university subscribers",
