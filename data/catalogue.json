@@ -3,11 +3,11 @@
     "title": "How Safe Are the Subways?",
     "slug": "nyc-subway-safety-data-2026",
     "url": "https://www.vitalcitynyc.org/nyc-subway-safety-data-2026/",
-    "type": "data analysis",
-    "type_basis": "html:6-chart-embeds",
+    "type": "opinion/commentary",
+    "type_basis": "default",
     "published_date": "2026-11-24",
     "published_at": "2026-11-24T20:15:27.000+00:00",
-    "updated_at": "2026-11-24T20:15:27.000+00:00",
+    "updated_at": "2026-12-01T19:59:46.000+00:00",
     "primary_author": "Paul Reeping",
     "authors": [
       "Paul Reeping"
@@ -24,48 +24,15 @@
     "feature_image_alt": null,
     "feature_image_credit": "Bruce Davidson / Magnum Photos",
     "embeds": {
-      "flourish": [
-        {
-          "id": "30962508",
-          "src": "visualisation/30962508?1257272",
-          "url": "https://public.flourish.studio/visualisation/30962508/"
-        },
-        {
-          "id": "30697589",
-          "src": "visualisation/30697589?1257272",
-          "url": "https://public.flourish.studio/visualisation/30697589/"
-        },
-        {
-          "id": "30698040",
-          "src": "visualisation/30698040?1257272",
-          "url": "https://public.flourish.studio/visualisation/30698040/"
-        },
-        {
-          "id": "30962283",
-          "src": "visualisation/30962283?1257272",
-          "url": "https://public.flourish.studio/visualisation/30962283/"
-        },
-        {
-          "id": "30962015",
-          "src": "visualisation/30962015?1257272",
-          "url": "https://public.flourish.studio/visualisation/30962015/"
-        },
-        {
-          "id": "30962406",
-          "src": "visualisation/30962406?1257272",
-          "url": "https://public.flourish.studio/visualisation/30962406/"
-        }
-      ],
+      "flourish": [],
       "iframes": [],
-      "counts": {
-        "flourish": 6
-      },
-      "total": 6
+      "counts": {},
+      "total": 0
     },
     "featured": false,
-    "visibility": "public",
-    "word_count": 1004,
-    "reading_minutes": 4,
+    "visibility": "members",
+    "word_count": null,
+    "reading_minutes": 5,
     "id": "6b04afb0475a270001727350"
   },
   {
@@ -76,7 +43,7 @@
     "type_basis": "default",
     "published_date": "2026-11-23",
     "published_at": "2026-11-23T20:14:36.000+00:00",
-    "updated_at": "2026-11-23T22:40:44.000+00:00",
+    "updated_at": "2026-12-01T20:00:23.000+00:00",
     "primary_author": "Vital City",
     "authors": [
       "Vital City"
@@ -99,9 +66,9 @@
       "total": 0
     },
     "featured": false,
-    "visibility": "public",
-    "word_count": 2202,
-    "reading_minutes": 10,
+    "visibility": "members",
+    "word_count": null,
+    "reading_minutes": 11,
     "id": "6b00bb6244946000011f3710"
   },
   {
