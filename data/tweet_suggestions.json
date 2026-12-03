@@ -1,7 +1,92 @@
 {
- "generated": "2026-11-24T22:58:05+00:00",
+ "generated": "2026-12-03T15:46:17+00:00",
  "window_days": 30,
  "pieces": [
+  {
+   "slug": "housing-production-regulation-costs",
+   "title": "The Price of Bird Glass",
+   "url": "https://www.vitalcitynyc.org/housing-production-regulation-costs/",
+   "date": "2026-12-03",
+   "author": "Brad Hargreaves",
+   "handle": null,
+   "dek": "How many dead birds is an extra affordable housing unit worth?",
+   "tags": [
+    "Housing"
+   ],
+   "mode": "claude",
+   "posts": [
+    {
+     "kind": "finding",
+     "text": "Bird glass adds about $2,300 per unit at Willets Point, says Brad Hargreaves. His point is that it is one of dozens of defensible mandates that together make affordable housing cost over $800,000 a unit."
+    },
+    {
+     "kind": "argument",
+     "text": "Read Brad Hargreaves on Willets Point, bird glass and the everything-bagel problem: New York City writes hundreds of small rules and never openly weighs what each one costs in housing."
+    },
+    {
+     "kind": "hook",
+     "text": "\"How many dead birds is one additional affordable housing unit worth?\" Brad Hargreaves says the city is answering it anyway, quietly, through regulatory choices nobody debates."
+    }
+   ],
+   "attempts": 1
+  },
+  {
+   "slug": "nyc-affordable-housing-building-maintenance",
+   "title": "New York Froze the Rent, and Now It Has to Save the Buildings.",
+   "url": "https://www.vitalcitynyc.org/nyc-affordable-housing-building-maintenance/",
+   "date": "2026-12-03",
+   "author": "Michael Lappin, Lisa Chamberlain",
+   "handle": null,
+   "dek": "More than 900,000 New Yorkers in low- and moderate-income neighborhoods live in aging, unsubsidized rent-stabilized buildings. Without a plan, the rent freeze could hasten the buildings' decline.",
+   "tags": [
+    "Housing"
+   ],
+   "mode": "claude",
+   "posts": [
+    {
+     "kind": "finding",
+     "text": "Tenants cheered the rent freeze. Owners of old, almost fully stabilized buildings had no such relief, because nobody froze their costs, say Michael Lappin and Lisa Chamberlain. They want a rescue plan."
+    },
+    {
+     "kind": "argument",
+     "text": "Read Michael Lappin and Lisa Chamberlain on how New York City rescued distressed Bronx apartment buildings in the 1990s, and why Lappin says the same playbook could work after the rent freeze."
+    },
+    {
+     "kind": "hook",
+     "text": "How did New York City save its distressed rent-stabilized buildings the last time lenders pulled back? Michael Lappin and Lisa Chamberlain describe a deal in which everyone gave something."
+    }
+   ],
+   "attempts": 1
+  },
+  {
+   "slug": "nyc-public-housing-preservation-trust-explainer",
+   "title": "The New York City Public Housing Preservation Trust Explained",
+   "url": "https://www.vitalcitynyc.org/nyc-public-housing-preservation-trust-explainer/",
+   "date": "2026-12-03",
+   "author": "Nicholas Dagen Bloom",
+   "handle": null,
+   "dek": "What is the new entity and how might it help more NYCHA developments survive and thrive?",
+   "tags": [
+    "Housing",
+    "City Government"
+   ],
+   "mode": "claude",
+   "posts": [
+    {
+     "kind": "finding",
+     "text": "NYCHA can't issue private debt, but the Public Housing Preservation Trust can fund renovations by converting units to Project-Based Section 8, says Nicholas Dagen Bloom. Residents keep their rents and public management."
+    },
+    {
+     "kind": "argument",
+     "text": "Read Nicholas Dagen Bloom on the Public Housing Preservation Trust and the $607 million Nostrand Houses renovation. He argues the Trust gives New York City a public alternative for renovating NYCHA."
+    },
+    {
+     "kind": "hook",
+     "text": "How does a housing authority barred from borrowing pay for gut renovations? Nicholas Dagen Bloom explains how the Public Housing Preservation Trust turns federal Section 8 payments into bonds."
+    }
+   ],
+   "attempts": 1
+  },
   {
    "slug": "nyc-subway-safety-data-2026",
    "title": "How Safe Are the Subways?",
@@ -1173,123 +1258,6 @@
     }
    ],
    "attempts": 2
-  },
-  {
-   "slug": "postpandemic-homicide-decline-federal-funding",
-   "title": "Did Federal Local Fiscal Recovery Funding Drive America’s Postpandemic Homicide Decline?",
-   "url": "https://www.vitalcitynyc.org/postpandemic-homicide-decline-federal-funding/",
-   "date": "2026-10-28",
-   "author": "Ethan Doshi",
-   "handle": null,
-   "dek": "A close look at the evidence says it doesn't look likely.",
-   "tags": [
-    "Crime",
-    "Federal Government",
-    "Economics"
-   ],
-   "mode": "claude",
-   "posts": [
-    {
-     "kind": "finding",
-     "text": "Cities that got more federal recovery money than similar cities in their state saw no bigger drop in homicide, finds Ethan Doshi. The biggest surges, he writes, produced the biggest declines."
-    },
-    {
-     "kind": "argument",
-     "text": "Read Ethan Doshi on whether American Rescue Plan money drove the postpandemic homicide decline. He tested the theory across hundreds of cities and says the signal isn't there."
-    },
-    {
-     "kind": "hook",
-     "text": "Why did homicide fall fastest in the cities that got the most federal money? Ethan Doshi says the formula sent money to the hardest-hit places, and those places were already due to fall back."
-    }
-   ],
-   "attempts": 1
-  },
-  {
-   "slug": "malcolm-gladwell-gun-violence-review",
-   "title": "Taking Gun Violence Seriously",
-   "url": "https://www.vitalcitynyc.org/malcolm-gladwell-gun-violence-review/",
-   "date": "2026-10-28",
-   "author": "Philip J. Cook",
-   "handle": null,
-   "dek": "On Malcolm Gladwell's latest book, \"The American Way of Killing\"",
-   "tags": [
-    "Book Review",
-    "Guns",
-    "Culture"
-   ],
-   "mode": "claude",
-   "posts": [
-    {
-     "kind": "finding",
-     "text": "Philip J. Cook says Malcolm Gladwell is right that American police forces are too small, but wrong that trauma care explains the homicide numbers. Chicago shooting data shows why."
-    },
-    {
-     "kind": "argument",
-     "text": "Read Philip J. Cook, who has researched American gun violence for 50 years, on Malcolm Gladwell's \"The American Way of Killing\": what the book gets right, and where he says it misses."
-    },
-    {
-     "kind": "hook",
-     "text": "Did better trauma care keep the homicide rate from tripling? Philip J. Cook checked Gladwell's claim against Chicago shooting data and the National Crime Victimization Survey."
-    }
-   ],
-   "attempts": 1
-  },
-  {
-   "slug": "ice-enforcement-risks-public-safety",
-   "title": "How Unchecked Immigration Enforcement Risks Making U.S. Cities Less Safe",
-   "url": "https://www.vitalcitynyc.org/ice-enforcement-risks-public-safety/",
-   "date": "2026-10-27",
-   "author": "Nayna Gupta",
-   "handle": null,
-   "dek": "ICE actions are harming trust between locals and police.",
-   "tags": [
-    "Immigration",
-    "Federal Government"
-   ],
-   "mode": "claude",
-   "posts": [
-    {
-     "kind": "finding",
-     "text": "Nayna Gupta argues that no amount of effective local policing can make up for what aggressive federal immigration enforcement does to public trust in police, and so to public safety."
-    },
-    {
-     "kind": "argument",
-     "text": "Read Nayna Gupta on what happens when local police become a force multiplier for Immigration and Customs Enforcement, and what New York City and other cities can do about it."
-    },
-    {
-     "kind": "hook",
-     "text": "Does involving local police in immigration enforcement make cities safer? Nayna Gupta points to a new American Economic Review study: Hispanic victims reported fewer crimes and were more likely to become victims."
-    }
-   ],
-   "attempts": 1
-  },
-  {
-   "slug": "ice-enforcement-local-police-immigration",
-   "title": "When ICE Comes to Town: The Role of Law, Local Police and Neighbors",
-   "url": "https://www.vitalcitynyc.org/ice-enforcement-local-police-immigration/",
-   "date": "2026-10-27",
-   "author": "Vital City",
-   "handle": null,
-   "dek": "Former Homeland Security Secretary Jeh Johnson, immigration researcher Austin Kocher and Documented reporter Eileen Grench on what police should do when an immigration operation comes to a city.",
-   "tags": [
-    "Immigration"
-   ],
-   "mode": "claude",
-   "posts": [
-    {
-     "kind": "finding",
-     "text": "Former Homeland Security Secretary Jeh Johnson says local police should keep a role when federal agents work their neighborhoods. Refusing to cooperate with ICE, he argues, is counterproductive for public safety."
-    },
-    {
-     "kind": "argument",
-     "text": "Read researcher Austin Kocher on who ICE is arresting. He says all the growth in arrests since last summer came from people with no criminal charges or convictions, a gap he says the data shows against the rhetoric."
-    },
-    {
-     "kind": "hook",
-     "text": "\"When you're out on the streets, use your common sense.\" Jeh Johnson says he told ICE that as Homeland Security Secretary. Hear him, Austin Kocher and Eileen Grench on what police should do when ICE comes to a city."
-    }
-   ],
-   "attempts": 1
   }
  ]
 }
