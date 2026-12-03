@@ -104,6 +104,27 @@ for day in sorted(days):
         "impressions": int(st.get("Impression", {}).get("Counts", 0)),
         "store_page_views": int(st.get("Page view", {}).get("Counts", 0)) + int(wb.get("Page view", {}).get("Counts", 0)),
         "newsletter_signups": sig.get(day, 0)})
+# Apple keeps about five weeks of daily reports, so the early days fall out of
+# every new pull. history/app_daily.csv keeps the highest count ever seen for
+# each day (seeded Dec. 3, 2026 from the saved growth snapshots back to launch
+# day, Sept. 30), so the totals cover the app's whole life, not five weeks.
+_APP_F = ["downloads","redownloads","impressions","store_page_views","newsletter_signups"]
+_app_hist_p = DATA / "history" / "app_daily.csv"
+_app_hist = {}
+try:
+    with open(_app_hist_p, newline="") as _f:
+        for _r in csv.DictReader(_f):
+            _app_hist[_r["day"]] = {f: int(float(_r.get(f) or 0)) for f in _APP_F}
+except FileNotFoundError:
+    pass
+for _r in app_rows:
+    _h = _app_hist.setdefault(_r["day"], dict.fromkeys(_APP_F, 0))
+    for f in _APP_F:
+        _h[f] = max(_h[f], int(_r[f]))
+app_rows = [{"day": _d, **_app_hist[_d]} for _d in sorted(_app_hist)]
+(DATA / "history").mkdir(exist_ok=True)
+with open(_app_hist_p, "w", newline="") as _f:
+    _w = csv.DictWriter(_f, fieldnames=["day"] + _APP_F); _w.writeheader(); _w.writerows(app_rows)
 write("app_daily.csv", ["day","downloads","redownloads","impressions","store_page_views","newsletter_signups"], app_rows)
 app_dl = sum(r["downloads"] for r in app_rows)
 app_imp30 = sum(r["impressions"] for r in app_rows[-30:])
