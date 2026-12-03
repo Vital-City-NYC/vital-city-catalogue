@@ -1,27 +1,58 @@
 {
   "meta": {
-    "generated_at": "2026-12-03T13:11:34.483648+00:00",
+    "generated_at": "2026-12-03T22:00:53.433993+00:00",
     "site": "https://www.vitalcitynyc.org",
-    "total_posts": 1025,
-    "total_authors": 557,
+    "total_posts": 1030,
+    "total_authors": 562,
     "total_issues": 34,
     "total_topics": 240,
     "date_range": [
       "2021-09-15",
-      "2026-11-24"
+      "2026-12-03"
     ],
     "first_run": false,
-    "new_article_count": 0,
-    "new_articles": []
+    "new_article_count": 5,
+    "new_articles": [
+      {
+        "title": "New York City Needs More than a Housing Production Strategy",
+        "url": "https://www.vitalcitynyc.org/nyc-affordable-housing-preservation-strategy/",
+        "published_date": "2026-12-03",
+        "primary_author": "Alan Mallach"
+      },
+      {
+        "title": "The Developer Giveaway That Built New York City As We Know It",
+        "url": "https://www.vitalcitynyc.org/nyc-residential-building-tax-break-1920s/",
+        "published_date": "2026-12-03",
+        "primary_author": "Alex Yablon"
+      },
+      {
+        "title": "The Price of Bird Glass",
+        "url": "https://www.vitalcitynyc.org/housing-production-regulation-costs/",
+        "published_date": "2026-12-03",
+        "primary_author": "Brad Hargreaves"
+      },
+      {
+        "title": "New York Froze the Rent, and Now It Has to Save the Buildings.",
+        "url": "https://www.vitalcitynyc.org/nyc-affordable-housing-building-maintenance/",
+        "published_date": "2026-12-03",
+        "primary_author": "Michael Lappin"
+      },
+      {
+        "title": "The New York City Public Housing Preservation Trust Explained",
+        "url": "https://www.vitalcitynyc.org/nyc-public-housing-preservation-trust-explainer/",
+        "published_date": "2026-12-03",
+        "primary_author": "Nicholas Dagen Bloom"
+      }
+    ]
   },
-  "total_pieces": 1025,
+  "total_pieces": 1030,
   "by_year": {
     "2021": 1,
     "2022": 46,
     "2023": 153,
     "2024": 226,
     "2025": 304,
-    "2026": 295
+    "2026": 300
   },
   "by_month": {
     "2021-09": 1,
@@ -80,12 +111,13 @@
     "2026-08": 16,
     "2026-09": 32,
     "2026-10": 26,
-    "2026-11": 39
+    "2026-11": 39,
+    "2026-12": 5
   },
   "by_type": [
     [
       "opinion/commentary",
-      807
+      812
     ],
     [
       "q&a",
@@ -118,16 +150,16 @@
   ],
   "by_topic_top25": [
     [
+      "City Government",
+      156
+    ],
+    [
       "Crime",
       155
     ],
     [
-      "City Government",
-      155
-    ],
-    [
       "History",
-      149
+      150
     ],
     [
       "Government Operations",
@@ -138,12 +170,12 @@
       112
     ],
     [
-      "Justice",
-      84
+      "Housing",
+      88
     ],
     [
-      "Housing",
-      83
+      "Justice",
+      84
     ],
     [
       "Gun Violence",
@@ -222,15 +254,15 @@
   "by_credential_pieces": [
     [
       "Academic",
-      244
+      245
     ],
     [
       "Journalist / media",
-      136
+      138
     ],
     [
       "Other / unclassified",
-      120
+      121
     ],
     [
       "Nonprofit / advocacy",
@@ -246,7 +278,7 @@
     ],
     [
       "Think tank / research institute",
-      61
+      62
     ],
     [
       "Business / private sector",
@@ -272,11 +304,11 @@
   "by_credential_authors": [
     [
       "Academic",
-      172
+      173
     ],
     [
       "Other / unclassified",
-      126
+      127
     ],
     [
       "Nonprofit / advocacy",
@@ -284,14 +316,14 @@
     ],
     [
       "Journalist / media",
-      38
-    ],
-    [
-      "Government / public official",
-      34
+      40
     ],
     [
       "Think tank / research institute",
+      35
+    ],
+    [
+      "Government / public official",
       34
     ],
     [
@@ -320,16 +352,22 @@
     ]
   ],
   "top_topics_for_stack": [
-    "Crime",
     "City Government",
+    "Crime",
     "History",
     "Government Operations",
     "City Planning",
-    "Justice",
     "Housing",
+    "Justice",
     "Gun Violence"
   ],
   "topic_by_year": {
+    "City Government": {
+      "2023": 4,
+      "2024": 20,
+      "2025": 54,
+      "2026": 78
+    },
     "Crime": {
       "2022": 18,
       "2023": 37,
@@ -337,18 +375,12 @@
       "2025": 31,
       "2026": 31
     },
-    "City Government": {
-      "2023": 4,
-      "2024": 20,
-      "2025": 54,
-      "2026": 77
-    },
     "History": {
       "2022": 12,
       "2023": 28,
       "2024": 38,
       "2025": 52,
-      "2026": 19
+      "2026": 20
     },
     "Government Operations": {
       "2022": 1,
@@ -364,18 +396,18 @@
       "2025": 39,
       "2026": 18
     },
+    "Housing": {
+      "2023": 5,
+      "2024": 11,
+      "2025": 37,
+      "2026": 35
+    },
     "Justice": {
       "2022": 4,
       "2023": 26,
       "2024": 27,
       "2025": 13,
       "2026": 14
-    },
-    "Housing": {
-      "2023": 5,
-      "2024": 11,
-      "2025": 37,
-      "2026": 30
     },
     "Gun Violence": {
       "2022": 14,
@@ -386,17 +418,17 @@
     }
   },
   "wc_stats": {
-    "n": 988,
+    "n": 989,
     "median": 1640,
     "mean": 2174,
     "p90": 3259,
     "max": 15166,
     "p10": 951,
-    "p25": 1292,
-    "p75": 2219,
-    "p95": 5860,
-    "no_count": 37,
-    "core_1000_2499": 714,
+    "p25": 1293,
+    "p75": 2217,
+    "p95": 5858,
+    "no_count": 41,
+    "core_1000_2499": 715,
     "under_500": 43,
     "over_5000": 57
   },
@@ -411,7 +443,7 @@
     ],
     [
       "1,000-1,999",
-      571
+      572
     ],
     [
       "2,000-2,999",
@@ -468,7 +500,7 @@
       {
         "floor": 1750,
         "label": "1,750",
-        "n": 118
+        "n": 119
       },
       {
         "floor": 2000,
@@ -542,16 +574,16 @@
     },
     {
       "year": "2026",
-      "n": 260,
-      "p25": 1325,
-      "median": 1704,
-      "p75": 2395,
+      "n": 261,
+      "p25": 1331,
+      "median": 1709,
+      "p75": 2393,
       "max": 13675
     }
   ],
   "by_nauthors": {
-    "1": 869,
-    "2": 127,
+    "1": 873,
+    "2": 128,
     "3": 26,
     "4": 1,
     "8": 1,
@@ -709,34 +741,34 @@
       },
       {
         "year": "2026",
-        "weeks": 46.9,
-        "pieces": 295,
-        "outside_issues": 189,
-        "per_week_all": 6.3,
+        "weeks": 48.1,
+        "pieces": 300,
+        "outside_issues": 194,
+        "per_week_all": 6.23,
         "per_week_outside_issues": 4.03,
         "partial": true
       }
     ],
-    "total_weeks": 270.9,
-    "all_time_per_week": 3.78,
-    "all_time_per_week_outside_issues": 1.8,
+    "total_weeks": 272.1,
+    "all_time_per_week": 3.79,
+    "all_time_per_week_outside_issues": 1.81,
     "current_year": "2026",
     "current_per_week_outside_issues": 4.03,
-    "current_per_week_all": 6.3,
+    "current_per_week_all": 6.23,
     "robustness": {
       "drop_window_days": 3,
       "issue_tagged_pieces": 538,
       "published_away_from_drop": 70,
       "share_of_issue_pieces": 13.0,
       "current_year_strict": 4.03,
-      "current_year_loose": 4.31,
-      "all_time_strict": 1.8,
+      "current_year_loose": 4.3,
+      "all_time_strict": 1.81,
       "all_time_loose": 2.06,
-      "all_time_all": 3.78
+      "all_time_all": 3.79
     }
   },
   "rhythm": {
-    "n_dated": 1025,
+    "n_dated": 1030,
     "by_weekday": [
       {
         "day": "Mon",
@@ -746,17 +778,17 @@
       {
         "day": "Tue",
         "pieces": 170,
-        "share": 16.6
+        "share": 16.5
       },
       {
         "day": "Wed",
         "pieces": 497,
-        "share": 48.5
+        "share": 48.3
       },
       {
         "day": "Thu",
-        "pieces": 195,
-        "share": 19.0
+        "pieces": 200,
+        "share": 19.4
       },
       {
         "day": "Fri",
@@ -775,8 +807,8 @@
       }
     ],
     "top_day": "Wed",
-    "top_day_share": 48.5,
-    "midweek_share": 84.1,
+    "top_day_share": 48.3,
+    "midweek_share": 84.2,
     "weekend_pieces": 28,
     "by_month": [
       {
@@ -859,9 +891,9 @@
       {
         "month": "December",
         "abbr": "Dec",
-        "pieces": 62,
-        "occurrences": 5,
-        "per_occurrence": 12.4
+        "pieces": 67,
+        "occurrences": 6,
+        "per_occurrence": 11.2
       }
     ]
   }
