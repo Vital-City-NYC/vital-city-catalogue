@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T15:46:17+00:00",
+ "generated": "2026-12-04T08:54:56+00:00",
  "window_days": 30,
  "pieces": [
   {
@@ -83,6 +83,35 @@
     {
      "kind": "hook",
      "text": "How does a housing authority barred from borrowing pay for gut renovations? Nicholas Dagen Bloom explains how the Public Housing Preservation Trust turns federal Section 8 payments into bonds."
+    }
+   ],
+   "attempts": 1
+  },
+  {
+   "slug": "nyc-residential-building-tax-break-1920s",
+   "title": "The Developer Giveaway That Built New York City As We Know It",
+   "url": "https://www.vitalcitynyc.org/nyc-residential-building-tax-break-1920s/",
+   "date": "2026-12-03",
+   "author": "Alex Yablon",
+   "handle": null,
+   "dek": "Can we replicate something like it in today's political climate?",
+   "tags": [
+    "Housing",
+    "History"
+   ],
+   "mode": "claude",
+   "posts": [
+    {
+     "kind": "finding",
+     "text": "Alex Yablon argues that New York City once cut the cost of building housing, with dramatic success, and asks whether anything like it could work in today's political climate."
+    },
+    {
+     "kind": "argument",
+     "text": "Read Alex Yablon on the developer giveaway of a century ago that helped build New York City as we know it, and on whether today's lawmakers could replicate it."
+    },
+    {
+     "kind": "hook",
+     "text": "\"A century ago, the city took a crack at lowering the cost of development with dramatic success.\" Alex Yablon writes on what that program was and whether it could return."
     }
    ],
    "attempts": 1
