@@ -2837,6 +2837,19 @@ def pull_search_console():
         return {"available": False, "reason": f"Search Console configured but the pull failed: {e}", "setup": GSC_SETUP}
 
 
+def pull_ghost_subscribers():
+    """Members Ghost lists as subscribed to the newsletter: the subscriber
+    figure the dashboard and funder pages use (Josh, Dec. 8, 2026)."""
+    try:
+        q = "limit=1&filter=" + urllib.parse.quote("subscribed:true")
+        d = json.loads(http_get(f"{GHOST_ADMIN_API}/members/?{q}",
+            headers={"Authorization": f"Ghost {_ghost_admin_token()}", "Accept-Version": "v5.0"}, timeout=60))
+        return {"available": True, "subscribed": int(d["meta"]["pagination"]["total"]),
+                "as_of": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    except Exception as e:
+        return {"available": False, "reason": f"{type(e).__name__}: {e}"}
+
+
 def pull_ghost_traffic():
     """Site traffic (unique visitors, page views) from Ghost's own analytics.
 
@@ -6022,6 +6035,7 @@ def main():
         # Needs a STAFF access token; the integration key gets 403 on every
         # /stats/* endpoint (verified live). Free once the token is added.
         "ghost_traffic": pull_ghost_traffic(),
+        "ghost_subscribers": pull_ghost_subscribers(),
         "app_store": pull_app_store(signup_attr),
         # LinkedIn company-page follower count (public-page meta scrape with
         # repo-cached fallback for when LinkedIn authwalls the runner).

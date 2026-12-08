@@ -72,6 +72,8 @@ def write(name, cols, rows):
         for r in rows: w.writerow(r)
 
 mc, db, ga, gt, ap = d["mailchimp"], d["donorbox"], d["ga4"], d["ghost_traffic"], d["app_store"]
+# Newsletter subscribers come from Ghost (Josh, Dec. 8, 2026), not Mailchimp.
+gs = d.get("ghost_subscribers") or {}
 sw = mc.get("signup_windows", {}); mw = mc.get("windows", {}); dw = db.get("windows", {})
 
 # One dead source must not freeze the whole dashboard. When the Donorbox pull
@@ -137,7 +139,7 @@ k = [
  ("web_returning_pct","Google Analytics","Returning visitors, last 30 days (%); prior = all of last year", ga.get("returning",{}).get("d30",{}).get("returning_pct"), (ga.get("returning",{}).get("by_year",{}).get(str(int(asof[:4])-1)) or {}).get("returning_pct")),
  ("ghost_visitors_30","Ghost","Site visitors, last 30 days (Ghost)", gt.get("visitors_30d"), gt.get("visitors_prev_30d")),
  ("ghost_pageviews_30","Ghost","Pageviews, last 30 days (Ghost)", gt.get("pageviews_30d"), gt.get("pageviews_prev_30d")),
- ("subscribers","Mailchimp","Newsletter subscribers", mc.get("total_subscribers"), None),
+ ("subscribers","Ghost","Newsletter subscribers", gs.get("subscribed"), None),
  ("signups_ytd","Ghost","New newsletter signups through site forms, year to date", sw.get("ytd_ghost"), None),
  ("signups_30","Ghost","New newsletter signups, last 30 days", sw.get("last30_ghost"), None),
  ("unsubs_ytd","Mailchimp","Unsubscribes, year to date", sw.get("unsub_ytd"), sw.get("unsub_prior_ytd")),
@@ -371,7 +373,7 @@ write("signups_by_topic.csv", ["topic","signups","pct"], [{"topic": r["topic"], 
 # ---- Google Search, reach across platforms, reading time
 sc = d.get("search_console", {})
 write("search_queries.csv", ["query","clicks","impressions","ctr","position"], sc.get("top_queries", [])[:20])
-reach = [("Newsletter", mc.get("total_subscribers"), asof[:10])]
+reach = [("Newsletter", gs.get("subscribed"), (gs.get("as_of") or asof)[:10])]
 for key, label in (("x_profile","X"),("linkedin","LinkedIn"),("bluesky","Bluesky"),("instagram","Instagram"),("facebook","Facebook")):
     b = d.get(key, {})
     if b.get("followers"): reach.append((label, b["followers"], b.get("as_of") or asof[:10]))

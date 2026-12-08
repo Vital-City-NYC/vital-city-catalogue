@@ -492,6 +492,12 @@ def _current_funders():
             names = [re.sub(r"^the\s+", "", x.strip()) for x in re.split(r",\s*|\s+and\s+", m.group(1)) if x.strip()]
     except Exception as e:
         print(f"  WARNING: about-page fetch failed ({e}); using the cached funder list")
+    # Funders not yet named on the about page (Josh, Dec. 8, 2026). Each goes
+    # in after the name it follows on the page's order; drop it from here
+    # once the about page lists it.
+    for add, after in (("Coefficient Giving", "Arnold Ventures"),):
+        if len(names) >= 3 and add not in names:
+            names.insert(names.index(after) + 1 if after in names else len(names), add)
     if len(names) >= 3:
         cache.write_text(json.dumps({"as_of": TODAY.isoformat(), "source": "https://www.vitalcitynyc.org/about/", "names": names}, indent=1) + "\n")
         return {"names": names, "as_of": TODAY.isoformat()}
