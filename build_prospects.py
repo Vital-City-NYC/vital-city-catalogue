@@ -178,6 +178,30 @@ GRANTEES = {
 
 EVENT_CSV = ROOT / "private" / "events" / "2025-11-fundraiser.csv"
 
+
+def ghost_newsletter_subscribers(mc_n):
+    """Members Ghost lists as subscribed to the newsletter, fetched live.
+    Fails loud: no Ghost answer, or one wildly out of line with Mailchimp,
+    stops the build rather than printing a wrong number on a funder page."""
+    import time, urllib.parse
+    from growth_pull import _ghost_admin_token, GHOST_ADMIN_API, http_get
+    err = None
+    for attempt in range(3):
+        try:
+            q = "limit=1&filter=" + urllib.parse.quote("subscribed:true")
+            d = json.loads(http_get(f"{GHOST_ADMIN_API}/members/?{q}",
+                headers={"Authorization": f"Ghost {_ghost_admin_token()}", "Accept-Version": "v5.0"}, timeout=60))
+            n = int(d["meta"]["pagination"]["total"])
+            break
+        except Exception as e:
+            err = e; time.sleep(5 * (attempt + 1))
+    else:
+        raise SystemExit(f"REFUSING TO BUILD: could not read Ghost's newsletter subscriber count ({err}).")
+    if n < 5000 or (mc_n and not (0.8 * mc_n <= n <= 1.3 * mc_n)):
+        raise SystemExit(f"REFUSING TO BUILD: Ghost says {n:,} newsletter subscribers, out of line "
+                         f"with Mailchimp's {mc_n:,}. Check Ghost before publishing.")
+    return n
+
 def load_event(people):
     """The November 2025 house party — the one recorded ASK in the file.
     Matches invitees to the contact DB by email, then by normalized name."""
@@ -1359,11 +1383,10 @@ def main():
                             "title": x.get("title") or "", "url": x.get("url") or ""})
             seen_out.add(d0)
         if len(samples) >= 5: break
-    # Josh, Dec. 1, 2026: show 12,099 until the Ghost and Mailchimp counts are
-    # reconciled (Mailchimp says 11,511, Ghost 12,548 subscribed). Set to None
-    # to go back to Mailchimp's live count.
-    SUBSCRIBERS_OVERRIDE = 12099
-    _list_n = SUBSCRIBERS_OVERRIDE or mc.get('total_subscribers', len(sub))
+    # The subscriber figure is Ghost's live newsletter count (Josh, Dec. 8,
+    # 2026: "use the number of ghost newsletter subscribers ... I can't do it
+    # by hand every time"). It replaces the hand-set 12,099 of Dec. 1.
+    _list_n = ghost_newsletter_subscribers(mc.get('total_subscribers') or 0)
     funder_facts = {
       "asof": TODAY.isoformat(),
       "tiles": [
