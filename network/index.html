@@ -220,6 +220,10 @@
   .daterow input{font:inherit;font-size:12px;padding:5px 6px;border:1px solid var(--vc-black);border-radius:0;background:#fff;width:46%}
   .sub-d{font-size:10px;color:var(--vc-charcoal);margin-top:2px;white-space:nowrap}
   .rn-lapsed{color:#c8102e;font-weight:700} .rn-due{color:#b85a00;font-weight:700}
+  .renewbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0;padding:8px 10px;border:1px solid var(--vc-cloud)}
+  .renewbar .rbLabel{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
+  .renewbar input{width:3.4em;font:inherit;font-size:12px;padding:1px 3px;text-align:right}
+  .renewbar .rbN{font-weight:400;opacity:.7}
   .erate{display:block;font-size:9px;letter-spacing:.5px;color:var(--vc-green);margin-top:2px;white-space:nowrap}
 
   .layout{display:grid;grid-template-columns:260px 1fr;gap:0}
@@ -465,7 +469,7 @@
       <div class="menupanel wide" role="group" aria-label="Extra filters">
         <div class="menusec">Refine</div>
         <label class="chk" id="repeatDonorWrap" style="display:none" title="Show only donors who have given more than once (appears when the Donors filter is on)."><input type="checkbox" id="fRepeatDonor"> Repeat donors (2+ gifts)</label>
-        <label class="chk" id="renewWrap" style="display:none" title="Donors to ask to give again: more than a year since their last gift, or a year coming up within 60 days. Anyone with a monthly gift in the last 45 days is left out. Sort by 'Renewal date' to see who is next. Covers online (Donorbox) gifts only, which start Nov. 11, 2025."><input type="checkbox" id="fRenew"> Due to renew (lapsed or within 60 days)</label>
+        <label class="chk" id="renewWrap" style="display:none" title="Donors to ask to give again: more than a year since their last gift, or a year coming up within the number of days set in the Donor renewals bar (30 unless you change it). Anyone with a monthly gift in the last 45 days is left out. Sort by 'Renewal date' to see who is next. Covers online (Donorbox) gifts only, which start Nov. 11, 2025."><input type="checkbox" id="fRenew"> Due to renew (lapsed, or due within the days set in Donor renewals)</label>
         <label class="chk" title="Show only contacts you've starred. Star anyone by clicking the ☆ at the start of their row."><input type="checkbox" id="fStar"> ★ Starred</label>
         <label class="chk" title="Show only people who look like plausible individual fundraising prospects: someone with capacity (a senior private-sector role, a foundation seat, or a gift already given), a reason to care (a New York link, or they read closely), and no reason they must not be asked. Sitting public officials, role mailboxes, students and Vital City's own staff are excluded outright. This describes FIT, not wealth — it is not a wealth screen."><input type="checkbox" id="fProspect"> <span style="text-decoration:underline;text-decoration-color:var(--vc-green);text-decoration-thickness:2px;text-underline-offset:3px">Likely prospect</span><span class="tgcount" id="prosCount"></span></label>
         <label class="chk" title="Narrows Likely prospect to people who have never given — the ones to work. Appears alongside it."><input type="checkbox" id="fProspectNew"> &nbsp;&nbsp;↳ not yet donors</label>
@@ -573,6 +577,12 @@
             </div>
           </div>
         </div>
+      </div>
+      <div class="renewbar" id="renewBar" title="These three buttons always cover every donor on file, whatever filters are on above. Online (Donorbox) gifts only, back to Nov. 11, 2025.">
+        <span class="rbLabel">Donor renewals</span>
+        <button class="btn" id="rbAll" title="Download a spreadsheet of every donor: first gift, last gift, every gift with its date and amount, total, renew-by date and status.">Download all donors (CSV)</button>
+        <button class="btn" id="rbDue" title="Copy the emails of donors whose year since their last gift runs out within the number of days in the box. Monthly givers are left out.">Copy emails: renew in next <input type="number" id="rbDays" value="30" min="1" max="365" aria-label="Days ahead"> days <span class="rbN" id="rbDueN"></span></button>
+        <button class="btn" id="rbLapsed" title="Copy the emails of donors whose last gift is more than a year old. Monthly givers are left out.">Copy emails: lapsed <span class="rbN" id="rbLapsedN"></span></button>
       </div>
       <div class="tablewrap">
         <table class="people">
@@ -868,7 +878,7 @@ async function unlock(fromStore){
   }
   try{
     PEOPLE=await decryptBlob(pass,blob);
-    annotateGiving(PEOPLE);
+    annotateGiving(PEOPLE); setTimeout(updateRenewBar,0);
   }catch(e){
     if(fromStore) clearPass();   // genuinely wrong/rotated passphrase — clear it
     $("#err").textContent="Wrong passphrase, or data unavailable.";
@@ -1047,6 +1057,12 @@ function init(){
   ["#q","#dFrom","#dTo"].forEach(s=>$(s).addEventListener("input",renderSoon));
   $("#fRepeatDonor").addEventListener("change",render);
   $("#fRenew").addEventListener("change",render);
+  $("#rbAll").addEventListener("click",exportDonorsCSV);
+  $("#rbDue").addEventListener("click",e=>{ if(e.target.id==="rbDays") return; updateRenewBar();
+    copyList(emailsOf(allDonors().filter(p=>p.dstat==="due")),"renewing in "+renewDays()+" days"); });
+  $("#rbLapsed").addEventListener("click",()=>{ updateRenewBar(); copyList(emailsOf(allDonors().filter(p=>p.dstat==="lapsed")),"lapsed donor"); });
+  $("#rbDays").addEventListener("input",()=>{ updateRenewBar(); render(); });
+  $("#rbDays").addEventListener("keydown",e=>{ if(e.key===" "||e.key==="Enter") e.stopPropagation(); });
   $("#fStar").addEventListener("change",render);
   $("#fWiki").addEventListener("change",render);
   $("#fProspect").addEventListener("change",render);
@@ -1581,8 +1597,9 @@ function openDetail(key){
 function plusYear(iso){ const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||""); if(!m) return "";
   const y=+m[1]+1, mo=m[2], d=(m[2]==="02"&&m[3]==="29")?"28":m[3]; return `${y}-${mo}-${d}`; }
 function isoDay(dt){ return new Date(dt.getTime()-dt.getTimezoneOffset()*6e4).toISOString().slice(0,10); }
+function renewDays(){ const v=parseInt(($("#rbDays")||{}).value,10); return v>0&&v<=365?v:30; }
 function annotateGiving(list){
-  const now=new Date(), today=isoDay(now), soon=isoDay(new Date(now.getTime()+60*864e5)),
+  const now=new Date(), today=isoDay(now), soon=isoDay(new Date(now.getTime()+renewDays()*864e5)),
         cut=isoDay(new Date(now.getTime()-45*864e5));
   for(const p of list){
     const g=(p.dgifts||[]).filter(x=>x&&x[0]);
@@ -1593,6 +1610,37 @@ function annotateGiving(list){
   }
 }
 const RENEW_LABEL={monthly:"Gives monthly",lapsed:"Lapsed",due:"Due soon",current:"Current"};
+// Every donor, ignoring the page's filters, minus deleted rows.
+function allDonors(){ return PEOPLE.filter(p=>p.don); }
+function emailsOf(list){ return [...new Set(list.map(p=>p.e).filter(Boolean))]; }
+function updateRenewBar(){
+  annotateGiving(PEOPLE);
+  const d=emailsOf(allDonors().filter(p=>p.dstat==="due")), l=emailsOf(allDonors().filter(p=>p.dstat==="lapsed"));
+  $("#rbDueN").textContent="("+d.length+")"; $("#rbLapsedN").textContent="("+l.length+")";
+}
+function copyList(emails,what,btn){
+  if(!emails.length){ toast("No "+what+" right now"); return; }
+  navigator.clipboard.writeText(emails.join(", ")).then(()=>toast(`Copied ${emails.length} ${what} email${emails.length===1?"":"s"}`))
+    .catch(()=>toast("Copy failed"));
+}
+function exportDonorsCSV(){
+  annotateGiving(PEOPLE);
+  const money=v=>(+v||0).toFixed(2);
+  const cols=["first_name","last_name","name","email","institution","first_gift_date","first_gift_amount","last_gift_date",
+    "last_gift_amount","total_given","number_of_gifts","renew_by","renewal_status","gives_monthly","every_gift"];
+  const rows=allDonors().slice().sort((a,b)=>(a.dren||"9").localeCompare(b.dren||"9"));
+  const lines=[cols.join(",")];
+  rows.forEach(p=>{
+    const g=(p.dgifts||[]).filter(x=>x&&x[0]); const lastAmt=g.length?g[g.length-1][1]:"";
+    lines.push([firstName(p),lastName(p),p.n,p.e||"",p.inst||"",p.dfirst||"",p.dfirst?money(p.dfamt):"",p.dlast||"",
+      lastAmt===""?"":money(lastAmt),money(p.damt),p.dcnt||0,p.dren||"",RENEW_LABEL[p.dstat]||"",p.dmonthly?"yes":"no",
+      g.map(x=>x[0]+" $"+money(x[1])+(x[3]?" monthly":"")).join("; ")].map(csvCell).join(","));
+  });
+  const blob=new Blob([lines.join("\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="vital-city-donors-"+isoDay(new Date())+".csv";document.body.appendChild(a);a.click();a.remove();
+  toast(`Downloaded ${rows.length} donors`);
+}
 function apShort(d){ const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||""); if(!m) return esc(d||"");
   const M=["Jan.","Feb.","March","April","May","June","July","Aug.","Sept.","Oct.","Nov.","Dec."]; return `${M[+m[2]-1]} ${+m[3]}, ${m[1]}`; }
 async function fillToolkitLinks(p, key, row, sec){
@@ -1827,7 +1875,7 @@ function describeFilters(){
   if(reviewMode==="guessed") parts.push("<b>needs review:</b> guessed names");
   if(reviewMode==="noinst") parts.push("<b>needs review:</b> missing institution");
   if($("#fRepeatDonor").checked) parts.push("repeat donors (2+ gifts)");
-  if($("#fRenew").checked) parts.push("<b>due to renew</b> (lapsed or within 60 days)");
+  if($("#fRenew").checked) parts.push("<b>due to renew</b> (lapsed or within "+renewDays()+" days)");
   if($("#fStar").checked) parts.push("<b>★ starred</b>");
   if($("#fWiki").checked) parts.push("<b>notable</b> (Wikipedia)");
   if($("#fProspectNew").checked) parts.push("<b>likely prospects who have not given</b>");
