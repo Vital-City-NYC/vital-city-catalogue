@@ -66,6 +66,44 @@ yn = lambda v: "yes" if v else "no"
 j = lambda v: "; ".join(v) if isinstance(v, list) else (v or "")
 MAILBOX = {1: "scanner", 2: "role mailbox"}
 
+
+# ---- Giving renewals. Vital City has no formal membership; a gift "lapses" a
+# year after the donor's most recent gift, whether or not they set up recurring
+# giving. Someone with a monthly gift in the last 45 days counts as current.
+def _plus_year(iso):
+    try:
+        d = datetime.date.fromisoformat(iso[:10])
+    except ValueError:
+        return ""
+    try:
+        return d.replace(year=d.year + 1).isoformat()
+    except ValueError:                      # Feb. 29
+        return d.replace(year=d.year + 1, day=28).isoformat()
+
+
+def _gifts(p):
+    return [g for g in (p.get("dgifts") or []) if g and g[0]]
+
+
+def _monthly_now(p):
+    cut = (datetime.date.today() - datetime.timedelta(days=45)).isoformat()
+    return any(g[3] and g[0] >= cut for g in _gifts(p))
+
+
+def renewal_status(p):
+    if not p.get("don") or not p.get("dlast"):
+        return ""
+    if _monthly_now(p):
+        return "current (gives monthly)"
+    due = _plus_year(p["dlast"])
+    today = datetime.date.today().isoformat()
+    soon = (datetime.date.today() + datetime.timedelta(days=60)).isoformat()
+    if due < today:
+        return "lapsed"
+    if due <= soon:
+        return "due within 60 days"
+    return "current"
+
 COLS = [
  ("first_name", lambda p: p.get("fn") or parts(p.get("n"))[0]),
  ("last_name",  lambda p: p.get("ln") or parts(p.get("n"))[1]),
@@ -121,6 +159,15 @@ COLS = [
  ("starred", lambda p: yn(p.get("star"))),
  ("sources", lambda p: j(p.get("src"))),
  ("notes", lambda p: p.get("note", "")),
+ # giving history and renewals (added Dec. 2026; at the end so existing column letters don't move)
+ ("first_donation", lambda p: (_gifts(p)[0][0] if _gifts(p) else "")),
+ ("first_donation_amount", lambda p: (_gifts(p)[0][1] if _gifts(p) else "")),
+ ("first_donation_campaign", lambda p: (_gifts(p)[0][2] if _gifts(p) else "")),
+ ("donation_anniversary", lambda p: (_gifts(p)[0][0][5:] if _gifts(p) else "")),
+ ("renew_by", lambda p: _plus_year(p["dlast"]) if p.get("don") and p.get("dlast") else ""),
+ ("renewal_status", renewal_status),
+ ("monthly_giver", lambda p: yn(_monthly_now(p)) if p.get("don") else ""),
+ ("all_donations", lambda p: "; ".join(f"{g[0]} ${g[1]:,.2f}" + (" monthly" if g[3] else "") for g in _gifts(p))),
 ]
 
 def rows_for(people):

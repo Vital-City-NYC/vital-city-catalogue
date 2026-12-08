@@ -2,6 +2,8 @@
 """Pull donations from the Donorbox API and aggregate them per donor into
 private/donors_source.csv — the exact shape build_network expects:
   First Name, Last Name, Email, Summed Donation Amount, Donations Count, Last Donation at
+plus a Gifts column: JSON list of [date, amount, campaign name, recurring 0/1],
+oldest first, one entry per paid gift.
 
 Replaces the manual Donorbox CSV export. Auth = account email + API key via HTTP
 Basic (Donorbox also requires a User-Agent header).
@@ -55,13 +57,18 @@ def main():
                 amt = 0.0
             date = (d.get("donation_date") or "")[:10]   # YYYY-MM-DD
             a = agg.setdefault(key, {"first": "", "last": "", "email": email, "amount": 0.0,
-                                     "count": 0, "ldate": "", "d7": 0.0, "d7c": 0, "d30": 0.0, "d30c": 0})
+                                     "count": 0, "ldate": "", "d7": 0.0, "d7c": 0, "d30": 0.0, "d30c": 0,
+                                     "gifts": []})
             a["amount"] += amt
             a["count"] += 1
             if not a["first"]: a["first"] = (don.get("first_name") or "").strip()
             if not a["last"]: a["last"] = (don.get("last_name") or "").strip()
             if not a["email"] and email: a["email"] = email
             if date > a["ldate"]: a["ldate"] = date
+            # every gift, so the contacts tool can show first gift, anniversary
+            # and when a year has passed since the last one
+            camp = ((d.get("campaign") or {}).get("name") or "").strip()
+            a["gifts"].append([date, round(amt, 2), camp, 1 if d.get("recurring") else 0])
             if date >= cut30:
                 a["d30"] += amt; a["d30c"] += 1
                 if date >= cut7:
@@ -75,7 +82,7 @@ def main():
         w = csv.writer(f)
         w.writerow(["First Name", "Last Name", "Email", "Summed Donation Amount",
                     "Donations Count", "Last Donation at",
-                    "Amount 7d", "Count 7d", "Amount 30d", "Count 30d"])
+                    "Amount 7d", "Count 7d", "Amount 30d", "Count 30d", "Gifts"])
         for a in agg.values():
             # build expects "Last Donation at" as M/D/YYYY
             last = ""
@@ -84,7 +91,8 @@ def main():
                 last = f"{int(m)}/{int(dd)}/{y}"
             w.writerow([a["first"], a["last"], a["email"], round(a["amount"], 2),
                         a["count"], last, round(a["d7"], 2), a["d7c"],
-                        round(a["d30"], 2), a["d30c"]])
+                        round(a["d30"], 2), a["d30c"],
+                        json.dumps(sorted(a["gifts"]), ensure_ascii=False, separators=(",", ":"))])
     raised = sum(a["amount"] for a in agg.values())
     print(f"wrote {len(agg)} donors (${raised:,.0f} from {total} paid donations) -> {out.name}",
           file=sys.stderr)

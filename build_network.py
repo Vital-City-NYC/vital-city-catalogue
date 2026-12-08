@@ -778,6 +778,7 @@ def fold(q, p):
     if p.get("aname") and not q.get("aname"): q["aname"] = p["aname"]
     if p["since"] and (not q["since"] or p["since"] < q["since"]): q["since"] = p["since"]
     if p["dlast"] > q["dlast"]: q["dlast"] = p["dlast"]
+    if p.get("dgifts"): q["dgifts"] = sorted(q.get("dgifts", []) + p["dgifts"])
     if q["ns"] == "guess" and p["ns"] == "given": q["n"], q["ns"] = p["n"], "given"
     # Flags set by hand in name_overrides.csv must survive a merge. Losing excl
     # would put a sitting official back on the prospect lists; losing frreview
@@ -1069,6 +1070,12 @@ def main():
                     iso = f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}"
                     if iso > p["dlast"]:
                         p["dlast"] = iso
+                # every gift: [date, amount, campaign, recurring 0/1], for first
+                # gift, anniversary and renewal on the contact card
+                try: gl = json.loads(row.get("Gifts") or "[]")
+                except ValueError: gl = []
+                if gl:
+                    p["dgifts"] = sorted(p.get("dgifts", []) + [g for g in gl if g and g[0]])
                 if "donor" not in p["src"]:
                     p["src"].append("donor")
                 index(p)

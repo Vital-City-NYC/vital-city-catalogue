@@ -219,6 +219,7 @@
   .daterow{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--vc-charcoal)}
   .daterow input{font:inherit;font-size:12px;padding:5px 6px;border:1px solid var(--vc-black);border-radius:0;background:#fff;width:46%}
   .sub-d{font-size:10px;color:var(--vc-charcoal);margin-top:2px;white-space:nowrap}
+  .rn-lapsed{color:#c8102e;font-weight:700} .rn-due{color:#b85a00;font-weight:700}
   .erate{display:block;font-size:9px;letter-spacing:.5px;color:var(--vc-green);margin-top:2px;white-space:nowrap}
 
   .layout{display:grid;grid-template-columns:260px 1fr;gap:0}
@@ -464,6 +465,7 @@
       <div class="menupanel wide" role="group" aria-label="Extra filters">
         <div class="menusec">Refine</div>
         <label class="chk" id="repeatDonorWrap" style="display:none" title="Show only donors who have given more than once (appears when the Donors filter is on)."><input type="checkbox" id="fRepeatDonor"> Repeat donors (2+ gifts)</label>
+        <label class="chk" id="renewWrap" style="display:none" title="Donors to ask to give again: more than a year since their last gift, or a year coming up within 60 days. Anyone with a monthly gift in the last 45 days is left out. Sort by 'Renewal date' to see who is next. Covers online (Donorbox) gifts only, which start Nov. 11, 2025."><input type="checkbox" id="fRenew"> Due to renew (lapsed or within 60 days)</label>
         <label class="chk" title="Show only contacts you've starred. Star anyone by clicking the ☆ at the start of their row."><input type="checkbox" id="fStar"> ★ Starred</label>
         <label class="chk" title="Show only people who look like plausible individual fundraising prospects: someone with capacity (a senior private-sector role, a foundation seat, or a gift already given), a reason to care (a New York link, or they read closely), and no reason they must not be asked. Sitting public officials, role mailboxes, students and Vital City's own staff are excluded outright. This describes FIT, not wealth — it is not a wealth screen."><input type="checkbox" id="fProspect"> <span style="text-decoration:underline;text-decoration-color:var(--vc-green);text-decoration-thickness:2px;text-underline-offset:3px">Likely prospect</span><span class="tgcount" id="prosCount"></span></label>
         <label class="chk" title="Narrows Likely prospect to people who have never given — the ones to work. Appears alongside it."><input type="checkbox" id="fProspectNew"> &nbsp;&nbsp;↳ not yet donors</label>
@@ -541,6 +543,8 @@
               <option value="notable:-1" title="Floats notable people (apparent Wikipedia profile) to the top, most-engaged first, then everyone else. Pairs well with the Subscribers filter to see your highest-profile active readers.">Most notable</option>
               <option value="damt:-1">Donation size</option>
               <option value="dlast:-1">Recently donated</option>
+              <option value="dren:1" title="Donors whose year since their last gift ran out longest ago come first, then the ones coming due. Pair with the Donors filter.">Renewal date (earliest first)</option>
+              <option value="dfirst:1" title="Earliest first gift first. Online (Donorbox) gifts start Nov. 11, 2025.">First gift (earliest first)</option>
             </select>
           </label>
           <!-- Everything that acts on the list as currently filtered. -->
@@ -864,6 +868,7 @@ async function unlock(fromStore){
   }
   try{
     PEOPLE=await decryptBlob(pass,blob);
+    annotateGiving(PEOPLE);
   }catch(e){
     if(fromStore) clearPass();   // genuinely wrong/rotated passphrase — clear it
     $("#err").textContent="Wrong passphrase, or data unavailable.";
@@ -976,7 +981,7 @@ function initMenus(){
 // you and a silently-filtered list, so it has to be exact.
 function activeFilterCount(){
   let n=0;
-  ["#fRepeatDonor","#fStar","#fWiki","#fMultiSub","#fNoEmail","#fUnsub","#fProspect","#fProspectNew"].forEach(s=>{ if($(s).checked) n++; });
+  ["#fRepeatDonor","#fRenew","#fStar","#fWiki","#fMultiSub","#fNoEmail","#fUnsub","#fProspect","#fProspectNew"].forEach(s=>{ if($(s).checked) n++; });
   if($("#fName").value!=="any") n++;
   if($("#fEngagement").value!=="any") n++;
   if($("#fHouse").value!=="any") n++;
@@ -1041,6 +1046,7 @@ function init(){
   const renderSoon=debounce(render,180);
   ["#q","#dFrom","#dTo"].forEach(s=>$(s).addEventListener("input",renderSoon));
   $("#fRepeatDonor").addEventListener("change",render);
+  $("#fRenew").addEventListener("change",render);
   $("#fStar").addEventListener("change",render);
   $("#fWiki").addEventListener("change",render);
   $("#fProspect").addEventListener("change",render);
@@ -1231,6 +1237,8 @@ function syncToggles(){
   const showDon=want.don===1;
   $("#repeatDonorWrap").style.display=showDon?"flex":"none";   // stacked in the Filters panel now, not inline
   if(!showDon) $("#fRepeatDonor").checked=false;
+  $("#renewWrap").style.display=showDon?"flex":"none";
+  if(!showDon) $("#fRenew").checked=false;
 }
 function setSort(k){ if(k==="mem"){sortKey="eng";sortDir=-1;} else if(k==="don"){sortKey="damt";sortDir=-1;} else if(k==="auth"){sortKey="alast";sortDir=-1;} else if(k==="press"){sortKey="last";sortDir=1;} else {sortKey="arts";sortDir=-1;} }
 // Chip: cycle off -> include -> exclude -> off (lets you ask e.g. donors who are NOT subscribers).
@@ -1307,6 +1315,7 @@ function filtered(){
     if(want.press===1&&!p.press)return false;
     if(want.press===-1&&p.press)return false;
     if($("#fRepeatDonor").checked && !((p.dcnt||0)>1)) return false;
+    if($("#fRenew").checked && !(p.dstat==="lapsed"||p.dstat==="due")) return false;
     if($("#fStar").checked && !p.star) return false;
     if($("#fWiki").checked && !p.wiki) return false;
     // "Likely prospect" is computed in the pipeline (build_network.py) so this
@@ -1528,7 +1537,20 @@ function openDetail(key){
        ${M(p.dcnt||0,"Gifts",p.dcnt)}
        ${M(p.dlast?esc(p.dlast).slice(0,7):"—","Last gift",p.dlast)}
        ${M(p.dcnt>1?"Repeat":"First-time","Status",1)}
-     </div>`:"";
+     </div>
+     <div class="dtMetrics" style="margin-top:8px">
+       ${M(p.dfirst?apShort(p.dfirst).replace(/, \d{4}$/,"")+" '"+p.dfirst.slice(2,4):"—","First gift",p.dfirst)}
+       ${M(p.dfirst?"$"+Math.round(p.dfamt).toLocaleString():"—","First amount",p.dfirst)}
+       ${M(p.dren?apShort(p.dren).replace(/, \d{4}$/,"")+" '"+p.dren.slice(2,4):"—","Renew by",p.dren)}
+       ${M(`<span class="rn-${p.dstat}">${RENEW_LABEL[p.dstat]||"—"}</span>`,"Renewal",p.dstat)}
+     </div>
+     ${row("Anniversary",p.dfirst?apShort(p.dfirst).replace(/, \d{4}$/,"")+" (first gave "+apShort(p.dfirst)+")":"")}
+     ${row("Gifts",(p.dgifts||[]).filter(g=>g&&g[0]).slice().reverse().map(g=>
+        `${apShort(g[0])} &middot; $${(+g[1]).toLocaleString(undefined,{minimumFractionDigits:g[1]%1?2:0,maximumFractionDigits:2})}`
+        +(g[3]?' &middot; monthly':'')+(g[2]?` <span class="muted">&middot; ${esc(g[2])}</span>`:"")).join("<br>"))}
+     <div class="dtCav">Renew by is one year after the most recent gift. Vital City has no formal
+       membership, so this marks when it's reasonable to ask again, recurring donor or not.
+       Online (Donorbox) gifts only, back to Nov. 11, 2025; checks, wires and donor-advised fund gifts aren't here.</div>`:"";
 
   $("#dtBody").innerHTML=
     sec("Contact", row("Emails",emails||'<span class="muted">none on file</span>')
@@ -1553,6 +1575,24 @@ function openDetail(key){
 // "Across the toolkit": what the other tools know about this person, from
 // data/links.enc (built nightly by build_links.py, after every tool). Each
 // line links to the tool it comes from. Nothing shows when there's nothing.
+// Giving renewals. Vital City has no formal membership, so a gift "lapses" one
+// year after the donor's most recent gift, recurring or not. Someone with a
+// monthly gift in the last 45 days counts as current.
+function plusYear(iso){ const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||""); if(!m) return "";
+  const y=+m[1]+1, mo=m[2], d=(m[2]==="02"&&m[3]==="29")?"28":m[3]; return `${y}-${mo}-${d}`; }
+function isoDay(dt){ return new Date(dt.getTime()-dt.getTimezoneOffset()*6e4).toISOString().slice(0,10); }
+function annotateGiving(list){
+  const now=new Date(), today=isoDay(now), soon=isoDay(new Date(now.getTime()+60*864e5)),
+        cut=isoDay(new Date(now.getTime()-45*864e5));
+  for(const p of list){
+    const g=(p.dgifts||[]).filter(x=>x&&x[0]);
+    p.dfirst=g.length?g[0][0]:""; p.dfamt=g.length?g[0][1]:0;
+    p.dmonthly=g.some(x=>x[3]&&x[0]>=cut)?1:0;
+    p.dren=(p.don&&p.dlast)?plusYear(p.dlast):"";
+    p.dstat=!p.dren?"":p.dmonthly?"monthly":p.dren<today?"lapsed":p.dren<=soon?"due":"current";
+  }
+}
+const RENEW_LABEL={monthly:"Gives monthly",lapsed:"Lapsed",due:"Due soon",current:"Current"};
 function apShort(d){ const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||""); if(!m) return esc(d||"");
   const M=["Jan.","Feb.","March","April","May","June","July","Aug.","Sept.","Oct.","Nov.","Dec."]; return `${M[+m[2]-1]} ${+m[3]}, ${m[1]}`; }
 async function fillToolkitLinks(p, key, row, sec){
@@ -1697,7 +1737,9 @@ function cardText(p){
     ["Subscribed",p.since||""],["Unsubscribed",p.udate||""],
     ["House parties",(p.hp||[]).map(h=>h.label+" — "+h.status+(h.raw&&h.raw!==h.status?" ("+h.raw+")":"")).join("; ")]]);
   if(p.don) S("Giving",[["Lifetime","$"+Math.round(p.damt||0).toLocaleString()],["Gifts",String(p.dcnt||0)],
-    ["Last gift",p.dlast?p.dlast.slice(0,10):"—"],["Status",p.dcnt>1?"Repeat":"First-time"]]);
+    ["Last gift",p.dlast?p.dlast.slice(0,10):"—"],["Status",p.dcnt>1?"Repeat":"First-time"],
+    ["First gift",p.dfirst?p.dfirst+" ($"+Math.round(p.dfamt).toLocaleString()+")":""],
+    ["Renew by",p.dren||""],["Renewal",RENEW_LABEL[p.dstat]||""]]);
   if(p.auth) S("Contributions",[["Pieces written",String(p.arts||0)],["Byline",p.aname||""]]);
   if(p.note) S("Notes",[["Note",p.note]]);
   S("Provenance",[["Sources",(p.src||[]).join(", ")],["Name",p.ns==="given"?"Confirmed by a person":"Inferred from the email address"]]);
@@ -1785,6 +1827,7 @@ function describeFilters(){
   if(reviewMode==="guessed") parts.push("<b>needs review:</b> guessed names");
   if(reviewMode==="noinst") parts.push("<b>needs review:</b> missing institution");
   if($("#fRepeatDonor").checked) parts.push("repeat donors (2+ gifts)");
+  if($("#fRenew").checked) parts.push("<b>due to renew</b> (lapsed or within 60 days)");
   if($("#fStar").checked) parts.push("<b>★ starred</b>");
   if($("#fWiki").checked) parts.push("<b>notable</b> (Wikipedia)");
   if($("#fProspectNew").checked) parts.push("<b>likely prospects who have not given</b>");
@@ -1833,7 +1876,7 @@ function describeFilters(){
 const VKEY="vc_views";
 function loadViews(){ try{return JSON.parse(localStorage.getItem(VKEY)||"[]");}catch(e){return [];} }
 function currentState(){ return {want:Object.assign({},want), cats:[...selectedCats], q:$("#q").value,
-  dFrom:$("#dFrom").value, dTo:$("#dTo").value, repeat:$("#fRepeatDonor").checked, star:$("#fStar").checked,
+  dFrom:$("#dFrom").value, dTo:$("#dTo").value, repeat:$("#fRepeatDonor").checked, renew:$("#fRenew").checked, star:$("#fStar").checked,
   wiki:$("#fWiki").checked, prospect:$("#fProspect").checked, prospectNew:$("#fProspectNew").checked, multisub:$("#fMultiSub").checked, noEmail:$("#fNoEmail").checked, unsub:$("#fUnsub").checked, onlyUnsub:onlyUnsub, name:$("#fName").value, engagement:$("#fEngagement").value, house:$("#fHouse").value, sortKey:sortKey, sortDir:sortDir}; }
 function applyState(s){
   want=Object.assign({mem:0,don:0,auth:0,press:0}, s.want||{});
@@ -1847,7 +1890,7 @@ function applyState(s){
   const _nm=s.name&&s.name!=="any" ? s.name : (s.noName ? "needs_work" : "any");
   $("#fName").value=_nm; $("#fEngagement").value=s.engagement||"any"; $("#fHouse").value=s.house||"any";
   if(s.sortKey){ sortKey=s.sortKey; sortDir=s.sortDir||1; }
-  syncToggles(); $("#fRepeatDonor").checked=!!s.repeat;
+  syncToggles(); $("#fRepeatDonor").checked=!!s.repeat; $("#fRenew").checked=!!s.renew;
   document.querySelectorAll(".facet").forEach(l=>{const on=selectedCats.has(l.dataset.cat);l.classList.toggle("on",on);const cb=l.querySelector("input");if(cb)cb.checked=on;});
   render();
 }
@@ -2025,9 +2068,9 @@ function copyEmails(){
 function csvCell(v){v=v==null?"":String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
 function exportCSV(){
   const rows=sortRows(filtered());
-  const cols=["first_name","last_name","name","email","institution","role","types","specialties","subscriber","subscribed_since","author","articles","press","press_outlet","press_twitter","donor","donation_total","donation_count","last_donation","engagement_rating","open_rate","notable_wikipedia","starred","house_parties","notes"];
+  const cols=["first_name","last_name","name","email","institution","role","types","specialties","subscriber","subscribed_since","author","articles","press","press_outlet","press_twitter","donor","donation_total","donation_count","last_donation","first_donation","renew_by","renewal_status","engagement_rating","open_rate","notable_wikipedia","starred","house_parties","notes"];
   const lines=[cols.join(",")];
-  rows.forEach(p=>lines.push([firstName(p),lastName(p),p.n,(p.emails||[]).join("; "),p.inst,p.role,(p.types||[]).join("; "),(p.topics||[]).join("; "),p.mem?"yes":"no",p.since||"",p.auth?"yes":"no",p.arts||0,p.press?"yes":"no",p.poutlet||"",p.ptw||"",p.don?"yes":"no",p.damt||0,p.dcnt||0,p.dlast||"",p.erate||0,(p.eopen||0)+"%",p.wiki?"yes":"no",p.star?"yes":"no",(p.hp||[]).map(h=>h.label+": "+h.status).join("; "),p.note||""].map(csvCell).join(",")));
+  rows.forEach(p=>lines.push([firstName(p),lastName(p),p.n,(p.emails||[]).join("; "),p.inst,p.role,(p.types||[]).join("; "),(p.topics||[]).join("; "),p.mem?"yes":"no",p.since||"",p.auth?"yes":"no",p.arts||0,p.press?"yes":"no",p.poutlet||"",p.ptw||"",p.don?"yes":"no",p.damt||0,p.dcnt||0,p.dlast||"",p.dfirst||"",p.dren||"",RENEW_LABEL[p.dstat]||"",p.erate||0,(p.eopen||0)+"%",p.wiki?"yes":"no",p.star?"yes":"no",(p.hp||[]).map(h=>h.label+": "+h.status).join("; "),p.note||""].map(csvCell).join(",")));
   const blob=new Blob([lines.join("\n")],{type:"text/csv;charset=utf-8"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);
   a.download=`vital-city-network-${new Date().toISOString().slice(0,10)}.csv`;
@@ -2131,7 +2174,7 @@ function rowHTML(p){
       <td><span class="nm${g}"${nmTitle}>${esc(np.last)||'<span class="muted">—</span>'}</span>${acts}</td>
       <td data-label="Type(s)" class="c-type${bl((p.types&&p.types.length)||p.press||p.wiki||p.frreview||(p.pros||0)>=4||(p.hp&&p.hp.length))}">${(p.pros||0)>=4?`<span class="badge b-pros" title="Likely fundraising prospect — ${esc(p.prosw||"")}. Describes fit, not wealth. Sitting officials, role mailboxes, students and staff are excluded from this flag.">$ PROSPECT</span> `:''}${fundraisingReviewBadge(p)}${hpBadge(p)}${p.wiki?`<span class="badge b-wiki" title="Notable — appears to have an English Wikipedia page (matched conservatively from context clues, so it's a rough signal of public profile, not a verified fact).">★ NOTABLE</span> `:''}${p.press?`<span class="badge b-press" title="Curated press contact${p.poutlet?' · '+esc(p.poutlet):''}${p.ptw?' · '+esc(p.ptw):''}">PRESS</span> `:''}${types}</td>
       <td data-label="Subscriber" class="c-mem${bl(p.unsub||p.mem)}">${p.unsub?`<span class="badge" style="background:#c8102e;color:#fff"${p.udate?` title="Unsubscribed ${esc(p.udate)}"`:''}>Unsubscribed</span>${p.udate?`<div class="sub-d">on ${esc(p.udate)}</div>`:''}`:(p.mem?`<span class="badge b-mem"${p.since?` title="Subscribed ${esc(p.since)}"`:''}>Subscriber${p.since?" '"+p.since.slice(2,4):""}</span>${p.since?`<div class="sub-d">since ${esc(p.since)}</div>`:''}${(p.erate||p.eopen)?`<span class="erate" title="Engagement score ${engScore(p)} of 200 — Mailchimp star rating (${p.erate||0} of 5) x 20, plus open rate (${p.eopen||0}%). This is what 'Most engaged' sorts by, and it's the same score the Growth dashboard uses to pick power readers.${p.eclick?` Click rate ${p.eclick}%.`:''} Note: Apple Mail's auto-open can inflate open rates, and a brand-new subscriber can show a high % off just a few emails.">★${p.erate||0} · ${p.eopen||0}% opens</span>`:''}`:'<span class="muted">—</span>')}</td>
-      <td data-label="Donor" class="c-don${bl(p.don)}">${p.don?`<span class="badge b-don">$${Math.round(p.damt).toLocaleString()}</span>${p.dlast?`<div class="sub-d">last ${p.dlast}</div>`:''}`:'<span class="muted">—</span>'}</td>
+      <td data-label="Donor" class="c-don${bl(p.don)}">${p.don?`<span class="badge b-don">$${Math.round(p.damt).toLocaleString()}</span>${p.dlast?`<div class="sub-d">last ${p.dlast}</div>`:''}${p.dren?`<div class="sub-d">renew <span class="rn-${p.dstat}">${p.dstat==="monthly"?"monthly":esc(p.dren)}</span></div>`:''}`:'<span class="muted">—</span>'}</td>
       <td data-label="Institution" class="c-inst${bl(p.inst)}">${esc(p.inst)||'<span class="muted">—</span>'}</td>
       <td data-label="Email" class="em${p.unsub?' unsub':''}${bl(p.emails&&p.emails.length)}">${emailCell}</td>
     </tr>`;
