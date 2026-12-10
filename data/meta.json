@@ -1,15 +1,22 @@
 {
-  "generated_at": "2026-12-09T07:28:45.220411+00:00",
+  "generated_at": "2026-12-10T01:21:41.996916+00:00",
   "site": "https://www.vitalcitynyc.org",
-  "total_posts": 1030,
+  "total_posts": 1031,
   "total_authors": 562,
   "total_issues": 34,
   "total_topics": 240,
   "date_range": [
     "2021-09-15",
-    "2026-12-03"
+    "2026-12-08"
   ],
   "first_run": false,
-  "new_article_count": 0,
-  "new_articles": []
+  "new_article_count": 1,
+  "new_articles": [
+    {
+      "title": "Tom Suozzi on Immigration Reform, Housing Supply and Bipartisanship",
+      "url": "https://www.vitalcitynyc.org/tom-suozzi-on-immigration-reform/",
+      "published_date": "2026-12-08",
+      "primary_author": "New York Editorial Board"
+    }
+  ]
 }
