@@ -1,7 +1,36 @@
 {
- "generated": "2026-12-04T08:54:56+00:00",
+ "generated": "2026-12-10T04:00:41+00:00",
  "window_days": 30,
  "pieces": [
+  {
+   "slug": "tom-suozzi-on-immigration-reform",
+   "title": "Tom Suozzi on Immigration Reform, Housing Supply and Bipartisanship",
+   "url": "https://www.vitalcitynyc.org/tom-suozzi-on-immigration-reform/",
+   "date": "2026-12-08",
+   "author": "New York Editorial Board",
+   "handle": null,
+   "dek": "The New York Editorial Board's interview with Rep. Tom Suozzi, a Long Island Democrat representing New York's 3rd Congressional District.",
+   "tags": [
+    "Interview",
+    "New York Editorial Board"
+   ],
+   "mode": "claude",
+   "posts": [
+    {
+     "kind": "finding",
+     "text": "Rep. Tom Suozzi tells the New York Editorial Board that leadership in both parties has little reason to solve problems, because the only incentive is to win. He cites the premium tax credits and the border deal."
+    },
+    {
+     "kind": "argument",
+     "text": "Read the New York Editorial Board's interview with Rep. Tom Suozzi, co-chair of the Problem Solvers Caucus, on health care, immigration and what Democrats should have learned from November."
+    },
+    {
+     "kind": "hook",
+     "text": "\"The only incentive is to win. It's not to actually solve problems.\" Rep. Tom Suozzi, on why Congress couldn't extend the premium tax credits, in an interview with the New York Editorial Board."
+    }
+   ],
+   "attempts": 1
+  },
   {
    "slug": "housing-production-regulation-costs",
    "title": "The Price of Bird Glass",
@@ -1082,211 +1111,6 @@
     }
    ],
    "attempts": 1
-  },
-  {
-   "slug": "lets-be-demanding-of-government-but-not-cheaply-cynical-about-it",
-   "title": "Let’s Be Demanding of Government, but Not Cheaply Cynical About It",
-   "url": "https://www.vitalcitynyc.org/lets-be-demanding-of-government-but-not-cheaply-cynical-about-it/",
-   "date": "2026-11-09",
-   "author": "Vishaan Chakrabarti",
-   "handle": null,
-   "dek": "Connecting the dots between the midterms and better scaffolding=",
-   "tags": [
-    "Architecture",
-    "Politics",
-    "Housing",
-    "Scaffolding"
-   ],
-   "mode": "claude",
-   "posts": [
-    {
-     "kind": "finding",
-     "text": "Vishaan Chakrabarti argues that cynicism about government is a vicious circle: the more we pile on petty critiques of every shortfall, the slower and more imperfect public work becomes."
-    },
-    {
-     "kind": "argument",
-     "text": "Read Vishaan Chakrabarti, an architect who works mostly for government, on the mock-up sidewalk sheds at Broadway and Chambers Street and the online snark that greeted them."
-    },
-    {
-     "kind": "hook",
-     "text": "\"People see the widespread failures brought on by our collective shortsightedness, and then become jaded when we try to fix any of it.\" Vishaan Chakrabarti on cynicism and the midterms."
-    }
-   ],
-   "attempts": 1
-  },
-  {
-   "slug": "is-zohran-mamdanis-coalition-reshaping-american-politics",
-   "title": "Is Zohran Mamdani’s Coalition Reshaping American Politics?",
-   "url": "https://www.vitalcitynyc.org/is-zohran-mamdanis-coalition-reshaping-american-politics/",
-   "date": "2026-11-09",
-   "author": "Richard Florida",
-   "handle": "@richard_florida",
-   "dek": "The midterm election results may signal that a deeper shift is underway.",
-   "tags": [
-    "Elections",
-    "Politics"
-   ],
-   "mode": "claude",
-   "posts": [
-    {
-     "kind": "finding",
-     "text": "Richard Florida argues that the coalition behind the Democratic midterm landslide resembles the one Zohran Mamdani built to win the mayoralty: creative and service workers united by the cost of a decent life."
-    },
-    {
-     "kind": "argument",
-     "text": "Read @richard_florida on whether Zohran Mamdani's coalition of creative and service workers is already reshaping American politics, and what the midterm results suggest about it."
-    },
-    {
-     "kind": "hook",
-     "text": "\"The midterm results suggest that coalition has legs and is already reshaping American politics.\" Richard Florida on what Zohran Mamdani's win in New York City may have previewed."
-    }
-   ],
-   "attempts": 1
-  },
-  {
-   "slug": "the-midterms-taught-new-york-a-lesson-about-character",
-   "title": "The Midterms Taught New York a Lesson About Character",
-   "url": "https://www.vitalcitynyc.org/the-midterms-taught-new-york-a-lesson-about-character/",
-   "date": "2026-11-06",
-   "author": "Nicole Gelinas",
-   "handle": "@nicolegelinas",
-   "dek": "Like or loathe their policies, Hochul and Mamdani tend to behave like decent human beings. Blakeman, not so much.",
-   "tags": [
-    "Elections",
-    "Mamdani"
-   ],
-   "mode": "claude",
-   "posts": [
-    {
-     "kind": "finding",
-     "text": "Nicole Gelinas argues Bruce Blakeman lost in part on character: he twice tried to use 9/11 for political points, and voters who paid attention noticed. Policy ideas were only part of it."
-    },
-    {
-     "kind": "argument",
-     "text": "Read @nicolegelinas on why New York Republicans cannot beat Zohran Mamdani by attacking him as a person, and what Kathy Hochul and Mamdani did at the 9/11 ceremonies that Bruce Blakeman did not."
-    },
-    {
-     "kind": "hook",
-     "text": "\"Politicians are not just collections of platform planks; they are people.\" Nicole Gelinas on what the midterms showed about Bruce Blakeman, Hochul and Mamdani."
-    }
-   ],
-   "attempts": 1
-  },
-  {
-   "slug": "union-contracts-mamdani-budget",
-   "title": "The Fiscal Significance of Mamdani’s Union Contracts",
-   "url": "https://www.vitalcitynyc.org/union-contracts-mamdani-budget/",
-   "date": "2026-11-05",
-   "author": "Tal Roded",
-   "handle": null,
-   "dek": "The agreements City Hall inks with organized labor will largely determine the magnitude of future budget gaps.",
-   "tags": [
-    "Budget",
-    "City Government",
-    "Labor"
-   ],
-   "mode": "claude",
-   "posts": [
-    {
-     "kind": "finding",
-     "text": "Tal Roded argues that Mayor Mamdani should tie any pay raises for municipal unions to work rule reforms, because 3% annual raises would add billions to budget gaps that already exist."
-    },
-    {
-     "kind": "argument",
-     "text": "Read Tal Roded on the DC 37 contract and what it means for the city budget. Roded says it will set the pattern for every other union, and Mayor Mamdani has to bargain hard."
-    },
-    {
-     "kind": "hook",
-     "text": "How much does a 3% raise cost New York City? Tal Roded puts it at roughly $4 billion a year by year four, above what the budget plans for, on top of a $7.3 billion gap in fiscal year 2028."
-    }
-   ],
-   "attempts": 1
-  },
-  {
-   "slug": "school-integration-nikole-hannah-jones-nyc",
-   "title": "There’s No Tenable Way To Integrate New York’s Schools from the Top Down",
-   "url": "https://www.vitalcitynyc.org/school-integration-nikole-hannah-jones-nyc/",
-   "date": "2026-11-04",
-   "author": "Tim DeRoche",
-   "handle": null,
-   "dek": "A tough truth that Zohran Mamdani and Nikole Hannah-Jones must reckon with",
-   "tags": [
-    "Education",
-    "Race"
-   ],
-   "mode": "claude",
-   "posts": [
-    {
-     "kind": "finding",
-     "text": "Tim DeRoche argues that every route to forced integration of New York City schools is illegal, unpopular or both. The one option he sees left is to end zoned student assignment, as New Orleans did."
-    },
-    {
-     "kind": "argument",
-     "text": "Read Tim DeRoche on why Mayor Mamdani can't integrate the city's schools from the top down, and what DeRoche says he could do instead about the zone map dividing P.S. 307 from the Roebling School."
-    },
-    {
-     "kind": "hook",
-     "text": "Why can't children zoned to P.S. 307 attend the Roebling School less than a mile away? Tim DeRoche says it's an attendance zone line drawn and enforced by the Department of Education, and school choice has little to do with it."
-    }
-   ],
-   "attempts": 1
-  },
-  {
-   "slug": "schagen-letter-nyc-history-lenape-dutch",
-   "title": "It Wasn’t the Dutch Who Shaped New Amsterdam",
-   "url": "https://www.vitalcitynyc.org/schagen-letter-nyc-history-lenape-dutch/",
-   "date": "2026-11-04",
-   "author": "Alan Mikhail",
-   "handle": null,
-   "dek": "A close reading of the letter that recorded the purchase of Manhattan from Native peoples",
-   "tags": [
-    "History"
-   ],
-   "mode": "claude",
-   "posts": [
-    {
-     "kind": "finding",
-     "text": "The Schagen Letter is famous for the 60 guilders. Alan Mikhail argues its most important detail is a passing line about women giving birth to \"some children,\" a sign that the colony might last."
-    },
-    {
-     "kind": "argument",
-     "text": "Read Alan Mikhail on who actually built New Amsterdam: Catalina Trico, Anthony the Turk, Mayken van Angola and others who stayed for decades, long after the fur traders left."
-    },
-    {
-     "kind": "hook",
-     "text": "Who were the real founders of the colony that became New York? Alan Mikhail says the people who stayed longest: \"the enslaved, the rejected, the religiously othered, the hustlers, the rabble-rousers.\""
-    }
-   ],
-   "attempts": 1
-  },
-  {
-   "slug": "mamdani-tenant-canvassing-organize-nyc",
-   "title": "What Does Zohran Mamdani’s Office of Mass Engagement Really Do?",
-   "url": "https://www.vitalcitynyc.org/mamdani-tenant-canvassing-organize-nyc/",
-   "date": "2026-11-04",
-   "author": "Sage Lattman",
-   "handle": "@sagelattman",
-   "dek": "A view from the pavement",
-   "tags": [
-    "City Government",
-    "Housing"
-   ],
-   "mode": "claude",
-   "posts": [
-    {
-     "kind": "finding",
-     "text": "Sage Lattman went canvassing with Mayor Mamdani's Office of Mass Engagement and finds the events stay within the law. Whether they actually protect tenants, Lattman says, is unclear. The volunteers, though, are inspired."
-    },
-    {
-     "kind": "argument",
-     "text": "Read @sagelattman on what Organize New York City does on the ground. Lattman attended two Talk to Tenants canvasses and a tenant organizing session, and asked a Columbia law professor whether any of it crosses a line."
-    },
-    {
-     "kind": "hook",
-     "text": "\"Government doesn't have to always be impartial if they think there's one side that needs help,\" says Columbia law professor Richard Briffault, on the Mamdani administration's tenant organizing, in Sage Lattman's reporting."
-    }
-   ],
-   "attempts": 2
   }
  ]
 }
