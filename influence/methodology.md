@@ -170,6 +170,8 @@ equivalent, so it would feed the evidence list, not the index.
 
 ## Refresh
 
+**Retired Dec. 10, 2026.** The weekly job described here is switched off and the index is no longer updated.
+
 Weekly (Mondays): press for the current year, plus the previous year in each month's first week;
 new Vital City hits checked; new City Hall items, the Comptroller, CourtListener, Wikipedia, new
 Common Crawl releases and government readers re-read; index rebuilt. Council hearings: recounted on

@@ -71,6 +71,7 @@
   @media(max-width:640px){.wrap{padding:22px 16px 50px}header.mast,.jump,.confbar{padding-left:16px;padding-right:16px}}
   section.blk{margin:0 0 44px;scroll-margin-top:48px}
   .blk > h2{font-size:24px;font-weight:900;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em;max-width:860px}
+  .stale{display:inline-block;margin:6px 0 12px;padding:8px 12px;border-left:3px solid var(--vc-orange);background:var(--vc-paper2);color:var(--vc-black);font-size:14px;max-width:820px}
   .blk > .dek{font-size:14px;color:var(--vc-charcoal);margin:0 0 18px;max-width:820px;font-weight:300}
   .card{background:var(--vc-white);border:1px solid var(--vc-cloud);padding:20px 22px 18px}
   html.dark .card{border-color:#2e3036}
@@ -221,6 +222,7 @@
     <a href="#" id="lock" title="Forget the saved passphrase on this device.">Lock</a>
   </div>
   <h1>Influence index</h1>
+  <div class="stale" role="note"><b>No longer updated.</b> The weekly refresh was switched off Dec. 10, 2026. The figures below are as of the build date in the footer and will not change.</div>
   <div class="sub">Vital City's footprint in New York City's policy conversation, measured the same way for Vital City and eleven peer organizations, by year since 2022. Press, the official record, scholarship, Wikipedia and the web's link graph, combined into one number, with every step shown.</div>
 </header>
 <nav class="jump" id="jump">
@@ -791,6 +793,7 @@ function methodBuild(){
 <p>The current year is partial. Ratios compare Vital City and peers over the same partial window, so they are comparable to full years, but they will move as the year fills in, and Scholar in particular lags. Google News reaches back unevenly, thinner in 2022 than in 2025, which affects counts for everyone but adds noise to early years. A mention in a newsletter roundup counts the same as a paragraph in a feature. Self-citation is counted for everyone alike: one of Vital City's court cases is an amicus brief filed by its founder with other former officials, and peers' own filings count the same way.</p>
 
 <h3>Refresh</h3>
+<p><b>Retired Dec. 10, 2026.</b> The weekly job described here is switched off and the index is no longer updated.</p>
 <p>A weekly cloud job re-runs the press for the current year (the previous year too in each month's first week, since indexes keep filling in), checks new Vital City hits, reads new City Hall items and the Comptroller's site, re-reads CourtListener and Wikipedia, adds any new Common Crawl release, recounts government readers, rebuilds the index and republishes this page. Google Scholar refuses scripts, so its counts are refreshed by hand in a browser each quarter; Council hearings are recounted when the hearings corpus is updated. Dates for every source sit in the footer. Any change to the peers, weights or queries will be written here with its date.</p>
 <p><b>Changes.</b> Sept. 25, 2026: first version. Same day, after review: press split into major outlets and New York press, with seven national outlets added; official record rebuilt from City Hall, the Comptroller and federal courts in place of Google's index of government pages; web rank replaced by links from government, university and news sites; weights moved toward scholarship and the official record; the name test widened to accept "a Vital City analysis" and "the Vital City report"; Council hearings added beside the index; organizations ranked only when measures carrying 75 percent of the weight cover them.</p>`;
 }
