@@ -1,27 +1,46 @@
 {
   "meta": {
-    "generated_at": "2026-12-10T11:03:52.939564+00:00",
+    "generated_at": "2026-12-11T04:13:49.691877+00:00",
     "site": "https://www.vitalcitynyc.org",
-    "total_posts": 1031,
-    "total_authors": 562,
+    "total_posts": 1034,
+    "total_authors": 564,
     "total_issues": 34,
-    "total_topics": 240,
+    "total_topics": 241,
     "date_range": [
       "2021-09-15",
-      "2026-12-08"
+      "2026-12-10"
     ],
     "first_run": false,
-    "new_article_count": 0,
-    "new_articles": []
+    "new_article_count": 3,
+    "new_articles": [
+      {
+        "title": "Seven Years to Build a Bathroom?",
+        "url": "https://www.vitalcitynyc.org/nyc-parks-construction-project-delays/",
+        "published_date": "2026-12-10",
+        "primary_author": "Khaled Eltokhy"
+      },
+      {
+        "title": "Why Every New Yorker Should Care About The EMS Staffing Crisis",
+        "url": "https://www.vitalcitynyc.org/ems-staffing-crisis-nyc/",
+        "published_date": "2026-12-10",
+        "primary_author": "Laura Kavanagh"
+      },
+      {
+        "title": "Where Is Subway Crime the Worst?",
+        "url": "https://www.vitalcitynyc.org/subway-station-crime-rate-map/",
+        "published_date": "2026-12-10",
+        "primary_author": "Paul Reeping"
+      }
+    ]
   },
-  "total_pieces": 1031,
+  "total_pieces": 1034,
   "by_year": {
     "2021": 1,
     "2022": 46,
     "2023": 153,
     "2024": 226,
     "2025": 304,
-    "2026": 301
+    "2026": 304
   },
   "by_month": {
     "2021-09": 1,
@@ -81,12 +100,12 @@
     "2026-09": 32,
     "2026-10": 26,
     "2026-11": 39,
-    "2026-12": 6
+    "2026-12": 9
   },
   "by_type": [
     [
       "opinion/commentary",
-      812
+      815
     ],
     [
       "q&a",
@@ -119,12 +138,12 @@
   ],
   "by_topic_top25": [
     [
-      "City Government",
+      "Crime",
       156
     ],
     [
-      "Crime",
-      155
+      "City Government",
+      156
     ],
     [
       "History",
@@ -132,7 +151,7 @@
     ],
     [
       "Government Operations",
-      126
+      128
     ],
     [
       "City Planning",
@@ -188,7 +207,7 @@
     ],
     [
       "Transit",
-      35
+      39
     ],
     [
       "Artifical Intelligence",
@@ -219,11 +238,11 @@
       27
     ]
   ],
-  "n_topics_total": 240,
+  "n_topics_total": 241,
   "by_credential_pieces": [
     [
       "Academic",
-      245
+      246
     ],
     [
       "Journalist / media",
@@ -243,11 +262,11 @@
     ],
     [
       "Government / public official",
-      91
+      92
     ],
     [
       "Think tank / research institute",
-      62
+      63
     ],
     [
       "Business / private sector",
@@ -288,16 +307,16 @@
       40
     ],
     [
+      "Government / public official",
+      35
+    ],
+    [
       "Think tank / research institute",
       35
     ],
     [
-      "Government / public official",
-      34
-    ],
-    [
       "Business / private sector",
-      22
+      23
     ],
     [
       "Legal practitioner",
@@ -321,8 +340,8 @@
     ]
   ],
   "top_topics_for_stack": [
-    "City Government",
     "Crime",
+    "City Government",
     "History",
     "Government Operations",
     "City Planning",
@@ -331,18 +350,18 @@
     "Gun Violence"
   ],
   "topic_by_year": {
-    "City Government": {
-      "2023": 4,
-      "2024": 20,
-      "2025": 54,
-      "2026": 78
-    },
     "Crime": {
       "2022": 18,
       "2023": 37,
       "2024": 38,
       "2025": 31,
-      "2026": 31
+      "2026": 32
+    },
+    "City Government": {
+      "2023": 4,
+      "2024": 20,
+      "2025": 54,
+      "2026": 78
     },
     "History": {
       "2022": 12,
@@ -356,7 +375,7 @@
       "2023": 16,
       "2024": 38,
       "2025": 57,
-      "2026": 14
+      "2026": 16
     },
     "City Planning": {
       "2022": 6,
@@ -396,7 +415,7 @@
     "p25": 1293,
     "p75": 2223,
     "p95": 5884,
-    "no_count": 42,
+    "no_count": 45,
     "core_1000_2499": 714,
     "under_500": 43,
     "over_5000": 58
@@ -551,8 +570,8 @@
     }
   ],
   "by_nauthors": {
-    "1": 874,
-    "2": 128,
+    "1": 876,
+    "2": 129,
     "3": 26,
     "4": 1,
     "8": 1,
@@ -610,6 +629,11 @@
       "credential": "Journalist / media"
     },
     {
+      "name": "Paul Reeping",
+      "posts": 12,
+      "credential": "Think tank / research institute"
+    },
+    {
       "name": "Nicole Gelinas",
       "posts": 12,
       "credential": "Think tank / research institute"
@@ -628,11 +652,6 @@
       "name": "Ted Alcorn",
       "posts": 12,
       "credential": "Journalist / media"
-    },
-    {
-      "name": "Paul Reeping",
-      "posts": 11,
-      "credential": "Think tank / research institute"
     },
     {
       "name": "John Hall",
@@ -710,34 +729,34 @@
       },
       {
         "year": "2026",
-        "weeks": 48.9,
-        "pieces": 301,
-        "outside_issues": 195,
-        "per_week_all": 6.16,
-        "per_week_outside_issues": 3.99,
+        "weeks": 49.1,
+        "pieces": 304,
+        "outside_issues": 198,
+        "per_week_all": 6.19,
+        "per_week_outside_issues": 4.03,
         "partial": true
       }
     ],
-    "total_weeks": 272.9,
-    "all_time_per_week": 3.78,
-    "all_time_per_week_outside_issues": 1.81,
+    "total_weeks": 273.1,
+    "all_time_per_week": 3.79,
+    "all_time_per_week_outside_issues": 1.82,
     "current_year": "2026",
-    "current_per_week_outside_issues": 3.99,
-    "current_per_week_all": 6.16,
+    "current_per_week_outside_issues": 4.03,
+    "current_per_week_all": 6.19,
     "robustness": {
       "drop_window_days": 3,
       "issue_tagged_pieces": 538,
       "published_away_from_drop": 70,
       "share_of_issue_pieces": 13.0,
-      "current_year_strict": 3.99,
-      "current_year_loose": 4.26,
-      "all_time_strict": 1.81,
-      "all_time_loose": 2.06,
-      "all_time_all": 3.78
+      "current_year_strict": 4.03,
+      "current_year_loose": 4.29,
+      "all_time_strict": 1.82,
+      "all_time_loose": 2.07,
+      "all_time_all": 3.79
     }
   },
   "rhythm": {
-    "n_dated": 1031,
+    "n_dated": 1034,
     "by_weekday": [
       {
         "day": "Mon",
@@ -747,17 +766,17 @@
       {
         "day": "Tue",
         "pieces": 171,
-        "share": 16.6
+        "share": 16.5
       },
       {
         "day": "Wed",
         "pieces": 497,
-        "share": 48.2
+        "share": 48.1
       },
       {
         "day": "Thu",
-        "pieces": 200,
-        "share": 19.4
+        "pieces": 203,
+        "share": 19.6
       },
       {
         "day": "Fri",
@@ -776,7 +795,7 @@
       }
     ],
     "top_day": "Wed",
-    "top_day_share": 48.2,
+    "top_day_share": 48.1,
     "midweek_share": 84.2,
     "weekend_pieces": 28,
     "by_month": [
@@ -860,9 +879,9 @@
       {
         "month": "December",
         "abbr": "Dec",
-        "pieces": 68,
+        "pieces": 71,
         "occurrences": 6,
-        "per_occurrence": 11.3
+        "per_occurrence": 11.8
       }
     ]
   }

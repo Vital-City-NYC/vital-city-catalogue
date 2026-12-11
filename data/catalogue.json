@@ -1,5 +1,115 @@
 [
   {
+    "title": "Seven Years to Build a Bathroom?",
+    "slug": "nyc-parks-construction-project-delays",
+    "url": "https://www.vitalcitynyc.org/nyc-parks-construction-project-delays/",
+    "type": "opinion/commentary",
+    "type_basis": "default",
+    "published_date": "2026-12-10",
+    "published_at": "2026-12-10T20:14:59.000+00:00",
+    "updated_at": "2026-12-11T00:09:24.000+00:00",
+    "primary_author": "Khaled Eltokhy",
+    "authors": [
+      "Khaled Eltokhy"
+    ],
+    "topics": [
+      "Parks",
+      "Government Operations"
+    ],
+    "issues": [],
+    "issue_numbers": [],
+    "summary": "Dissecting why it takes so long to get New York City parks projects finished",
+    "excerpt": "Dissecting why it takes so long to get New York City parks projects finished",
+    "feature_image": "https://storage.ghost.io/c/20/8c/208caa48-0e58-40ee-862f-e5f1276ae3d0/content/images/2026/12/Cropping-Tool---2026-12-10T130225.962.png",
+    "feature_image_alt": null,
+    "feature_image_credit": "David Tan",
+    "embeds": {
+      "flourish": [],
+      "iframes": [],
+      "counts": {},
+      "total": 0
+    },
+    "featured": false,
+    "visibility": "members",
+    "word_count": null,
+    "reading_minutes": 11,
+    "id": "6b19adf3b3a2a000014c1635"
+  },
+  {
+    "title": "Why Every New Yorker Should Care About The EMS Staffing Crisis",
+    "slug": "ems-staffing-crisis-nyc",
+    "url": "https://www.vitalcitynyc.org/ems-staffing-crisis-nyc/",
+    "type": "opinion/commentary",
+    "type_basis": "default",
+    "published_date": "2026-12-10",
+    "published_at": "2026-12-10T17:22:47.000+00:00",
+    "updated_at": "2026-12-11T00:07:14.000+00:00",
+    "primary_author": "Laura Kavanagh",
+    "authors": [
+      "Laura Kavanagh",
+      "David R. Jones"
+    ],
+    "topics": [
+      "Emergency Response",
+      "Government Operations"
+    ],
+    "issues": [],
+    "issue_numbers": [],
+    "summary": "This is about how fast people get life-saving help.",
+    "excerpt": "This is about how fast people get life-saving help.",
+    "feature_image": "https://storage.ghost.io/c/20/8c/208caa48-0e58-40ee-862f-e5f1276ae3d0/content/images/2026/12/GettyImages-171112991.jpg",
+    "feature_image_alt": null,
+    "feature_image_credit": "Spencer Platt / Getty images",
+    "embeds": {
+      "flourish": [],
+      "iframes": [],
+      "counts": {},
+      "total": 0
+    },
+    "featured": false,
+    "visibility": "members",
+    "word_count": null,
+    "reading_minutes": 4,
+    "id": "6b1ad094e2aa390001fd16c3"
+  },
+  {
+    "title": "Where Is Subway Crime the Worst?",
+    "slug": "subway-station-crime-rate-map",
+    "url": "https://www.vitalcitynyc.org/subway-station-crime-rate-map/",
+    "type": "opinion/commentary",
+    "type_basis": "default",
+    "published_date": "2026-12-10",
+    "published_at": "2026-12-10T15:27:46.000+00:00",
+    "updated_at": "2026-12-11T00:06:22.000+00:00",
+    "primary_author": "Paul Reeping",
+    "authors": [
+      "Paul Reeping"
+    ],
+    "topics": [
+      "Crime",
+      "Transit",
+      "Subway Crime"
+    ],
+    "issues": [],
+    "issue_numbers": [],
+    "summary": "Picturing risk across the system",
+    "excerpt": "Picturing risk across the system",
+    "feature_image": "https://storage.ghost.io/c/20/8c/208caa48-0e58-40ee-862f-e5f1276ae3d0/content/images/2026/12/Cropping-Tool---2026-12-10T093534.934.png",
+    "feature_image_alt": null,
+    "feature_image_credit": "Martynas Katauskas",
+    "embeds": {
+      "flourish": [],
+      "iframes": [],
+      "counts": {},
+      "total": 0
+    },
+    "featured": false,
+    "visibility": "members",
+    "word_count": null,
+    "reading_minutes": 2,
+    "id": "6b19a75fb3a2a000014c1615"
+  },
+  {
     "title": "Tom Suozzi on Immigration Reform, Housing Supply and Bipartisanship",
     "slug": "tom-suozzi-on-immigration-reform",
     "url": "https://www.vitalcitynyc.org/tom-suozzi-on-immigration-reform/",
@@ -228,7 +338,8 @@
     ],
     "topics": [
       "Transit",
-      "Crime"
+      "Crime",
+      "Subway Crime"
     ],
     "issues": [],
     "issue_numbers": [],
@@ -1955,7 +2066,8 @@
     "topics": [
       "Book Review",
       "Mental Health",
-      "Justice"
+      "Justice",
+      "Subway Crime"
     ],
     "issues": [],
     "issue_numbers": [],
@@ -13192,7 +13304,8 @@
     "topics": [
       "Subway Safety",
       "data",
-      "policy"
+      "policy",
+      "Subway Crime"
     ],
     "issues": [
       "what-to-do-and-not-to-do"
@@ -28528,7 +28641,7 @@
     ],
     "topics": [
       "What Doesn’t Work",
-      "Subway Crime",
+      "Transit",
       "Infrastructure"
     ],
     "issues": [
@@ -28618,7 +28731,7 @@
     ],
     "topics": [
       "Why the Trains Matter",
-      "Subway Crime",
+      "Transit",
       "Infrastructure"
     ],
     "issues": [
@@ -29849,7 +29962,8 @@
     ],
     "topics": [
       "Technology",
-      "Police Reform"
+      "Police Reform",
+      "Subway Crime"
     ],
     "issues": [],
     "issue_numbers": [],
@@ -31191,7 +31305,7 @@
       "Alon Levy"
     ],
     "topics": [
-      "Subway Crime",
+      "Transit",
       "Government Operations"
     ],
     "issues": [],
@@ -31527,7 +31641,8 @@
     ],
     "topics": [
       "Crime",
-      "Transit"
+      "Transit",
+      "Subway Crime"
     ],
     "issues": [],
     "issue_numbers": [],
@@ -39566,7 +39681,8 @@
     ],
     "topics": [
       "Police Reform",
-      "Crime"
+      "Crime",
+      "Subway Crime"
     ],
     "issues": [],
     "issue_numbers": [],
@@ -39602,7 +39718,8 @@
     ],
     "topics": [
       "Police Reform",
-      "Subways"
+      "Subways",
+      "Subway Crime"
     ],
     "issues": [],
     "issue_numbers": [],

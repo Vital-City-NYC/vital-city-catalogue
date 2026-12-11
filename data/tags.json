@@ -1,11 +1,11 @@
 [
   {
-    "name": "City Government",
+    "name": "Crime",
     "post_count": 156
   },
   {
-    "name": "Crime",
-    "post_count": 155
+    "name": "City Government",
+    "post_count": 156
   },
   {
     "name": "History",
@@ -13,7 +13,7 @@
   },
   {
     "name": "Government Operations",
-    "post_count": 126
+    "post_count": 128
   },
   {
     "name": "City Planning",
@@ -69,7 +69,7 @@
   },
   {
     "name": "Transit",
-    "post_count": 35
+    "post_count": 39
   },
   {
     "name": "Artifical Intelligence",
@@ -112,6 +112,10 @@
     "post_count": 25
   },
   {
+    "name": "Subway Crime",
+    "post_count": 24
+  },
+  {
     "name": "Infrastructure",
     "post_count": 24
   },
@@ -134,10 +138,6 @@
   {
     "name": "Neighborhood Life",
     "post_count": 20
-  },
-  {
-    "name": "Subway Crime",
-    "post_count": 19
   },
   {
     "name": "Race",
@@ -288,6 +288,10 @@
     "post_count": 8
   },
   {
+    "name": "Parks",
+    "post_count": 7
+  },
+  {
     "name": "Sports",
     "post_count": 7
   },
@@ -330,10 +334,6 @@
   {
     "name": "Etc.",
     "post_count": 7
-  },
-  {
-    "name": "Parks",
-    "post_count": 6
   },
   {
     "name": "Criminal Justice",
@@ -730,6 +730,10 @@
   {
     "name": "Gun Violence.",
     "post_count": 2
+  },
+  {
+    "name": "Emergency Response",
+    "post_count": 1
   },
   {
     "name": "Gift Guide",
