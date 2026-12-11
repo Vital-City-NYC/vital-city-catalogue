@@ -1,7 +1,95 @@
 {
- "generated": "2026-12-10T04:00:41+00:00",
+ "generated": "2026-12-11T06:30:15+00:00",
  "window_days": 30,
  "pieces": [
+  {
+   "slug": "nyc-parks-construction-project-delays",
+   "title": "Seven Years to Build a Bathroom?",
+   "url": "https://www.vitalcitynyc.org/nyc-parks-construction-project-delays/",
+   "date": "2026-12-10",
+   "author": "Khaled Eltokhy",
+   "handle": null,
+   "dek": "Dissecting why it takes so long to get New York City parks projects finished",
+   "tags": [
+    "Parks",
+    "Government Operations"
+   ],
+   "mode": "claude",
+   "posts": [
+    {
+     "kind": "finding",
+     "text": "Khaled Eltokhy writes that the Kips Bay Albano Playground took more than nine years to finish, with only 11 months spent on construction. The delay was in design and procurement."
+    },
+    {
+     "kind": "argument",
+     "text": "Read Khaled Eltokhy on why New York City parks projects take so long. He collected Parks Department tracker data on projects from 2013 to 2026 to find where the time goes."
+    },
+    {
+     "kind": "hook",
+     "text": "Why does a playground take nine years when construction takes 11 months? Khaled Eltokhy went through the Parks Department's project data to find out."
+    }
+   ],
+   "attempts": 1
+  },
+  {
+   "slug": "ems-staffing-crisis-nyc",
+   "title": "Why Every New Yorker Should Care About The EMS Staffing Crisis",
+   "url": "https://www.vitalcitynyc.org/ems-staffing-crisis-nyc/",
+   "date": "2026-12-10",
+   "author": "Laura Kavanagh, David R. Jones",
+   "handle": null,
+   "dek": "This is about how fast people get life-saving help.",
+   "tags": [
+    "Emergency Response",
+    "Government Operations"
+   ],
+   "mode": "claude",
+   "posts": [
+    {
+     "kind": "finding",
+     "text": "Laura Kavanagh and David R. Jones argue that New York City's ambulance delays come down to a shortage of people. Staffing gaps take roughly 10 ambulances out of service each day."
+    },
+    {
+     "kind": "argument",
+     "text": "Read Laura Kavanagh and David R. Jones on the Emergency Medical Services staffing crisis and why every New Yorker has a stake in how fast an ambulance arrives."
+    },
+    {
+     "kind": "hook",
+     "text": "How did New Yorkers end up waiting nearly four minutes longer for an ambulance than five years ago? Laura Kavanagh and David R. Jones say the answer is painfully simple: not enough people to staff the ambulances."
+    }
+   ],
+   "attempts": 1
+  },
+  {
+   "slug": "subway-station-crime-rate-map",
+   "title": "Where Is Subway Crime the Worst?",
+   "url": "https://www.vitalcitynyc.org/subway-station-crime-rate-map/",
+   "date": "2026-12-10",
+   "author": "Paul Reeping",
+   "handle": "@paulreeping",
+   "dek": "Picturing risk across the system",
+   "tags": [
+    "Crime",
+    "Transit",
+    "Subway Crime"
+   ],
+   "mode": "claude",
+   "posts": [
+    {
+     "kind": "finding",
+     "text": "Crime clusters underground just as it does above ground, says Paul Reeping. In the Bronx, major violent crime is 2.4 times more likely in the subway than the citywide rate would suggest."
+    },
+    {
+     "kind": "argument",
+     "text": "Read @paulreeping on where subway crime concentrates. He matched three years of police complaints to ridership at each station complex and mapped the rate per million entries."
+    },
+    {
+     "kind": "hook",
+     "text": "Is the subway one place or hundreds? Paul Reeping maps three years of crime complaints against ridership, station by station, in violent crime, felony assault and robbery."
+    }
+   ],
+   "attempts": 1
+  },
   {
    "slug": "tom-suozzi-on-immigration-reform",
    "title": "Tom Suozzi on Immigration Reform, Housing Supply and Bipartisanship",
