@@ -90,7 +90,7 @@ def name_key(s):
 def same_person(a, b):
     """Two spellings of one name: same last name, first names equal or one a
     short form of the other (Jeff, Jeffery), and no conflicting middle names
-    (Rachel Meade Smith is not Rachel Holliday Smith)."""
+    (Jane Ann Doe is not Jane Beth Doe)."""
     wa = [x for x in norm(a).split() if x not in _HONORIFIC]
     wb = [x for x in norm(b).split() if x not in _HONORIFIC]
     if len(wa) < 2 or len(wb) < 2 or wa[-1] != wb[-1]:

@@ -586,7 +586,7 @@ def name_from_email(e):
     """Best-guess display name from an email address. These are educated guesses
     (shown in gray in the UI), never treated as authoritative.
       jane.doe@x.com   -> Jane Doe        (split local part)
-      aaron@naparstek.com -> Aaron Naparstek  (personal-domain surname)
+      aaron@doestrong.com -> Aaron Doestrong  (personal-domain surname)
       jsmith@gmail.com -> Jsmith           (single token, provider domain)
     Returns "" when nothing reasonable can be derived.
     """
@@ -621,8 +621,8 @@ def name_from_email(e):
 
 
 def prettify_name(name):
-    """Capitalize names entered all-lowercase or ALL-CAPS (deirdre hamill ->
-    Deirdre Hamill; SAM SCHWARTZ -> Sam Schwartz). Names already in mixed case
+    """Capitalize names entered all-lowercase or ALL-CAPS (jane doe ->
+    Jane Doe; SAM SCHWARTZ -> Sam Schwartz). Names already in mixed case
     are assumed intentional (VanNostrand, McDonnell, DeFabbia-Kane) and kept."""
     if not name or not any(c.isalpha() for c in name):
         return name
@@ -1233,8 +1233,8 @@ def main():
                 # this: the workflow overwrites that file with the Google Sheet
                 # every run, so anything written there locally is lost.
                 # An explicit first/last split, for names no heuristic can get
-                # right — "Philipp and Susanne von Türk" is one household, not a
-                # man surnamed "and Susanne von Türk".
+                # right — "John and Jane van Doe" is one household, not a
+                # man surnamed "and Jane van Doe".
                 if (row.get("fn") or "").strip():
                     rec["fn"] = row["fn"].strip()
                 if (row.get("ln") or "").strip():

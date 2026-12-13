@@ -46,118 +46,12 @@ TODAY  = date.today()
 # ---------------------------------------------------------------------------
 # "current": named as a funder on vitalcitynyc.org/about (read Aug 2026) —
 # these are renewal-and-growth relationships, not prospects.
-FUNDERS = [
- {"name":"Arnold Ventures","domain":"arnoldventures.org","current":True,
-  "focus":"Criminal justice policy, evidence-based government",
-  "fit":["criminal justice","data journalism"],
-  "note":"CURRENT FUNDER. John Arnold has a byline and a 99% open rate; 12 staff read. The renewal case writes itself — the expansion case is their government-performance program."},
- {"name":"Harry Frank Guggenheim Foundation","domain":"hfg.org","current":True,
-  "focus":"Research on violence and its reduction",
-  "fit":["criminal justice","gun violence"],
-  "note":"CURRENT FUNDER — and two staff donate personally on top of it. The strongest institutional relationship in the file."},
- {"name":"Charles H. Revson Foundation","domain":"revsonfoundation.org","current":True,
-  "focus":"New York City civic life, journalism, urban affairs",
-  "fit":["nyc civic","journalism"],
-  "note":"CURRENT FUNDER. Julie Sandorf led its local-news grantmaking; four staff read."},
- {"name":"Achelis & Bodman Foundation","domain":"achelis-bodman-fnd.org","current":True,
-  "focus":"New York City and area nonprofits",
-  "fit":["nyc civic"],
-  "note":"CURRENT FUNDER per the about page. No staff found among readers — the relationship exists outside the subscriber file."},
- {"name":"Public Welfare Foundation","domain":"publicwelfare.org","current":True,
-  "focus":"Criminal and youth justice reform",
-  "fit":["criminal justice"],
-  "note":"CURRENT FUNDER per the about page. No staff found among readers."},
- {"name":"Teagle Foundation","domain":"teagle.org","current":True,
-  "focus":"Liberal arts education and civic initiatives",
-  "fit":["education","nyc civic"],
-  "note":"CURRENT FUNDER per the about page. No staff found among readers."},
- {"name":"MacArthur Foundation","domain":"macfound.org",
-  "focus":"Journalism and media; criminal justice reform",
-  "fit":["journalism","criminal justice"],
-  "note":"Laurie Garduque (criminal justice program) is a reader."},
- {"name":"Robin Hood","domain":"robinhood.org",
-  "focus":"New York City poverty",
-  "fit":["nyc civic","economy"],
-  "note":"Richard Buery is a Vital City advisor."},
- {"name":"Bloomberg Philanthropies","domain":"bloomberg.org",
-  "focus":"Cities, public health, government innovation",
-  "fit":["city government","public health"],
-  "note":"Seven readers including Bloomberg Associates staff; Linda Gibbs and Rose Gill read."},
- {"name":"Tiger Foundation","domain":"tigerfoundation.org","current":True,
-  "focus":"Breaking the cycle of poverty in New York City",
-  "fit":["nyc civic","education"],
-  "note":"CURRENT FUNDER. Charles Buice (president) is an engaged reader."},
- {"name":"Clark Foundation","domain":"clarkfoundation.org",
-  "focus":"New York City nonprofits and opportunity",
-  "fit":["nyc civic"],
-  "note":"Doug Bauer (executive director) is a reader."},
- {"name":"Fund for the City of New York","domain":"fcny.org",
-  "focus":"NYC government performance and civic innovation",
-  "fit":["city government"],
-  "note":"Already Vital City's fiscal sponsor — the relationship exists by construction."},
- {"name":"Tow Foundation","domain":"towfoundation.org","current":True,
-  "focus":"Juvenile and criminal justice; investigative journalism",
-  "fit":["criminal justice","journalism"],
-  "note":"CURRENT FUNDER — a reminder that funding and readership are different things: only one subscriber on file."},
- # ---- leads: abundance / state capacity — THE ACTIVE HUNT ----
- {"name":"Coefficient Giving","domain":"coefficientgiving.org","lead":True,"cat":"abundance","pursuit":True,
-  "focus":"Abundance and growth: housing, land use, state capacity, evidence-based policy",
-  "fit":["housing","city government","economy"],
-  "note":"IN PURSUIT and furthest along: Matt Clancy (Abundance & Growth fund) is engaged and was intrigued by COGE as a jumping-off point for 'DOGE done right'; an 18-month government-effectiveness project (~$300K Vital City + $125K partner) is being pitched, intro sent Aug 3. CEO Alexander Berger has amplified Ted's work on X."},
- {"name":"Arnold Ventures — government performance","domain":"arnoldventures.org","lead":True,"cat":"abundance",
-  "focus":"Evidence-based policy, government performance (beyond the criminal-justice program above)",
-  "fit":["city government","data journalism"],
-  "note":"Same warm door, second program: the abundance-adjacent pitch runs through their evidence-based-government side."},
- {"name":"Emergent Ventures (Mercatus)","domain":"mercatus.org","lead":True,"cat":"abundance",
-  "focus":"Fast grants to people and projects advancing progress and state capacity",
-  "fit":["city government","economy"],
-  "note":"Small, fast, person-shaped grants — a fit for a specific Vital City project or fellow rather than general support."},
- {"name":"Hewlett Foundation — Economy and Society","domain":"hewlett.org","lead":True,"cat":"abundance",
-  "focus":"Rethinking economic policy ideas and institutions",
-  "fit":["economy","city government"],
-  "note":"Ideas-infrastructure funder; commentary and policy analysis is squarely what it buys. Verify current strategy docs."},
- {"name":"Omidyar Network","domain":"omidyar.com","lead":True,"cat":"abundance",
-  "focus":"Reimagining capitalism, technology and governance",
-  "fit":["economy","technology"],
-  "note":"Adjacent rather than central; strongest if the pitch leads with data analysis of how city systems perform."},
- {"name":"TransitCenter","domain":"transitcenter.org","lead":True,"cat":"abundance",
-  "focus":"US transit improvement and advocacy (an operating foundation)",
-  "fit":["transit","city government"],
-  "note":"The subway-safety recommendations — NYT exclusive, partly adopted by the governor and MTA — are a ready-made door here. It runs its own programs as much as it grants; the fit is partnership as much as funding."},
- {"name":"Renaissance Philanthropy","domain":"renaissancephilanthropy.org","lead":True,"cat":"abundance",
-  "focus":"Ambitious science, technology and state-capacity initiatives",
-  "fit":["city government","technology"],
-  "note":"Kumar Garg (president; Tom Kalil is CEO). Garg co-wrote the Sept. 2026 'Building the bridge from innovation to impact' post arguing philanthropy should fund the whole path from a finding to adoption, which is Vital City's follow-through pitch in their own words. Warm door: senior contributor Cara Eckholm is a Renaissance fellow. Confidence on current programs is lower — verify before investing time."},
- # ---- leads: journalism — OFF-CENTER for a commentary/analysis shop ----
- {"name":"Press Forward","domain":"pressforward.news","lead":True,"cat":"journalism",
-  "focus":"National coalition funding local news (>$500M pooled)",
-  "fit":["journalism","nyc civic"],
-  "note":"Huge pool, but aimed at news gathering. Vital City is commentary and analysis, not core local news — expect eligibility friction; the data-journalism output is the only natural wedge."},
- {"name":"Knight Foundation","domain":"knightfoundation.org","lead":True,"cat":"journalism",
-  "focus":"Journalism, informed communities",
-  "fit":["journalism","data journalism"],
-  "note":"Reference journalism funder, same caveat: the informed-communities frame fits better than the newsroom frame."},
- {"name":"American Journalism Project","domain":"theajp.org","lead":True,"cat":"journalism",
-  "focus":"Venture philanthropy for nonprofit local news",
-  "fit":["journalism"],
-  "note":"Funds local NEWS operations; a policy journal is off-profile. Low priority."},
- {"name":"Democracy Fund","domain":"democracyfund.org","lead":True,"cat":"journalism",
-  "focus":"Local news ecosystems, civic engagement",
-  "fit":["journalism","nyc civic"],
-  "note":"The civic-engagement side is the fit, not the news side."},
- {"name":"JM Kaplan Fund","domain":"jmkfund.org","lead":True,
-  "focus":"NYC civic innovation (Innovation Prize; historic city grantmaking)",
-  "fit":["nyc civic","city government"],
-  "note":"Small, NYC-specific, unsolicited-friendly historically."},
- {"name":"New York Community Trust","domain":"thenytrust.org","lead":True,
-  "focus":"NYC community foundation; journalism and civic programs",
-  "fit":["nyc civic","journalism"],
-  "note":"Broad NYC funder with a standing grants process."},
- {"name":"Ford Foundation","domain":"fordfoundation.org","lead":True,
-  "focus":"Cities and states; disruption of inequality; creativity and free expression",
-  "fit":["nyc civic","criminal justice"],
-  "note":"Large and slow; usually invitation-driven. A relationship play, not an application play."},
-]
+# The notes themselves are fundraising intelligence and this repo is public, so
+# they live in private/funder_notes.json, carried to the nightly job inside
+# private_sources.enc. Edit funders on the Prospects page; to change this file,
+# edit the private copy and run `python3 bundle_sources.py pack`.
+_NOTES = json.loads((ROOT / "private" / "funder_notes.json").read_text())
+FUNDERS = _NOTES["FUNDERS"]
 
 
 
@@ -165,16 +59,7 @@ FUNDERS = [
 # Aug 2026 with sources; where a funder was NOT researched this pass, the field
 # says so instead of guessing. Grant claims are examples, not exhaustive lists,
 # and current-ness must be verified on the funder's own grants database.
-GRANTEES = {
- "Coefficient Giving": {"who":"California YIMBY ($2M general support), YIMBY Action, YIMBY Law, Sightline Institute, Urban Institute, Greater Greater Washington — ~$27M into housing/land-use reform since 2015","src":"openphilanthropy.org grants pages; Inside Philanthropy (verified Aug 2026)"},
- "Hewlett Foundation — Economy and Society": {"who":"Roosevelt Institute, Niskanen Center, MIT Economics (Shaping the Future of Work) — $33.2M across 49 grants in 2024","src":"hewlett.org; Chronicle of Philanthropy (verified Aug 2026)"},
- "Arnold Ventures": {"who":"Council on Criminal Justice and CUNY Institute for State & Local Governance were both launched with Arnold support — and both have staff among Vital City readers","src":"widely reported; verify current grants at arnoldventures.org/grants"},
- "Arnold Ventures — government performance": {"who":"See Arnold Ventures above — same grants database covers the government-performance portfolio","src":"arnoldventures.org/grants"},
- "Harry Frank Guggenheim Foundation": {"who":"Grants to individual scholars researching violence (its core program), plus research prizes — it funds researchers more than organizations","src":"hfg.org (program structure; verify)"},
- "Revson Foundation": {"who":"Helped launch THE CITY; long record of NYC journalism and civic grants","src":"widely reported; verify at revsonfoundation.org/grants"},
- "Renaissance Philanthropy": {"who":"Fellows and programs in science, technology and state capacity; Cara Eckholm (Vital City senior contributor) is a fellow. Kumar Garg, president, co-wrote 'Building the bridge from innovation to impact' (Sept. 2026)","src":"renaissancephilanthropy.substack.com/p/building-the-bridge-from-innovation (added 2026-09-10; verify current programs at renaissancephilanthropy.org)"},
- "Emergent Ventures (Mercatus)": {"who":"Small fast grants to individual researchers, writers and founders rather than organizations — the fit is a person or project, not general support","src":"mercatus.org/emergent-ventures (program structure)"},
-}
+GRANTEES = _NOTES["GRANTEES"]
 
 EVENT_CSV = ROOT / "private" / "events" / "2025-11-fundraiser.csv"
 
@@ -519,20 +404,7 @@ def bio_descriptor(bio):
 # the current state of a conversation nor anyone's words are ours to publish.
 # Each row is a neutral summary of the subject matter, dated to the last record
 # found. Treat every row as possibly out of date.
-PIPELINE = [
- {"name":"Coefficient Giving — COGE project",
-  "date":"2026-08-04","note":"18-month government-effectiveness project. Roughly $300K in Vital City costs plus $125K for a partner. Budget was being worked out at the time of this review."},
- {"name":"New America (reporting grants)",
-  "date":"2026-07-15","note":"Reporting-grant program that could support a story on the Commission on Government Efficiency. Small and fast by design."},
- {"name":"ABNY Foundation",
-  "date":"2026-09-10","note":"FUNDED. The Summer Youth Employment Program application was awarded, from a field of 190 applicants (corrected Sept. 10, 2026; an earlier note here wrongly said declined). A partnership around convenings and a playbook release was raised separately."},
- {"name":"William T. Grant Foundation",
-  "date":"2025-03-27","note":"Funder-initiated contact in March 2025. Youth-outcomes research funder. No later record found in this review."},
- {"name":"Education funders (via Charles Sahm)",
-  "date":"2026-07-31","note":"Funder maps for The 74, Chalkbeat/Civic News and peers, with notes on current interests. A ready-made target list for an education-vertical pitch."},
- {"name":"SocialSphere Index (Della Volpe)",
-  "date":"2026-02-16","note":"Joint Vital City/SocialSphere research index with a funder pitch built into the final report. A packaged product to put in front of funders."},
-]
+PIPELINE = _NOTES["PIPELINE"]
 
 # Press mentions per year, from the hand-kept "media mentions and praise"
 # archive (Josh's docx, 293 dated entries parsed Aug 2026, last entry

@@ -2,9 +2,8 @@
 """Search the open web for the exact email addresses of unnamed devoted readers.
 
 WHY THIS EXISTS
-Josh found dpearlstein@gmail.com on Google in one search: a Journal of Planning
-History paper prints "Daniel Pearlstein ... dpearlstein@gmail.com" right under
-the title. My own search tool's index does not contain that page, and Google,
+Josh found one reader's address on Google in one search: a journal article
+prints the author's name beside it, right under the title. My own search tool's index does not contain that page, and Google,
 Bing, DuckDuckGo and Brave all refuse scripted queries (consent walls, CAPTCHAs,
 or they silently drop the exact-phrase constraint and answer a different
 question).
@@ -24,10 +23,8 @@ parsing the whole body makes every search look like a hit — and pace it, becau
 Google starts serving "unusual traffic" at roughly 28 queries. Pause there
 rather than risk a block on his account; resume later.
 
-That method found, in one sitting: Martin F. Horn (former NYC Correction and
-Probation Commissioner), Daniel Pearlstein of Riders Alliance, Nathan Eagan,
-Kellie Leeson, Walter S. Topp, plus proof for three names that had only been
-inferred from an organisation's email convention.
+That method named five readers in one sitting, plus proof for three names that
+had only been inferred from an organisation's email convention.
 
 WHAT COUNTS AS A HIT
 The address appears in a document Scholar indexed. That is proof, not

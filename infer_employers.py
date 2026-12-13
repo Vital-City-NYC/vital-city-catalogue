@@ -11,7 +11,7 @@ Promote a row into the real database only after a human confirms it.
 CONFIDENCE TIERS — read these as what they are
   A  stated    Not an inference. The person's own contributor bio names the
                employer. Treat as fact.
-  B  likely    Their surname is in their own email domain (alison@anthoinelaw.com),
+  B  likely    Their surname is in their own email domain (jane@doelaw.com),
                which usually means they own or lead the firm. Useful for
                fundraising: principals have capacity that salaried staff may not.
   C  possible  Corporate/institutional  domain -> organization name derived from the
@@ -102,8 +102,8 @@ def org_from_bio(bio):
 
 
 def org_from_personal_domain(d, toks):
-    """Split a vanity domain on the person's own name so anthoinelaw.com reads as
-    'Anthoine Law', not 'Anthoinelaw'."""
+    """Split a vanity domain on the person's own name so doelaw.com reads as
+    'Doe Law', not 'Doelaw'."""
     base = re.sub(r"[-_]", " ", d.split(".")[0])
     for t in sorted(toks, key=len, reverse=True):
         if t in base and base != t:
@@ -147,7 +147,7 @@ def infer(people, authors):
         # --- B. surname inside their own domain -> likely principal --------
         surname = toks[-1] if toks else ""
         if surname and not circular and surname in base and len(surname) > 3:
-            # Could be their firm (anthoinelaw.com) or a personal site
+            # Could be their firm (doelaw.com) or a personal site
             # (alessandrastanley.com). Both signal independence/seniority, but
             # they are not the same thing, so the label says both.
             out.append({"email": e, "name": n, "conf": "B",

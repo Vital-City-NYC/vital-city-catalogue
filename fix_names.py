@@ -1,25 +1,25 @@
 #!/usr/bin/env python3
 """Repair malformed names in the contact database.
 
-Josh spotted two in the tool — "Abbey, Esq." as a surname and "and Susanne von
-Türk" as a surname — and an audit of all 11,788 named records found 63 with
+Josh spotted two in the tool — "Doe, Esq." as a surname and "and Jane van
+Doe" as a surname — and an audit of all 11,788 named records found 63 with
 structural problems, roughly half injected by the August research merges and
 half pre-existing.
 
 TWO DIFFERENT BUGS, TWO DIFFERENT FIXES
-The first was the DISPLAY SPLITTER, not the data: "Roger G. Arrieux, Jr." is his
-name, correctly stored; the tool was just putting "Arrieux, Jr." in the surname
+The first was the DISPLAY SPLITTER, not the data: "John Q. Doe, Jr." is his
+name, correctly stored; the tool was just putting "Doe, Jr." in the surname
 column. Fixed in network/index.html — credentials and generational suffixes no
 longer become surnames. That repaired ~29 records without touching any data.
 
 What remains here is names that are genuinely wrong as stored:
-  credentials      "Pam Mattel, LCSW" — a credential is not part of a name.
+  credentials      "Jane Doe, LCSW" — a credential is not part of a name.
                    Generational suffixes (Jr., III) ARE and are kept.
-  honorifics       "Prof. James E. Moore", and guesses like "Mrs Jennifertibbs"
-                   built from mrs.jennifertibbs@gmail.com.
-  reversed         "Ross, David E."
-  not a name       "Joanna@Mikulskistrategies.Com", a bare "Ph.D."
-  two people       "Philipp and Susanne von Türk" gets an explicit first/last
+  honorifics       "Prof. John Q. Doe", and guesses like "Mrs Janedoe"
+                   built from mrs.janedoe@example.com.
+  reversed         "Doe, Jane E."
+  not a name       "Jane@Doestrategies.Com", a bare "Ph.D."
+  two people       "John and Jane van Doe" gets an explicit first/last
                    split rather than a guess; the household stays one record.
 
 Everything is written to name_overrides.csv, so it survives the nightly rebuild
@@ -42,28 +42,21 @@ BARE_CRED = re.compile(r"^(ph\.?d|m\.?d|j\.?d|esq|jd|md|rn|ms|mr|mrs|dr)\.?$", r
 
 # Names no rule should touch — a person is two people, or the stored string is
 # beyond repair. Handled explicitly, with the reasoning visible.
-EXPLICIT = {
-    "svonturk@gmail.com":        {"n": "Philipp and Susanne von Türk",
-                                  "fn": "Philipp and Susanne", "ln": "von Türk",
-                                  "why": "a couple sharing one subscription; split explicitly so the surname column is right"},
-    "raja.aurangzeb345@gmail.com": {"n": "Aurangzeb Raja", "why": "trailing 'and' with nothing after it"},
-    "deross56@gmail.com":        {"n": "David E. Ross", "why": "stored surname-first"},
-    "hcyourow@msn.com":          {"n": "Howard Charles Yourow", "why": "credential run onto the surname without a space"},
-    "joanna@mikulskistrategies.com": {"n": "Joanna", "why": "the whole email address was in the name field"},
-    "sjsimon@arizona.edu":       {"n": "Samantha Simon Jones", "why": "email handle appended to the name"},
-}
+# Kept in private/name_fixes.json, because the rows are real readers.
+_FIX = PRIV / "name_fixes.json"
+EXPLICIT = json.loads(_FIX.read_text()) if _FIX.exists() else {}
 
 
 def rederive_from_address(email):
     """When the guesser built a name from an address that begins with an
-    honorific — mr.caden.johnson.1234@gmail.com became "Mr Johnson" — the
+    honorific — mr.john.smithson.1234@example.com became "Mr Smithson" — the
     address still holds the real name. Drop the honorific and read the rest."""
     local = email.split("@")[0]
     parts = [x for x in re.split(r"[._\-]+", local) if x]
     if not parts or not re.fullmatch(r"(dr|mr|mrs|ms|prof|rev)", parts[0], re.I):
         return None
     rest = [x for x in parts[1:] if not x.isdigit() and len(x) > 1]
-    # dr.u.m.mondp.art.y@ is scattered noise, not a name. Require every part to
+    # dr.a.b.cdef.gh.i@ is scattered noise, not a name. Require every part to
     # read like a word — otherwise leave it as the marked guess it already is.
     if len(rest) < 2 or any(len(x) < 4 or not x.isalpha() for x in rest[:2]):
         return None

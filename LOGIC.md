@@ -71,9 +71,9 @@ usual namesake/spelling caveats). A person can be several things at once.
 ## Names
 
 1. **Clean** — strip leading/trailing junk (`*`, stray punctuation/symbols), keep letters, digits, periods, parens, hyphens, apostrophes.
-2. **Capitalize** — names entered all-lowercase or ALL-CAPS are title-cased (`deirdre hamill` → Deirdre Hamill). Intentional mixed case is preserved (VanNostrand, McDonnell, DeFabbia-Kane).
+2. **Capitalize** — names entered all-lowercase or ALL-CAPS are title-cased (`jane doe` → Jane Doe). Intentional mixed case is preserved (VanNostrand, McDonnell, DeFabbia-Kane).
 3. **Source** — each name is `given` (authoritative: from a subscriber/contact/donor/author record or a manual fix) or `guess` (extrapolated from the email). Guesses render **gray italic**; a `given` name always upgrades a guess.
-4. **Email extrapolation** (`name_from_email`): `jane.doe@x.com` → Jane Doe; `aaron@naparstek.com` → Aaron Naparstek (personal-domain surname, only for non-webmail domains); single-token webmail → just the handle.
+4. **Email extrapolation** (`name_from_email`): `jane.doe@x.com` → Jane Doe; `aaron@doestrong.com` → Aaron Doestrong (personal-domain surname, only for non-webmail domains); single-token webmail → just the handle.
 5. **Manual fixes** (`name_overrides.csv`, `email,name`): force a `given` name. The in-app ✎ (edit) and ✓ (confirm a guess) buttons collect these in the browser; "Export name fixes" downloads this file to bake them in permanently.
 
 Sorting the Name column is by **last name** (suffixes like Jr./III and non-alphabetic tokens are skipped).

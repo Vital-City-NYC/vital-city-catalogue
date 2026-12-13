@@ -721,7 +721,7 @@ const CATS=["VC contributor","VC advisor","journalist","academic","foundation le
 const SPECS=["criminal justice","housing","transit","budget","urban planning","education","public health","economy","technology","politics & government","race & equity","culture","architecture"];
 function nameParts(n){
   // First name = first token; everything after is the (often compound) surname,
-  // e.g. "Jennifer Jones Austin" → first "Jennifer", last "Jones Austin".
+  // e.g. "Jane Smith Doe" → first "Jane", last "Smith Doe".
   // Middle initials ("Aaron M. Pallas") and quoted/parenthesized nicknames
   // ("Willis “Gary” Dunkum") are dropped so the surname sorts correctly.
   if(!n) return {first:"",last:""};
@@ -730,9 +730,9 @@ function nameParts(n){
   if(t.length===1) return {first:t[0],last:""};
   const isInitial=s=>/^[A-Za-z]\.?$/.test(s);
   const isNick=s=>/^[("'“‘]/.test(s)||/[)"'”’]$/.test(s);
-  // A credential is not part of anyone's surname. "Leslie Abbey, Esq." sorts
+  // A credential is not part of anyone's surname. "Jane Doe, Esq." sorts
   // under Abbey, and a generational suffix rides along with the surname for
-  // display but must not BE it — "Roger G. Arrieux, Jr." is not a Mr Jr.
+  // display but must not BE it — "John Q. Doe, Jr." is not a Mr Jr.
   const isCred=s=>/^(esq|md|m\.d|phd|ph\.d|jd|j\.d|mba|cfa|cpa|rn|lcsw|lcsw-r|dds|edd|msw|mph|do|sjd|mpa|ma|ms|bs|dsw|psyd|dvm)\.?$/i.test(s);
   const isGen=s=>/^(jr|sr|ii|iii|iv|v)\.?$/i.test(s);
   let rest=t.slice(1).filter(s=>!isInitial(s)&&!isNick(s)&&!isCred(s)&&!isGen(s));

@@ -112,7 +112,7 @@ NAV_WORDS = re.compile(r"\b(home|about|contact|donate|news|events|search|menu|lo
 FIRST_NAMES = set()
 
 def load_first_names(people):
-    """The only reliable way to tell "Daniela Gilbert" from "Reducing Incarceration"
+    """The only reliable way to tell "Jane Doe" from "Reducing Incarceration"
     is to know that Daniela is a first name and Reducing is not. The database
     already holds 2,500+ confirmed names; use them as the dictionary."""
     for r in people:

@@ -24,3 +24,6 @@ growth/live/live.enc
 
 # local preview of the influence page with plaintext data injected: never publish
 influence/preview.html
+
+# Session handoffs describe donors, funders and plans: private/handoffs/ only
+HANDOFF-*.md

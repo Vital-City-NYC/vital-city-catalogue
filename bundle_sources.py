@@ -39,6 +39,7 @@ SOURCES = [
     "name_overrides.csv",      # optional
     "people_overrides.json",   # optional (in-tool edits)
     "wiki_cache.json",         # optional (Wikipedia influence cache)
+    "funder_notes.json",       # funder research and conversations, read by build_prospects.py
     "events/2025-11-fundraiser.csv",  # house-party guest list (Paperless export, RSVP statuses)
     "events/2026-09-fundraiser.csv",  # house-party guest list (name,email,status)
 ]

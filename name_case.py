@@ -60,9 +60,9 @@ def fix_name_case(name):
 
 if __name__ == "__main__":
     tests = ["John ARNOLD", "Barry cooper", "arthur williams", "Martin chilewich", "JOHN ARNOLD",
-             "Ana Margarida Amorim dos Santos", "Colin K-D", "R.A.E. Wells", "Hugh McKINSEY",
+             "Ana Margarida Amorim dos Santos", "John K-D", "R.A.E. Wells", "Hugh McKINSEY",
              "Bill DE BLASIO", "Ludwig van beethoven", "PATRICK O'BRIEN", "John Arnold Jr.",
              "Martin Luther King III", "Council on Criminal Justice", "ABNY Foundation",
-             "An expert roundtable", "MJ Slaby", "DeRay McKesson", "jean-paul SARTRE", "Denise DHR"]
+             "An expert roundtable", "MJ Slaby", "DeRay McKesson", "jean-paul SARTRE", "Jane DHR"]
     for t in tests:
         print(f"{t!r:36} -> {fix_name_case(t)!r}")
