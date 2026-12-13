@@ -143,7 +143,7 @@ function pushEdit(tid,text){
   try{ fetch(BACKEND_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},
       body:JSON.stringify({pass:loadPass()||"",key,override:o})}).catch(()=>{}); }catch(e){}
   render();
-  toast("Saved. You see it now; everyone else sees it after the next rebuild (7am or 7pm).");
+  toast("Saved. You see it now; everyone else sees it after the next rebuild (early morning or evening).");
 }
 function toast(t){ const m=$("#toast"); m.textContent=t; m.style.display="block"; clearTimeout(m._t); m._t=setTimeout(()=>m.style.display="none",4200); }
 function texts(){

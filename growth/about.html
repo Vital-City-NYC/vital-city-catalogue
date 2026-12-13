@@ -173,7 +173,7 @@
         </div>
       
   <h2>How often it refreshes</h2>
-  <p>Twice a day, at 11:00 and 23:00 UTC (≈ 7am and 7pm ET). The same GitHub Action that updates the Contact tool also runs <code>growth_pull.py</code> → <code>encrypt_growth.py</code> and pushes the new encrypted file. The second run is mainly for resilience — GitHub's scheduler often delays or skips cron jobs, so the evening run catches a missed morning one. The "Last refresh" timestamp at the top of the dashboard tells you exactly when this snapshot was taken.</p>
+  <p>Twice a day, at 11:00 and 23:00 UTC (7am and 7pm in summer, 6am and 6pm in winter). The same GitHub Action that updates the Contact tool also runs <code>growth_pull.py</code> → <code>encrypt_growth.py</code> and pushes the new encrypted file. The second run is mainly for resilience — GitHub's scheduler often delays or skips cron jobs, so the evening run catches a missed morning one. The "Last refresh" timestamp at the top of the dashboard tells you exactly when this snapshot was taken.</p>
 
   <h2>Confidentiality</h2>
   <p>This page uses the same passphrase as the Contact tool and the same end-to-end encryption (AES-256-GCM, PBKDF2-SHA256 600k rounds). The dashboard contains aggregate metrics but no PII; it's password-protected anyway to keep our growth numbers internal.</p>

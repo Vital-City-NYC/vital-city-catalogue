@@ -429,7 +429,7 @@ function pushEdit(key,override){
   saveLocal(key,override);
   boot(RAW);
   // vcSave (../toolkit.js) says in the corner of the page whether it saved, and keeps the change if it didn't
-  if(window.vcSave) window.vcSave(key,override).then(r=>{ if(r&&r.ok) flashMsg("Saved. You see it now; everyone else sees it after the next update (7am or 7pm)."); });
+  if(window.vcSave) window.vcSave(key,override).then(r=>{ if(r&&r.ok) flashMsg("Saved. You see it now; everyone else sees it after the next update (early morning or evening)."); });
 }
 function flashMsg(t){ let m=document.getElementById("editToast"); if(!m){ m=document.createElement("div"); m.id="editToast";
   m.style.cssText="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--vc-black);color:var(--vc-white);padding:10px 16px;font-size:12.5px;z-index:700";
@@ -638,7 +638,7 @@ function boot(d){
   </div>
 
   <div class="card" id="grants">
-    <div class="ins edithelp"><b>This page is editable.</b> Use <b>Edit</b> next to any funder or conversation, or the <b>+ Add</b> links under each table. You see a change at once; everyone else sees it after the next rebuild, at 7am and 7pm. Every change is also written to the <a href="${SHEET_URL}" target="_blank" rel="noopener">shared edit sheet</a>, which records who changed what and when. Reader counts for a newly added funder fill in at the next rebuild.</div>
+    <div class="ins edithelp"><b>This page is editable.</b> Use <b>Edit</b> next to any funder or conversation, or the <b>+ Add</b> links under each table. You see a change at once; everyone else sees it after the next rebuild, early morning and evening. Every change is also written to the <a href="${SHEET_URL}" target="_blank" rel="noopener">shared edit sheet</a>, which records who changed what and when. Reader counts for a newly added funder fill in at the next rebuild.</div>
     <h2>Current funders &mdash; renew and grow</h2>
     <div class="hint">The eight institutions named on <a href="https://www.vitalcitynyc.org/about/" target="_blank" rel="noopener">vitalcitynyc.org/about</a> (read Aug 2026), with what the subscriber file shows about each relationship. Reader counts are floors.</div>
     <table class="tbl"><thead><tr><th>Funder &middot; focus &middot; beat fit</th><th>Readers</th><th>Engaged</th><th>Donors</th><th>Who</th><th>Note</th></tr></thead>

@@ -676,7 +676,7 @@
         <button class="btn" id="edCopyLink" title="Copy a link that opens this person's card (needs the passphrase to view)">🔗 Copy link</button>
         <button class="btn" id="edRevertGuess" style="display:none" title="Turn this name back into a gray, unconfirmed guess (undoes a confirmation). The name text stays; it just goes back to looking like an educated guess.">↩ Revert to guess</button>
         <button class="btn" id="edDelete" style="margin-left:auto;border-color:var(--vc-magenta);color:var(--vc-magenta)" title="Remove this person from the tool for everyone. (If they still come from a live source like Ghost or Donorbox, they'll return on the next refresh.)">Delete entry</button>
-        <span class="lbl-note">You see a change right away, and everyone else does after the next update (7am or 7pm). The corner of the page says whether it saved.</span>
+        <span class="lbl-note">You see a change right away, and everyone else does after the next update (early morning or evening). The corner of the page says whether it saved.</span>
       </div>
     </div>
   </div>
@@ -1434,7 +1434,7 @@ async function loadShared(){
   // Sept. 16 to Oct. 8, 2026).
   if(L.edits){ const ov=loadOverrides(), lost=Object.keys(ov).filter(k=>!L.edits[k]&&!(window.vcUnsaved&&vcUnsaved().includes(k))&&!SENT.has(k));
     const el=$("#lostEdits"); el.hidden=!lost.length;
-    if(lost.length){ el.innerHTML=`${lost.length===1?"One edit":lost.length+" edits"} made on this device ${lost.length===1?"isn't":"aren't"} in the shared sheet yet. If you made ${lost.length===1?"it":"them"} since the last update (7am and 7pm), ${lost.length===1?"it":"they"} will show up by itself. <button class="btn" id="sendLost">Send ${lost.length===1?"it":"them"} again</button>`;
+    if(lost.length){ el.innerHTML=`${lost.length===1?"One edit":lost.length+" edits"} made on this device ${lost.length===1?"isn't":"aren't"} in the shared sheet yet. If you made ${lost.length===1?"it":"them"} since the last update (early morning and evening), ${lost.length===1?"it":"they"} will show up by itself. <button class="btn" id="sendLost">Send ${lost.length===1?"it":"them"} again</button>`;
       $("#sendLost").onclick=()=>{ lost.forEach(k=>{ SENT.add(k); pushOverride(k,ov[k]); }); el.hidden=true; }; } }
   render();
 }
@@ -1450,7 +1450,7 @@ function followForm(p){
     <label class="wide">Next step<input name="next" value="${v(f.next)}"></label>
     <label>Do it by<input name="nextd" type="date" value="${v(f.nextd)}"></label>
     <div class="fubtns"><button class="btn primary" type="submit">Save follow-up</button><button class="btn" type="button" id="fuToday">Contacted today</button></div></form>
-    <div class="dtCav">Everyone with the passphrase sees this after the next update, 7am or 7pm. A next step due within a week shows on the toolkit's home page.</div>`;
+    <div class="dtCav">Everyone with the passphrase sees this after the next update, early morning or evening. A next step due within a week shows on the toolkit's home page.</div>`;
 }
 function saveFollow(p,form){
   const g=k=>form.elements[k].value.trim(), o={who:g("who"),last:g("last"),how:g("how"),next:g("next"),nextd:g("nextd"),at:new Date().toISOString()};
