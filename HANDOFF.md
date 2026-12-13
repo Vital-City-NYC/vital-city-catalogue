@@ -163,6 +163,14 @@ Single file: `network/index.html`.
 
 ---
 
+### Saving, search, Today and Review (all tools)
+
+- **Saving** goes through `vcSave(key, override)` in `toolkit.js`. It reads the Apps Script's answer, says in the corner of the page whether the edit saved, and keeps unsaved edits in the browser (`vc_outbox`) to send again. The script replaces a key's whole row, so add to what is there (`links.enc` carries the saved rows as `edits`).
+- **Keys in the store**: an email or `name:<name>` is a contact edit; `prospect:<key>` a Prospects edit; `followup:<email>` a donor follow-up; `mention:<url>` an answer from the Review page. `build_network.py` ignores the last two; `build_links.py` reads them.
+- **`build_links.py`** runs last and writes `data/links.enc` (joins between tools, the Today list, reporters per article), `data/search.enc` (the search box) and `data/review.enc` (the Review lists).
+- **Zipped files**: an encrypted file with `"gz": 1` holds gzipped JSON. Contacts, Press, links, search and review do; unzip after decrypting. `growth/data.enc` is not zipped, because programs outside this repo read it.
+- **Subscriber count**: `listSize(data)` in `growth/index.html` and `list` in `links.enc` are Ghost's count. Use Mailchimp's total only under Mailchimp's own rates.
+
 ## 9. Honesty rules baked in (don't break these)
 
 - **Ghost vs GA4 count visitors differently** — never compare head-to-head; watch direction, not level.

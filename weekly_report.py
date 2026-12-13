@@ -14,7 +14,7 @@ Passphrase: read from $VC_NETWORK_PASS if set, else from the macOS Keychain
   (`security find-generic-password -s vc-network-pass -w`).
 No secret is stored in this file.
 """
-import json, base64, os, sys, subprocess, urllib.request
+import json, base64, gzip, os, sys, subprocess, urllib.request
 from datetime import datetime, timedelta, timezone
 from collections import Counter
 import statistics as st
@@ -41,7 +41,8 @@ def fetch_decrypt(path, passphrase):
     b = json.loads(raw)
     key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32,
                      salt=base64.b64decode(b["salt"]), iterations=b["iters"]).derive(passphrase.encode())
-    return json.loads(AESGCM(key).decrypt(base64.b64decode(b["iv"]), base64.b64decode(b["ct"]), None))
+    plain = AESGCM(key).decrypt(base64.b64decode(b["iv"]), base64.b64decode(b["ct"]), None)
+    return json.loads(gzip.decompress(plain) if b.get("gz") else plain)
 
 def d(s):
     try: return datetime.strptime(str(s)[:10], "%Y-%m-%d").date()

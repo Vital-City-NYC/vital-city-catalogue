@@ -220,6 +220,13 @@
   .daterow input{font:inherit;font-size:12px;padding:5px 6px;border:1px solid var(--vc-black);border-radius:0;background:#fff;width:46%}
   .sub-d{font-size:10px;color:var(--vc-charcoal);margin-top:2px;white-space:nowrap}
   .rn-lapsed{color:#c8102e;font-weight:700} .rn-due{color:#b85a00;font-weight:700}
+  .fuform{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 12px;margin:4px 0 6px}
+  .fuform label{font-size:12px;font-weight:600;color:var(--vc-charcoal);display:block}
+  .fuform input{display:block;width:100%;margin-top:3px;font:inherit;font-size:13px;color:var(--vc-black);background:var(--vc-white);border:1px solid var(--vc-cloud);padding:6px 8px}
+  .fuform .wide{grid-column:span 2}
+  .fubtns{grid-column:1/-1;display:flex;gap:8px}
+  @media(max-width:560px){.fuform{grid-template-columns:1fr 1fr}}
+  #lostEdits{font-size:12.5px;line-height:1.5;padding:8px 30px;color:var(--vc-black)}
   .renewbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0;padding:8px 10px;border:1px solid var(--vc-cloud)}
   .renewbar .rbLabel{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
   .renewbar input{width:3.4em;font:inherit;font-size:12px;padding:1px 3px;text-align:right}
@@ -445,8 +452,9 @@
     <div class="sub">Everyone in Vital City's orbit — newsletter subscribers, contributors, contacts and donors — searchable by type and category. Filter to any subset, then export it, copy its emails, or email the group.</div>
   </header>
   <div class="stats" id="stats"></div>
-  <div class="statsnote" title="In Mailchimp every email address is its own line; here, all of a person's known addresses are merged into one record. So a subscriber on the list under 2 or 3 emails counts once here, and these totals can read slightly lower than Mailchimp's raw counts.">Counts above are <b>unique people</b> — anyone subscribed under 2 or 3 email addresses is counted once, so these totals can read a little lower than Mailchimp's raw subscriber count (which counts addresses).</div>
+  <div class="statsnote" id="listSize">These tiles count people. Someone subscribed under two or three email addresses is counted once.</div>
   <div class="activitybar" id="activityBar" title="A quick pulse of recent movement: new newsletter sign-ups, people who unsubscribed, and money raised (with the number of gifts) over the last 7 and 30 days. Refreshes daily."></div>
+  <div id="lostEdits" hidden></div>
   <div class="controls">
     <span class="toghint">Show:</span>
     <div class="toggles">
@@ -655,20 +663,20 @@
         <ul>
           <li><b>Automatic, daily:</b> newsletter subscribers (from Ghost) and authors (from newly published pieces) refresh on their own.</li>
           <li><b>Manual:</b> donors (a Donorbox export) and any whole new list — hand the CSV to Claude Code to fold in.</li>
-          <li><b>Edits &amp; manual adds here</b> save automatically to the shared store; they show for you now and for everyone on the next daily refresh.</li>
+          <li><b>Edits &amp; manual adds here</b> go to the shared store. They show for you now and for everyone after the next update, and the corner of the page says whether they saved.</li>
         </ul>
         <a id="edSheetLink" href="#" target="_blank" rel="noopener">Open the Google Sheet ↗</a>
         <div class="updcaution">To add several people at once, use the Sheet's <b>"Add people"</b> tab (plain columns) — those rows flow in on the next refresh. Otherwise make changes <b>through this tool</b>; editing the <code>overrides</code> tab's raw JSON by hand is fragile (deleting a row to undo is fine).</div>
       </div>
       <div class="modalbtns">
-        <button class="btn primary" id="edSave" title="Save your changes (shortcut: ⌘-Enter / Ctrl-Enter). They're stored for everyone automatically — you see them now, others on the next daily refresh.">Save <span style="font-weight:400;opacity:.7;font-size:11px">⌘↵</span></button>
+        <button class="btn primary" id="edSave" title="Save your changes (shortcut: ⌘-Enter / Ctrl-Enter). You see them now, everyone else after the next update. The corner of the page says whether they saved.">Save <span style="font-weight:400;opacity:.7;font-size:11px">⌘↵</span></button>
         <button class="btn" id="edCancel" title="Close without saving any changes.">Cancel</button>
         <button class="btn" id="edCopyCard" title="Copy everything on this card as plain text.">⧉ Copy card</button>
         <button class="btn" id="edEmailCard" title="Open a Gmail draft with everything on this card (also copies it).">✉ Email this card</button>
         <button class="btn" id="edCopyLink" title="Copy a link that opens this person's card (needs the passphrase to view)">🔗 Copy link</button>
         <button class="btn" id="edRevertGuess" style="display:none" title="Turn this name back into a gray, unconfirmed guess (undoes a confirmation). The name text stays; it just goes back to looking like an educated guess.">↩ Revert to guess</button>
         <button class="btn" id="edDelete" style="margin-left:auto;border-color:var(--vc-magenta);color:var(--vc-magenta)" title="Remove this person from the tool for everyone. (If they still come from a live source like Ghost or Donorbox, they'll return on the next refresh.)">Delete entry</button>
-        <span class="lbl-note">Saved for everyone automatically — shows for you now, for everyone on the next daily refresh.</span>
+        <span class="lbl-note">You see a change right away, and everyone else does after the next update (7am or 7pm). The corner of the page says whether it saved.</span>
       </div>
     </div>
   </div>
@@ -830,7 +838,9 @@ async function decryptBlob(pass,blob){
   const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);
   const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64d(blob.salt),iterations:blob.iters,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
   const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(blob.iv)},key,b64d(blob.ct));
-  return JSON.parse(new TextDecoder().decode(pt));
+  // zipped before sealing (blob.gz), so the download is a fraction of the size
+  const raw=blob.gz?await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer():pt;
+  return JSON.parse(new TextDecoder().decode(raw));
 }
 
 const PASSKEY="vc_net_pass";
@@ -914,7 +924,7 @@ function buildStats(){
   const unsub=PEOPLE.length-cur.length;
   const S=[
     [cur.length.toLocaleString(),"people","all","Unique people in the tool right now — each individual counted once even if they have multiple emails. Click to reset all filters.",""],
-    [memTotal.toLocaleString(),"subscribers","subs","Unique newsletter subscribers — each person counted once, even if they're on the Mailchimp list under 2 or 3 email addresses. So this number can read a little lower than Mailchimp's raw subscriber count (which counts addresses, not people). Click to toggle the Subscribers filter.",""],
+    [memTotal.toLocaleString(),"subscribers","subs","Unique newsletter subscribers — each person counted once, even if they're on the list under 2 or 3 email addresses. So this number reads lower than Ghost's count of the list, given just below. Click to toggle the Subscribers filter.",""],
     [donors.toLocaleString(),"donors","donors","Donors — toggle the Donors filter",""],
     [auth.toLocaleString(),"authors","authors","Vital City contributors — toggle the Authors filter",""],
     [press.toLocaleString(),"press","press","Curated press/media contacts — reporters and editors. Some are also subscribers or donors. Click to toggle the Press filter.",""],
@@ -1043,6 +1053,7 @@ function unconfirmedCount(){
   },0);
 }
 function init(){
+  (function go(n){ if(window.vcLinks) loadShared(); else if(n) setTimeout(()=>go(n-1),80); })(60);
   buildStats();
   computeActivity();
   buildFacets();
@@ -1387,18 +1398,66 @@ const OVKEY="vc_overrides";
 // Google Apps Script /exec URL of the shared edit store. When set, edits are
 // pushed here (in addition to this device) so they persist for everyone via the
 // daily refresh. Empty = device-only (export-and-publish fallback still works).
-const BACKEND_URL="https://script.google.com/macros/s/AKfycbw-lsFo3rHWZX3BnL0mEOo1kgRGqcsznH8WC3e5bcEu95zuwMG7NSCYpazP2Z4z7w3hPQ/exec";
 // Edit URL of the Google Sheet that backs the shared edit store (for the "view it" link).
 const SHEET_URL="https://docs.google.com/spreadsheets/d/1XmLmlVsZOElAcj-0X-hFCnSes66tRLf3vY3ndbdkZSM/edit";
 function loadOverrides(){ try{return JSON.parse(localStorage.getItem(OVKEY)||"{}");}catch(e){return {};} }
-// Fire-and-forget save to the shared store. Auth = the passphrase the viewer
-// entered (held on this device after unlock), never shipped in the page source.
-function pushOverride(key,override){
-  if(!BACKEND_URL) return;
-  try{
-    fetch(BACKEND_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify({pass:loadPass()||"",key:key,override:override})}).catch(()=>{});
-  }catch(e){}
+// Save to the shared store and say whether it worked (vcSave, ../toolkit.js).
+// The store keeps one row per person and replaces it whole, so an edit made
+// here is added to what the store already held when last night's build read it
+// (STORED): a star set on this device no longer wipes a name fixed on another.
+let STORED={}, storedIn, STORED_READY=new Promise(r=>{ storedIn=r; setTimeout(r,8000); });
+function pushOverride(key,override,whole){
+  return STORED_READY.then(()=>{
+    const o=whole?override:Object.assign({}, STORED[key]||{}, override);
+    STORED[key]=o;
+    return window.vcSave?window.vcSave(key,o):{ok:false};
+  });
+}
+// Donor follow-ups: who is handling someone, the last contact and the next
+// step. Each is its own row ("followup:<email>") so it can't disturb the
+// person's name or tags. The nightly build shares them through data/links.enc;
+// this device's newer ones win until then.
+const FUKEY="vc_followups";
+let FOLLOW={};
+const localFollow=()=>{ try{ return JSON.parse(localStorage.getItem(FUKEY)||"{}"); }catch(e){ return {}; } };
+const followOf=p=>FOLLOW[(p.e||"").toLowerCase()]||null;
+async function loadShared(){
+  FOLLOW=localFollow();
+  const L=window.vcLinks?await window.vcLinks():null; if(!L){ storedIn(); return; }
+  STORED=Object.assign({}, L.edits||{}, STORED); storedIn();
+  const built=L.generated_at||"", mine=localFollow(), shared={};
+  for(const [e,x] of Object.entries(L.people||{})) if(x.fw) shared[e]=x.fw;
+  for(const [e,f] of Object.entries(mine)) if(!shared[e]||(f.at||"")>(shared[e].at||"")) shared[e]=f;
+  FOLLOW=shared;
+  if(L.list&&L.list.n){ $("#listSize").innerHTML=`<b>Newsletter list: ${L.list.n.toLocaleString()}</b> addresses, by Ghost's count on ${apShort(L.list.asof)}. The tiles count people, and some subscribe under two or three addresses, so the subscribers tile is lower.`; }
+  // Edits made here that the shared store has never had (saving was broken from
+  // Sept. 16 to Oct. 8, 2026).
+  if(L.edits){ const ov=loadOverrides(), lost=Object.keys(ov).filter(k=>!L.edits[k]&&!(window.vcUnsaved&&vcUnsaved().includes(k))&&!SENT.has(k));
+    const el=$("#lostEdits"); el.hidden=!lost.length;
+    if(lost.length){ el.innerHTML=`${lost.length===1?"One edit":lost.length+" edits"} made on this device ${lost.length===1?"isn't":"aren't"} in the shared sheet yet. If you made ${lost.length===1?"it":"them"} since the last update (7am and 7pm), ${lost.length===1?"it":"they"} will show up by itself. <button class="btn" id="sendLost">Send ${lost.length===1?"it":"them"} again</button>`;
+      $("#sendLost").onclick=()=>{ lost.forEach(k=>{ SENT.add(k); pushOverride(k,ov[k]); }); el.hidden=true; }; } }
+  render();
+}
+const SENT=new Set();
+function followBits(f){ return f?[f.who?`Handled by ${f.who}`:"", f.last?`last contact ${apShort(f.last)}${f.how?` (${f.how})`:""}`:"", f.next?`next: ${f.next}${f.nextd?`, ${apShort(f.nextd)}`:""}`:(f.nextd?`next step ${apShort(f.nextd)}`:"")].filter(Boolean):[]; }
+function followForm(p){
+  const f=followOf(p)||{}, who=[...new Set(Object.values(FOLLOW).map(x=>x.who).filter(Boolean))].sort();
+  const v=x=>esc(x||"");
+  return `<form id="fuForm" class="fuform" autocomplete="off">
+    <label>Who's handling this<input name="who" list="fuWho" value="${v(f.who)}"><datalist id="fuWho">${who.map(w=>`<option value="${v(w)}">`).join("")}</datalist></label>
+    <label>Last contact<input name="last" type="date" value="${v(f.last)}"></label>
+    <label>How<input name="how" value="${v(f.how)}" placeholder="Email, call, lunch"></label>
+    <label class="wide">Next step<input name="next" value="${v(f.next)}"></label>
+    <label>Do it by<input name="nextd" type="date" value="${v(f.nextd)}"></label>
+    <div class="fubtns"><button class="btn primary" type="submit">Save follow-up</button><button class="btn" type="button" id="fuToday">Contacted today</button></div></form>
+    <div class="dtCav">Everyone with the passphrase sees this after the next update, 7am or 7pm. A next step due within a week shows on the toolkit's home page.</div>`;
+}
+function saveFollow(p,form){
+  const g=k=>form.elements[k].value.trim(), o={who:g("who"),last:g("last"),how:g("how"),next:g("next"),nextd:g("nextd"),at:new Date().toISOString()};
+  const e=(p.e||"").toLowerCase(); FOLLOW[e]=o;
+  const m=localFollow(); m[e]=o; try{ localStorage.setItem(FUKEY,JSON.stringify(m)); }catch(_){}
+  if(window.vcSave) window.vcSave("followup:"+e,o);
+  render();
 }
 function personKey(p){ return p.e || ("name:"+(p.n||"").toLowerCase()); }
 function realPrimary(emails){ return (emails||[]).find(e=>!e.endsWith("vitalcitynyc.org"))||(emails&&emails[0])||""; }
@@ -1439,10 +1498,10 @@ function deleteEntry(key){
   PEOPLE=PEOPLE.filter(x=>x!==p);
   closeEdit(); buildStats(); syncToggles(); render();
   toastAction(`Deleted ${p.n||p.e||"entry"}`, "Undo", ()=>{
-    const o=loadOverrides();
+    const o=loadOverrides(); if(STORED[key]) delete STORED[key].deleted;
     if(prevOv) o[key]=prevOv; else delete o[key];
     localStorage.setItem(OVKEY,JSON.stringify(o));
-    pushOverride(key, prevOv||{deleted:false});            // un-delete in the shared store
+    pushOverride(key, prevOv||{deleted:false}, !prevOv&&!STORED[key]);            // un-delete in the shared store
     PEOPLE.push(p); buildStats(); syncToggles(); render(); toast("Restored");
   });
 }
@@ -1576,6 +1635,7 @@ function openDetail(key){
       + row("Press handle",p.ptw?esc(p.ptw):""))
     + sec("Newsletter",eng)
     + sec("Giving",don)
+    + ((p.don||(p.pros||0)>=4||followOf(p))&&p.e?sec("Follow-up",followForm(p)):"")
     + sec("Contributions", p.auth?
         row("Pieces written",(p.arts||0)+"")+row("Byline",esc(p.aname||"")):"")
     + `<div id="dtLinks"></div>`
@@ -1584,6 +1644,9 @@ function openDetail(key){
       + row("Name",p.ns==="given"?"Confirmed by a person":"Inferred from the email address"));
 
   $("#detailModal").style.display="flex";
+  const fu=$("#fuForm");
+  if(fu){ fu.addEventListener("submit",e=>{ e.preventDefault(); saveFollow(p,fu); });
+    $("#fuToday").addEventListener("click",()=>{ fu.elements.last.value=isoDay(new Date()); saveFollow(p,fu); }); }
   $("#dtEdit").focus();
   fillToolkitLinks(p, key, row, sec);
 }
@@ -1627,13 +1690,13 @@ function exportDonorsCSV(){
   annotateGiving(PEOPLE);
   const money=v=>(+v||0).toFixed(2);
   const cols=["first_name","last_name","name","email","institution","first_gift_date","first_gift_amount","last_gift_date",
-    "last_gift_amount","total_given","number_of_gifts","renew_by","renewal_status","gives_monthly","every_gift"];
+    "last_gift_amount","total_given","number_of_gifts","renew_by","renewal_status","gives_monthly","handled_by","last_contact","how","next_step","next_step_by","every_gift"];
   const rows=allDonors().slice().sort((a,b)=>(a.dren||"9").localeCompare(b.dren||"9"));
   const lines=[cols.join(",")];
   rows.forEach(p=>{
     const g=(p.dgifts||[]).filter(x=>x&&x[0]); const lastAmt=g.length?g[g.length-1][1]:"";
     lines.push([firstName(p),lastName(p),p.n,p.e||"",p.inst||"",p.dfirst||"",p.dfirst?money(p.dfamt):"",p.dlast||"",
-      lastAmt===""?"":money(lastAmt),money(p.damt),p.dcnt||0,p.dren||"",RENEW_LABEL[p.dstat]||"",p.dmonthly?"yes":"no",
+      lastAmt===""?"":money(lastAmt),money(p.damt),p.dcnt||0,p.dren||"",RENEW_LABEL[p.dstat]||"",p.dmonthly?"yes":"no",...["who","last","how","next","nextd"].map(k=>(followOf(p)||{})[k]||""),
       g.map(x=>x[0]+" $"+money(x[1])+(x[3]?" monthly":"")).join("; ")].map(csvCell).join(","));
   });
   const blob=new Blob([lines.join("\n")],{type:"text/csv;charset=utf-8"});
@@ -1742,7 +1805,7 @@ function revertGuess(){
   const ov=loadOverrides();
   if(ov[editKey]){ delete ov[editKey].n; delete ov[editKey].fn; delete ov[editKey].ln; if(Object.keys(ov[editKey]).length===0) delete ov[editKey]; }
   localStorage.setItem(OVKEY,JSON.stringify(ov));
-  pushOverride(editKey, ov[editKey]||{});   // backend replaces the stored row, so the name override is cleared everywhere
+  pushOverride(editKey, ov[editKey]||{}, true);   // backend replaces the stored row, so the name override is cleared everywhere
   delete p.fn; delete p.ln;                  // drop the explicit split so it falls back to the email guess
   p.ns="guess";                              // back to a gray, unconfirmed guess (the name text stays)
   closeEdit(); render(); toast("Name set back to a gray guess");
@@ -1788,6 +1851,7 @@ function cardText(p){
     ["Last gift",p.dlast?p.dlast.slice(0,10):"—"],["Status",p.dcnt>1?"Repeat":"First-time"],
     ["First gift",p.dfirst?p.dfirst+" ($"+Math.round(p.dfamt).toLocaleString()+")":""],
     ["Renew by",p.dren||""],["Renewal",RENEW_LABEL[p.dstat]||""]]);
+  { const f=followOf(p); if(f) S("Follow-up",[["Handled by",f.who],["Last contact",[f.last,f.how].filter(Boolean).join(", ")],["Next step",f.next],["By",f.nextd]]); }
   if(p.auth) S("Contributions",[["Pieces written",String(p.arts||0)],["Byline",p.aname||""]]);
   if(p.note) S("Notes",[["Note",p.note]]);
   S("Provenance",[["Sources",(p.src||[]).join(", ")],["Name",p.ns==="given"?"Confirmed by a person":"Inferred from the email address"]]);
@@ -1974,7 +2038,7 @@ function updateHash(){
   const s=currentState(), o={};
   if(s.want.mem)o.m=s.want.mem; if(s.want.don)o.d=s.want.don; if(s.want.auth)o.a=s.want.auth; if(s.want.press)o.pr=s.want.press;
   if(s.cats.length)o.c=s.cats; if(s.q)o.q=s.q; if(s.dFrom)o.f=s.dFrom; if(s.dTo)o.t=s.dTo;
-  if(s.repeat)o.r=1; if(s.unsub)o.u=1; if(s.onlyUnsub)o.o=1; if(s.star)o.st=1; if(s.wiki)o.wk=1; if(s.multisub)o.ms=1;
+  if(s.repeat)o.r=1; if(s.renew)o.rn=1; if(s.unsub)o.u=1; if(s.onlyUnsub)o.o=1; if(s.star)o.st=1; if(s.wiki)o.wk=1; if(s.multisub)o.ms=1;
   if(s.noEmail)o.ne=1;   // was missing, so a reload or a shared link silently dropped it
   if(s.name && s.name!=="any") o.nm=s.name;
   if(s.engagement && s.engagement!=="any") o.eg=s.engagement;
@@ -2017,7 +2081,7 @@ function applyHash(){
       // Show the match (or everyone the name could mean) in the list behind the card.
       if(!o.q) o.q=authorHit?authorHit.n:o.author.split(" ").slice(-1)[0];
     }
-    applyState({want:{mem:o.m||0,don:o.d||0,auth:o.a||0,press:o.pr||0},cats:o.c||[],q:o.q||"",dFrom:o.f||"",dTo:o.t||"",repeat:!!o.r,unsub:!!o.u,onlyUnsub:!!o.o,star:!!o.st,wiki:!!o.wk,multisub:!!o.ms,noEmail:!!o.ne,noName:!!o.nn,name:o.nm||"any",engagement:o.eg||"any",house:o.hp||"any",sortKey:o.sk||"last",sortDir:o.sd||1});
+    applyState({want:{mem:o.m||0,don:o.d||0,auth:o.a||0,press:o.pr||0},cats:o.c||[],q:o.q||"",dFrom:o.f||"",dTo:o.t||"",repeat:!!o.r,renew:!!o.rn,unsub:!!o.u,onlyUnsub:!!o.o,star:!!o.st,wiki:!!o.wk,multisub:!!o.ms,noEmail:!!o.ne,noName:!!o.nn,name:o.nm||"any",engagement:o.eg||"any",house:o.hp||"any",sortKey:o.sk||"last",sortDir:o.sd||1});
     if(o.author){
       if(authorHit) openDetail(personKey(authorHit));
       else toast(`No single contact matches ${o.author}; showing the closest names.`);
@@ -2222,7 +2286,7 @@ function rowHTML(p){
       <td><span class="nm${g}"${nmTitle}>${esc(np.last)||'<span class="muted">—</span>'}</span>${acts}</td>
       <td data-label="Type(s)" class="c-type${bl((p.types&&p.types.length)||p.press||p.wiki||p.frreview||(p.pros||0)>=4||(p.hp&&p.hp.length))}">${(p.pros||0)>=4?`<span class="badge b-pros" title="Likely fundraising prospect — ${esc(p.prosw||"")}. Describes fit, not wealth. Sitting officials, role mailboxes, students and staff are excluded from this flag.">$ PROSPECT</span> `:''}${fundraisingReviewBadge(p)}${hpBadge(p)}${p.wiki?`<span class="badge b-wiki" title="Notable — appears to have an English Wikipedia page (matched conservatively from context clues, so it's a rough signal of public profile, not a verified fact).">★ NOTABLE</span> `:''}${p.press?`<span class="badge b-press" title="Curated press contact${p.poutlet?' · '+esc(p.poutlet):''}${p.ptw?' · '+esc(p.ptw):''}">PRESS</span> `:''}${types}</td>
       <td data-label="Subscriber" class="c-mem${bl(p.unsub||p.mem)}">${p.unsub?`<span class="badge" style="background:#c8102e;color:#fff"${p.udate?` title="Unsubscribed ${esc(p.udate)}"`:''}>Unsubscribed</span>${p.udate?`<div class="sub-d">on ${esc(p.udate)}</div>`:''}`:(p.mem?`<span class="badge b-mem"${p.since?` title="Subscribed ${esc(p.since)}"`:''}>Subscriber${p.since?" '"+p.since.slice(2,4):""}</span>${p.since?`<div class="sub-d">since ${esc(p.since)}</div>`:''}${(p.erate||p.eopen)?`<span class="erate" title="Engagement score ${engScore(p)} of 200 — Mailchimp star rating (${p.erate||0} of 5) x 20, plus open rate (${p.eopen||0}%). This is what 'Most engaged' sorts by, and it's the same score the Growth dashboard uses to pick power readers.${p.eclick?` Click rate ${p.eclick}%.`:''} Note: Apple Mail's auto-open can inflate open rates, and a brand-new subscriber can show a high % off just a few emails.">★${p.erate||0} · ${p.eopen||0}% opens</span>`:''}`:'<span class="muted">—</span>')}</td>
-      <td data-label="Donor" class="c-don${bl(p.don)}">${p.don?`<span class="badge b-don">$${Math.round(p.damt).toLocaleString()}</span>${p.dlast?`<div class="sub-d">last ${p.dlast}</div>`:''}${p.dren?`<div class="sub-d">renew <span class="rn-${p.dstat}">${p.dstat==="monthly"?"monthly":esc(p.dren)}</span></div>`:''}`:'<span class="muted">—</span>'}</td>
+      <td data-label="Donor" class="c-don${bl(p.don)}">${p.don?`<span class="badge b-don">$${Math.round(p.damt).toLocaleString()}</span>${p.dlast?`<div class="sub-d">last ${p.dlast}</div>`:''}${p.dren?`<div class="sub-d">renew <span class="rn-${p.dstat}">${p.dstat==="monthly"?"monthly":esc(p.dren)}</span></div>`:''}${followBits(followOf(p)).length?`<div class="sub-d">${esc(followBits(followOf(p)).join("; "))}</div>`:''}`:'<span class="muted">—</span>'}</td>
       <td data-label="Institution" class="c-inst${bl(p.inst)}">${esc(p.inst)||'<span class="muted">—</span>'}</td>
       <td data-label="Email" class="em${p.unsub?' unsub':''}${bl(p.emails&&p.emails.length)}">${emailCell}</td>
     </tr>`;

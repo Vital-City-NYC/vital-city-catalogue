@@ -45,6 +45,7 @@
   var VC_PEOPLE = /\b(Elizabeth|Liz) Glazer|\bGlazer\b|Josh Greenman|\bGreenman\b|Greg Berman|Paul Reeping|Harry Siegel|Aaron Short/;
 
   function kindOf(p) {
+    if (p.kind_set && KIND[p.kind_set]) return p.kind_set;       // answered on the Review page
     var c = String(p.mention_context || ""), t = String(p.title || "");
     if (/originally (published|appeared) (by|in|on) Vital City|from our partners at Vital City|in partnership with Vital City|part of Vital City.s (ongoing )?series|republished (with permission )?from Vital City/i.test(c)) return "repub";
     if (p.roundup || /\bheadlines\b|\bbriefing\b|round-?up|morning read|playbook|what we.re reading|links? of the day/i.test(t)) return "roundup";
@@ -145,7 +146,7 @@
   function press(data) {
     var news = (data && data.news_mentions) || [];
     return news.filter(function (it) {
-      return it.kind === "media" && it.incidental !== true && it.verified !== false && !it.own_post
+      return it.kind === "media" && it.incidental !== true && it.verified !== false && !it.own_post && it.kind_set !== "not"
         && ["phrase not found on the page", "phrase present but used generically"].indexOf(it.verify_note) < 0
         && !/(?:^|, )Vital City$|^Story Archive|^(Public Safety|Criminal Justice) News\b|\| Page \d+ of \d+/.test(it.title || "");
     }).map(function (p) { p._kind = kindOf(p); return p; });

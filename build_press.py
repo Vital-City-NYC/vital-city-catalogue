@@ -106,7 +106,11 @@ def decrypt_blob(blob: dict, passphrase: str) -> bytes:
     import base64
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
     d = lambda x: base64.b64decode(x)
-    return AESGCM(_key(passphrase, d(blob["salt"]), blob["iters"])).decrypt(d(blob["iv"]), d(blob["ct"]), None)
+    plain = AESGCM(_key(passphrase, d(blob["salt"]), blob["iters"])).decrypt(d(blob["iv"]), d(blob["ct"]), None)
+    if blob.get("gz"):                     # zipped before sealing (encrypt_press.py)
+        import gzip
+        plain = gzip.decompress(plain)
+    return plain
 
 def person_case(name):
     """"JENIFEER PORTER GORE" -> "Jenifeer Porter Gore", keeping McX, O'X and

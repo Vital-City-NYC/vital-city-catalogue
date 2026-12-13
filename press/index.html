@@ -50,7 +50,7 @@
   .jump a:hover{color:var(--vc-cerulean)}
   /* Sections are linkable (press/#mentions etc.); keep the heading clear of the sticky bars. */
   #ask,.sect,#mentions{scroll-margin-top:96px}
-  .wrap{max-width:1180px;margin:0 auto;padding:22px 30px 70px;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:30px;align-items:start}
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 30px 70px;display:grid;grid-template-columns:minmax(0,1fr);gap:30px;align-items:start}
   @media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}}
   h2{font-size:15px;font-weight:900;margin:0 0 4px;letter-spacing:-.01em}
   .note{font-size:11.5px;color:var(--vc-charcoal);margin-bottom:12px;line-height:1.5}
@@ -312,20 +312,6 @@
   </section>
  </main>
 
- <aside id="mentions">
-   <h2>Who cites Vital City</h2>
-   <div class="note">The newest third-party publications citing Vital City, each tagged by how it uses our work. It is the same list as the growth dashboard's, from the same nightly feed. <a href="../mentions/">The full list</a> sits on a page of its own, ready to copy.</div>
-   <ul class="feed" id="newsFeed"><li class="empty">Loading&hellip;</li></ul>
-   <a class="allm" id="newsAll" href="../mentions/#press">All press mentions &rsaquo;</a>
-   <h2>Cited in government &amp; policy</h2>
-   <div class="note">Official statements, testimony and reports that cite Vital City, plus republications by policy institutions.</div>
-   <ul class="feed" id="govFeed"></ul>
-   <a class="allm" href="../mentions/#gov">All government and policy citations &rsaquo;</a>
-   <h2>Podcasts, radio &amp; video</h2>
-   <div class="note">Logged by hand, because Google News does not index audio.</div>
-   <ul class="feed" id="ledgerFeed"></ul>
-   <a class="allm" href="../mentions/#audio">All podcasts, radio and video &rsaquo;</a>
- </aside>
 </div>
 </div>
 
@@ -359,7 +345,9 @@ async function decryptBlob(pass,blob){
   const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);
   const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64d(blob.salt),iterations:blob.iters,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
   const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(blob.iv)},key,b64d(blob.ct));
-  return JSON.parse(new TextDecoder().decode(pt));
+  // zipped before sealing (blob.gz), so the download is a fraction of the size
+  const raw=blob.gz?await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer():pt;
+  return JSON.parse(new TextDecoder().decode(raw));
 }
 const PASSKEY="vc_net_pass", PASS_TTL_DAYS=90;
 function savePass(p){try{localStorage.setItem(PASSKEY,JSON.stringify({pass:p,exp:Date.now()+PASS_TTL_DAYS*864e5}));}catch{}}
@@ -1007,20 +995,6 @@ function renderOutlets(){
      <td>${(o.phones||[]).length?(o.phones||[]).map(p=>`<a href="tel:${esc(p.number.replace(/\D/g,""))}" title="${esc(p.context||"")} — read from ${esc(p.source_url||"")}">${esc(p.number)}</a>`).join("<br>"):'<span style="color:var(--vc-charcoal)">—</span>'}</td>
    </tr>`).join("")+`</tbody></table>`;
 }
-// The rail reads the growth dashboard's feed (growth/data.enc) and draws it
-// with ../mentions.js, so the three tools that show mentions show one list.
-function renderMentions(){
-  const VM=window.vcMentions, empty=t=>`<li class="empty">${t}</li>`;
-  const open=window.vcOpen?window.vcOpen("growth/data.enc"):Promise.resolve(null);
-  open.then(g=>{
-    if(!g||!VM){ $("#newsFeed").innerHTML=empty("Couldn't load the mentions feed. Try reloading."); return; }
-    const P=VM.press(g), G=VM.gov(g), L=VM.ledger(g);
-    $("#newsFeed").innerHTML=P.length?`<li class="empty sum">${VM.summary(P)}</li>`+P.slice(0,12).map(VM.pressRow).join(""):empty("Nothing in the current window.");
-    $("#newsAll").textContent=`All ${P.length} press mentions ›`;
-    $("#govFeed").innerHTML=G.items.length?G.items.slice(0,6).map(VM.govRow).join(""):empty("Nothing verified in the current window.");
-    $("#ledgerFeed").innerHTML=L.items.length?L.items.slice(0,6).map(VM.ledgerRow).join(""):empty("Nothing logged yet.");
-  });
-}
 function renderMethod(){
   const c=DATA.counts||{}, r=DATA.report||{};
   const errs=(r.errors||[]);
@@ -1276,7 +1250,7 @@ function init(){
   for(const o of DATA.outlets){ OUT[o.id]=o; DATA_DOM[o.id]=o.domain; }
   const pc=(DATA.counts?.people||0).toLocaleString()+" people · "+(DATA.counts?.outlets||0)+" outlets";
   if(window.vcStamp) vcStamp("#asof", DATA.as_of, pc); else $("#asof").textContent="Updated "+(DATA.as_of||"").slice(0,10)+" · "+pc;
-  renderBeats(); initDirectory(); renderKnown(); renderOutlets(); renderMentions(); renderMethod();
+  renderBeats(); initDirectory(); renderKnown(); renderOutlets(); renderMethod();
   // The amplify list draws late and can push the sections below it down, so a
   // linked section (press/#mentions) is lined up again once it is in.
   Promise.resolve(renderAmplify()).finally(()=>{ updateSelbar(); if(location.hash && !new URLSearchParams(location.search).get("q")) goTo(location.hash.slice(1),false); });

@@ -320,3 +320,33 @@ html.dark .vcx-scrim { background: rgba(0, 0, 0, .55); }
 .mbadge{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:1px 6px;border-radius:9px;margin:0 4px 2px 0;vertical-align:1px;white-space:nowrap;color:#fff}
 .mb-work{background:#3d7a35}.mb-people{background:#217ebe}.mb-repub{background:#7a5aa6}.mb-event{background:#c8612f}.mb-writer{background:#2f8a8a}
 .mb-roundup{background:#9a9a9a}.mb-named{background:#c9c9c6;color:#050507}.mb-unchecked{background:transparent;color:#707175;border:1px solid #b9b9b6}
+
+/* ----- Search everything (toolkit.js) ----- */
+html body nav.vckit .vckit-find {
+  font: inherit; font-size: 12px; font-weight: 600; color: var(--vc-charcoal, #707175); background: var(--vc-white, #fff);
+  border: 1px solid var(--vc-cloud, #dddddd); padding: 5px 8px 5px 10px; margin: 0 0 7px; cursor: pointer; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 10px; align-self: center;
+}
+html body nav.vckit .vckit-find:hover, html body nav.vckit .vckit-find:focus-visible { color: var(--vc-black, #050507); border-color: var(--vc-black, #050507); outline: none; }
+.vckit-find kbd { font: inherit; font-size: 11px; border: 1px solid var(--vc-cloud, #dddddd); padding: 0 5px; line-height: 1.4; }
+.vcx-find { position: fixed; inset: 0; background: rgba(5, 5, 7, .45); z-index: 1200; display: flex; justify-content: center; align-items: flex-start; padding: 9vh 16px 16px; }
+.vcx-findbox { width: 100%; max-width: 680px; max-height: 82vh; display: flex; flex-direction: column; background: var(--vc-paper, #f7f7f4); color: var(--vc-black, #050507); box-shadow: 0 18px 60px rgba(0, 0, 0, .3); }
+.vcx-findtop { display: flex; border-bottom: 1px solid var(--vc-black, #050507); }
+.vcx-findtop input { flex: 1; min-width: 0; font: inherit; font-size: 17px; padding: 15px 18px; border: 0; background: transparent; color: inherit; outline: none; }
+.vcx-findtop button { font: inherit; font-size: 12px; font-weight: 700; border: 0; background: transparent; color: var(--vc-charcoal, #707175); padding: 0 18px; cursor: pointer; }
+.vcx-findtop button:hover { color: var(--vc-black, #050507); }
+.vcx-findout { overflow-y: auto; padding: 4px 0 12px; }
+.vcx-findout .vcx-fine { padding: 4px 18px; }
+.vcx-findg { font-size: 11px; font-weight: 800; color: var(--vc-charcoal, #707175); padding: 14px 18px 3px; }
+.vcx-findr { display: block; padding: 7px 18px; text-decoration: none; color: var(--vc-black, #050507); font-size: 14px; line-height: 1.35; }
+.vcx-findr b { display: block; font-weight: 700; }
+.vcx-findr span, .vcx-findr i { font-style: normal; font-size: 12.5px; color: var(--vc-charcoal, #707175); }
+.vcx-findr span + i::before { content: " \00b7 "; }
+.vcx-findr:hover, .vcx-findr.on { background: var(--vc-cloud, #dddddd); }
+/* ----- Did it save? ----- */
+.vcx-save { position: fixed; right: 18px; bottom: 18px; z-index: 1300; display: none; max-width: 380px; padding: 10px 14px; font: 600 13px/1.4 "halyard-text", "Inter", "Helvetica Neue", Arial, sans-serif; background: #050507; color: #fff; box-shadow: 0 6px 24px rgba(0, 0, 0, .25); }
+.vcx-save.on { display: block; }
+.vcx-save.bad { background: #a0263f; }
+.vcx-save button { font: inherit; display: block; margin-top: 7px; background: #fff; color: #050507; border: 0; padding: 5px 11px; cursor: pointer; }
+@media (max-width: 640px) { .vckit-find kbd { display: none; } .vcx-find { padding: 0; } .vcx-findbox { max-height: 100vh; height: 100%; max-width: none; } .vcx-save { left: 12px; right: 12px; bottom: 12px; max-width: none; } }
+@media print { .vcx-find, .vcx-save { display: none !important; } }

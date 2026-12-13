@@ -35,10 +35,13 @@
   .mastlinks a:hover{text-decoration:underline}
   .confbar{background:var(--vc-black);color:#fff;font-size:10px;text-transform:uppercase;letter-spacing:.11em;padding:5px 30px;font-weight:700;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
-  .layout{display:grid;grid-template-columns:1fr 320px;gap:0;align-items:start;max-width:1480px;margin:0 auto}
+  .layout{max-width:1240px;display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:start;max-width:1480px;margin:0 auto}
   .layout>*{min-width:0}
   main{padding:18px 30px 60px}
-  aside.brandwatch{border-left:1px solid var(--vc-cloud);padding:18px 22px 40px;background:var(--vc-paper2);min-height:600px}
+  aside.brandwatch{padding:0 30px 60px}
+  .covgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px 34px}
+  /* Tabs hide on screen only, so a printed report still has every section. */
+  @media screen{ .layout.tabbed [data-gt]:not(.gton){display:none !important} }
   aside.brandwatch h2{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--vc-charcoal);font-weight:700;margin:14px 0 8px}
   aside.brandwatch h2:first-child{margin-top:0}
 
@@ -108,12 +111,11 @@
   /* Sticky jump-nav + section headers (page ordered by org priority:
      grow the list → donors & influence → content engine → list health → reach) */
   .secnav{position:sticky;top:0;z-index:30;background:var(--vc-paper);border-bottom:1px solid var(--vc-black);
-          margin:0 0 18px;padding:8px 2px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
-  .secnav-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.09em;font-weight:700;color:var(--vc-charcoal);white-space:nowrap}
-  .secnav a{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;
+          margin:0 0 18px;padding:8px 2px 0;display:flex;flex-wrap:wrap;gap:4px 22px;align-items:baseline}
+  .secnav button{font:inherit;font-size:14px;font-weight:700;background:none;border:0;border-bottom:3px solid transparent;padding:4px 0 6px;cursor:pointer;
     color:var(--vc-charcoal);text-decoration:none;white-space:nowrap}
-  .secnav a:hover{text-decoration:underline}
-  .secnav a.on{color:var(--vc-black);text-decoration:underline;text-underline-offset:3px}
+  .secnav button:hover,.secnav button:focus-visible{color:var(--vc-black);outline:none}
+  .secnav button.on{color:var(--vc-black);border-bottom-color:var(--vc-cerulean)}
   /* Anchor targets must clear the sticky bar, or the heading you jumped to
      sits hidden underneath it. --navh is measured from the real bar at runtime,
      because the links wrap to several rows on narrow screens (a fixed offset
@@ -125,11 +127,11 @@
      sideways when the window is too narrow. (Deliberately not a vh-based
      max-height — vh resolves to 0 in some embed/preview contexts and silently
      clipped the bar to a sliver.) */
-  .secnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
-  .secnav::-webkit-scrollbar{height:4px}
+  .secnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .secnav::-webkit-scrollbar{display:none}
   .secnav::-webkit-scrollbar-thumb{background:var(--vc-cloud);border-radius:2px}
   @media print{ .secnav{display:none} }
-  .sechead{margin:30px 0 14px;scroll-margin-top:46px;cursor:pointer;user-select:none}
+  .sechead{margin:8px 0 14px;scroll-margin-top:46px}
   .sechead-title{font-size:15px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--vc-black);
                  border-bottom:3px solid var(--vc-chartreuse);padding-bottom:6px}
   .sechead .chev{display:inline-block;width:.9em;font-size:.82em;color:var(--vc-charcoal);transition:transform .15s;transform:rotate(90deg)}
@@ -183,7 +185,7 @@
   details.readnote[open] > summary::before{content:"▾ "}
   details.pc-more{margin-top:12px}
   details.pc-more > summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--vc-cerulean)}
-  aside.brandwatch > div[style]{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  aside.brandwatch .covgrid div[style]{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   aside.brandwatch ul.feed li.xtra{display:none}
   /* .mbadge / .mb-* (mention tags) live in toolkit.css, shared with the press and mentions pages */
   aside.brandwatch ul.feed.showall li.xtra{display:list-item}
@@ -725,28 +727,13 @@
       <a href="#" id="forget" title="You stay logged in automatically on this device for 90 days (refreshed each visit) — and the same login covers the Contact tool too, so you shouldn't need to re-enter the passphrase. 'Lock' is the opposite: tap it to forget the saved passphrase and re-lock now, e.g. on a shared or public computer.">Lock</a>
     </div>
     <h1>Growth dashboard</h1>
-    <div class="sub" id="subline">Ordered by priority: growing the list first, then donors and influence, then the content engine that drives both. List health and raw traffic signals at the bottom.</div>
+    <div class="sub" id="subline">The newsletter list, who is on it, what they read and who gives.</div>
   </header>
 
   <div class="layout">
     <main>
-      <!-- Top-level wayfinding. Sticky, so it stays reachable the whole way
-           down; covers the standalone top cards as well as the five sections,
-           which the old mid-page version skipped entirely. -->
-      <nav class="secnav" id="jumpNav" aria-label="Dashboard sections">
-        <span class="secnav-lbl">Jump to:</span>
-        <a href="#sec-glance">At a glance</a>
-        <a href="#rangeReport">Reports</a>
-        <a href="#bigPicture">Long view</a>
-        <a href="#policyCircle">Who's reading</a>
-        <a href="#sources">Where readers come from</a>
-        <a href="#audienceQuality">Funnel</a>
-        <a href="#sec-growth">Growing the list</a>
-        <a href="#sec-health">List health</a>
-        <a href="#sec-donors">Donors</a>
-        <a href="#sec-content">Content</a>
-        <a href="#sec-reach">Reach</a>
-      </nav>
+      <!-- One tab per question (GTABS, setupTabs). Sticky, so the others stay in reach. -->
+      <nav class="secnav" id="jumpNav" aria-label="Parts of this dashboard"></nav>
       <details class="readnote">
         <summary class="readnote-h">How to read this dashboard</summary>
         <ul>
@@ -757,7 +744,7 @@
         </ul>
       </details>
       <div class="sechead-title" id="sec-glance" style="margin:24px 0 4px">At a glance</div>
-      <div style="font-size:12.5px;color:var(--vc-charcoal);margin:0 0 12px;max-width:760px">The monthly measures to steer by, who is reading, and the last seven days. Everything below starts folded; click a heading to open it.</div>
+      <div style="font-size:12.5px;color:var(--vc-charcoal);margin:0 0 12px;max-width:760px">The monthly measures to steer by and the last seven days. The tabs above hold everything else; click a heading to fold or open it.</div>
       <p id="leadLine" style="font-size:17px;line-height:1.45;margin:0 0 14px;max-width:760px;display:none"></p>
       <div class="card" id="scorecard"><h2>Key indicators</h2><div class="hint">Loading…</div></div>
       <div class="card" id="policyCircle">
@@ -939,7 +926,7 @@
 
             <div class="sechead" id="sec-health">
         <div class="sechead-title">List health</div>
-        <div class="sechead-sub">Maintenance metrics, worth a periodic look rather than a daily one. The star ratings here are Apple-Mail-skewed; the corrected who-really-reads view lives under Donors &amp; influence.</div>
+        <div class="sechead-sub">Maintenance metrics, worth a periodic look rather than a daily one. The star ratings here are Apple-Mail-skewed; the corrected who-really-reads view is under Who’s reading.</div>
       </div>
 
             <div class="card" id="lifecycle">
@@ -949,7 +936,7 @@
 
       <div class="sechead" id="sec-donors">
         <div class="sechead-title">Donors &amp; influence</div>
-        <div class="sechead-sub">Who gives, and whether the people who shape New York City are reading. Unique donors and recurring revenue matter more than the raised total — one large gift can mask a thin pipeline.</div>
+        <div class="sechead-sub">Who gives. Unique donors and recurring revenue matter more than the raised total — one large gift can mask a thin pipeline.</div>
       </div>
 
       <div class="card" id="fundraising">
@@ -992,7 +979,7 @@
 
           <div class="sechead" id="sec-content">
         <div class="sechead-title">The content engine</div>
-        <div class="sechead-sub">What we publish and how each send lands — the machine driving the sections above. Click rate is the number to trust; open rates are inflated industry-wide and only comparable to themselves over time.</div>
+        <div class="sechead-sub">What we publish and how each send lands. Click rate is the number to trust; open rates are inflated industry-wide and only comparable to themselves over time.</div>
       </div>
 
       <div class="card" id="catShape" title="A census of everything Vital City has published, independent of how it performed: what it was about, what job it did, who wrote it and how long it ran.&#10;&#10;Why it matters: Every other panel in this section measures how a piece did. This one measures what we chose to make. Coverage drift, a narrowing house form and a contributor bench that turns over are editorial facts that no performance metric will surface.&#10;&#10;Source: the Ghost content catalogue, recomputed on each daily refresh.">
@@ -1098,33 +1085,27 @@
 </main>
 
     <aside class="brandwatch" id="brand">
-      <div class="flagnote" style="margin:0 0 12px">These lists show everything the press tracker found. The count of citations used across the toolkit (the key indicators, the home page, the catalogue) is the stricter one kept in <a href="../prospects/#impact">Prospects › Impact ledger</a>: roundups, passing mentions and duplicates are left out there.</div>
-      <h2>Media mentions <a href="about.html#whitelist" target="_blank" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--vc-cerulean);text-decoration:none;margin-left:8px" title="See about.html → 'Editing the media whitelist'">edit whitelist ↗</a></h2>
-      <div style="font-size:11.5px;color:var(--vc-charcoal);margin-bottom:10px" title="The dashboard runs a Google News query per whitelisted outlet for the exact phrase 'Vital City', for @vitalcitynyc, and for any vitalcitynyc.org URL share. To add or remove outlets, edit MENTION_OUTLETS in growth_pull.py — full instructions on the How it works page.">Third-party publications citing Vital City. Searches Google News for the exact phrase, the @ handle, and any vitalcitynyc.org URL share — inside a whitelist of 32 outlets (Gothamist, NYT, NY1, WNYC, Streetsblog, THE CITY, Politico, NY Daily News, NY Mag, City Journal, City &amp; State, City Limits, Gotham Gazette, amNewYork, ABC7, SILive, W42ST, Real Deal, plus key Substacks, plus national: New Yorker, WaPo, Bloomberg, Guardian, Newsweek, Semafor, Fast Company, Law.com, Nieman Lab, LinkedIn, X). <b>Limits to know:</b> WNYC audio segments aren't indexed by Google News (Gothamist co-publishes some WNYC content and catches those); paywalled stories that don't expose the phrase to crawlers will miss; podcast mentions miss entirely (a podcast audit found appearances Google News never indexes). Government, academic and staff-appearance mentions are tracked separately below, because an outlet whitelist can&rsquo;t see them. To add an outlet, see the <a href="about.html#whitelist" target="_blank">whitelist editing guide</a>.</div>
-      <ul class="feed" id="newsFeed"></ul>
-
-      <h2 style="margin-top:18px">Cited in government &amp; policy <span class="hint" style="font-weight:400">the mentions that move decisions</span></h2>
-      <div style="font-size:11.5px;color:var(--vc-charcoal);margin-bottom:10px" title="Searches nyc.gov, the City Council, the Public Advocate, the Comptroller, the state legislature and congress.gov for the exact phrase 'Vital City' and for vitalcitynyc.org links, plus 18 policy institutions that republish or cite our work.">Official statements, testimony and reports that cite Vital City, plus republications by policy institutions (Citizens Budget Commission, Niskanen, Center for an Urban Future, Brennan Center and others). A Public Advocate report citing our research is worth more than a passing news mention &mdash; this is the channel a press-only whitelist misses entirely.</div>
-      <ul class="feed" id="govFeed"></ul>
-
-      <h2 style="margin-top:18px">Academic citations <span class="hint" style="font-weight:400">Google Scholar, 2025&ndash;</span></h2>
+      <div class="sechead-title">Coverage</div>
+      <div style="font-size:12.5px;margin:10px 0 4px">Press mentions, government citations and podcasts are on one page: <a href="../mentions/" style="color:var(--vc-cerulean);font-weight:700">Media mentions</a>. <a href="about.html#whitelist" style="color:var(--vc-cerulean)">Edit the list of outlets searched</a></div>
+      <div class="covgrid"><section>
+      <h2>Academic citations <span class="hint" style="font-weight:400">Google Scholar, 2025&ndash;</span></h2>
       <div style="font-size:11.5px;color:var(--vc-charcoal);margin-bottom:10px" title="Google Scholar, four queries, restricted to 2025 and later. Only hits that name vitalcitynyc.org are counted; phrase-only matches are listed separately because 'vital city' also appears generically in urban-planning writing.">Scholarship citing Vital City. <b>Confirmed</b> means the paper cites a vitalcitynyc.org URL. <b>To verify</b> means the phrase &ldquo;Vital City&rdquo; appeared but may be generic usage &mdash; check before quoting the number.</div>
       <ul class="feed" id="scholarFeed"></ul>
 
-      <h2 style="margin-top:18px">Podcasts, radio &amp; video <span class="hint" style="font-weight:400" id="ledgerHint">hand-logged</span></h2>
-      <div style="font-size:11.5px;color:var(--vc-charcoal);margin-bottom:10px" title="Edit mentions_ledger.json in the repo to add an entry. Every row needs a date, outlet, program, URL and who appeared.">Google News does not index audio, so no whitelist &mdash; however long &mdash; will ever catch a podcast or radio appearance. These are logged by hand: the mentions audit, plus the podcast and radio rows in the mentions record Cowork keeps, which is read each night. <b>Add one</b> by editing <code style="font-size:10.5px">mentions_ledger.json</code>.</div>
-      <ul class="feed" id="ledgerFeed"></ul>
-
-      <h2 style="margin-top:18px">Our voices elsewhere <span class="hint" style="font-weight:400">staff and editors quoted or published</span></h2>
+      </section><section>
+      <h2>Our voices elsewhere <span class="hint" style="font-weight:400">staff and editors quoted or published</span></h2>
       <div style="font-size:11.5px;color:var(--vc-charcoal);margin-bottom:10px" title="Google News, one query per person, paired with 'Vital City'. Self-published vitalcitynyc.org items are excluded.">When our people are quoted, interviewed or published under someone else&rsquo;s masthead, Vital City travels with them. Not captured by an outlet whitelist, because the outlet is often one we don&rsquo;t track.</div>
       <ul class="feed" id="voiceFeed"></ul>
 
-      <h2 style="margin-top:18px">Social shares &amp; chatter</h2>
+      </section><section>
+      <h2>Social shares &amp; chatter</h2>
       <div style="font-size:11.5px;color:var(--vc-charcoal);margin-bottom:10px">X mentions of @VitalCityNYC + Reddit threads sharing VC articles.</div>
       <ul class="feed" id="pressFeed"></ul>
 
+      </section><section>
       <h2>Newest VC posts</h2>
       <ul class="feed" id="ghostFeed"></ul>
+      </section></div>
     </aside>
   </div>
 </div>
@@ -1512,7 +1493,7 @@ function boot(data){
   const unsubs7=sumRange(act,d7,today,"unsubs"), unsubs30=sumRange(act,d30,today,"unsubs");
   const subs90=sumRange(act,d90,today,"subs");
 
-  const total=mc.total_subscribers||0;
+  const total=mc.total_subscribers||0, listNow=listSize(data);
   const netNew30=subs30-unsubs30;
 
   // A single prior-30-day window is a noisy yardstick -- one viral piece or a
@@ -1561,7 +1542,7 @@ function boot(data){
       const ser=(mc.monthly_signups||[]).filter(r=>r.cum_subs!=null && r.month<thisMo);
       const six=ser.length>=7 ? ser[ser.length-1].cum_subs-ser[ser.length-7].cum_subs : null;
       const spansClean = ser.length>=7 && ser[ser.length-7].month<="2026-05" && ser[ser.length-1].month>="2026-05";
-      return {lbl:"Subscribers",num:fmtN(total),
+      return {lbl:"Subscribers",num:fmtN(listNow),
        delta: six!=null ? `${fmtDelta(six)} over 6 months${spansClean?" · incl. May cleaning":""}` : `net ${fmtDelta(netNew30)} in 30d`,
        flag: spansClean ? "~500 removed May 2026" : "",
        cls: six!=null ? deltaClass(six) : deltaClass(netNew30), hero:true,
@@ -1801,7 +1782,6 @@ function boot(data){
   renderPieceLookup(data);
   renderAuthorLookup(data);
   setupReportTabs();
-  setupJumpNav();
   renderUrlShares(data.news_mentions || []);
   renderDonors(data.donorbox || {});
   renderApp(data.app_store || {});
@@ -1824,13 +1804,9 @@ function boot(data){
   // After every card has rendered, sprinkle clickable ⓘ icons on metric
   // elements so users can read explanations without depending on hover.
   installInfoDots();
-  // Make each section foldable to tame the long scroll. State persists per
-  // device; on a first visit the "List health" section starts collapsed
-  // (it's the periodic-look section, per its own subtitle).
-  setupSectionCollapse();
-  // Make each card foldable too (caret in its title); deeper/secondary cards
-  // start folded so the headline cards and the at-a-glance strip carry the page.
+  // Make each card foldable (caret in its title).
   setupCardCollapse(data);
+  setupTabs();          // last: every chart has been measured while still visible
   capFeeds(); setTimeout(capFeeds,1500);
   setupCardTools();          // per-card "link" + "PDF" buttons (top-right, on hover)
   gotoCardFromHash();        // if the URL has #cardId, expand + scroll to it
@@ -2014,32 +1990,7 @@ function boot(data){
   // ----- Media mentions (third-party press only — kind='media')
   const news = data.news_mentions || [];
   const VM = window.vcMentions;
-  const realPress = VM.press(data);
   const socialItems = news.filter(it => it.kind === 'social');
-  const pressStale = realPress.length && realPress.every(p=>p.stale);
-  $("#newsFeed").innerHTML = realPress.length
-    ? (pressStale?`<li class="empty" style="color:var(--vc-charcoal)">Google News didn't respond on the last refresh — showing the most recent press mentions we have; this list updates as soon as the feed recovers.</li>`:'')
-      + `<li class="empty" style="color:var(--vc-charcoal)" title="Each mention is sorted by how the page uses Vital City, read from the passage that names it. Roundup links are real distribution but not coverage.">${VM.summary(realPress)}</li>`
-      + realPress.slice(0,80).map(VM.pressRow).join("")
-      + `<li class="empty"><a href="../mentions/" style="color:var(--vc-cerulean);font-weight:700">All ${realPress.length} on one page, with government citations and podcasts &rsaquo;</a></li>`
-    : '<li class="empty">No third-party press mentions in the current window.</li>';
-
-  // ----- Cited in government & policy — kinds 'gov' and 'republication'.
-  // Kept out of the press feed on purpose: a Public Advocate report citing our
-  // research is a different KIND of evidence than a news mention, and burying
-  // it in a list of 80 press hits hides the most valuable item we collect.
-  // Show ONLY verified items. Google's site:-scoped phrase match is lenient and
-  // "vital city" is ordinary English on exactly these domains — the first run of
-  // this channel returned 88 government hits led by the Homeless Services
-  // landing page and a Comptroller report saying "vital City services". Each
-  // item is now fetched and checked; the rejected count is shown rather than
-  // hidden, so the filter itself stays auditable.
-  const G = VM.gov(data), govItems = G.items, govUnverifiable = G.unverifiable, govRejected = G.rejected;
-  $("#govFeed").innerHTML = govItems.length
-    ? ((govRejected||govUnverifiable)?`<li class="empty" style="color:var(--vc-charcoal)" title="Each candidate is fetched and checked for the phrase used as a proper noun, or for a vitalcitynyc.org link. Rejected ones say things like &quot;vital City services&quot; — the word city doing its job. Unverifiable ones blocked the fetch (cbcny.org returns 403 to any script; ipk.nyu.edu fails the TLS handshake), so they may well be real.">${govItems.length} verified &middot; ${govRejected} rejected as generic${govUnverifiable?` &middot; ${govUnverifiable} unverifiable (site blocked the check)`:''}</li>`:'')
-      + govItems.slice(0,40).map(VM.govRow).join("")
-    : `<li class="empty">No verified government or policy-institution citations${govRejected?` (${govRejected} rejected as generic uses of the phrase &ldquo;vital city&rdquo;)`:''}${govUnverifiable?`, and ${govUnverifiable} that blocked the check`:''}.</li>`;
-
   // ----- Academic citations. Confirmed (cites a vitalcitynyc.org URL) sorts
   // above unverified (matched the phrase only), and the two are labelled so
   // nobody quotes the combined number as a citation count.
@@ -2053,18 +2004,6 @@ function boot(data){
         ${c.authors?`<div class="snip">${esc(c.authors)}</div>`:''}
       </li>`).join("")
     : `<li class="empty">${sch.available===false?"Google Scholar rate-limited the last refresh — this list updates on the next run.":"No academic citations found in the current window."}</li>`;
-
-  // ----- Podcasts, radio & video — the hand-logged ledger. Deliberately shown
-  // as its own list with its audit date, so nobody mistakes a static file for
-  // a live feed: if the date is old, the list is old.
-  const led = data.mentions_ledger || {};
-  const ledItems = led.items || [];
-  if (led.last_audit) $("#ledgerHint").textContent =
-    `hand-logged \u00b7 last audited ${led.last_audit}`;
-  $("#ledgerFeed").innerHTML = ledItems.length
-    ? `<li class="empty" style="color:var(--vc-charcoal)">${led.appearances||0} appearances &middot; ${led.citations||0} on-the-record citations</li>`
-      + ledItems.slice(0,40).map(VM.ledgerRow).join("")
-    : '<li class="empty">Nothing logged yet — add entries to mentions_ledger.json.</li>';
 
   // ----- Our voices elsewhere
   // Grouped by person on the way in (people[].items[]); flattened here so the
@@ -2448,7 +2387,7 @@ function renderGrowthChart(mc){
       ? ` Signups so far in ${gYear}: about <b>${gYtd.toLocaleString()}</b>, each dated by the day the person signed up (the Mailchimp form before the March move to Ghost, the Ghost form since), before any unsubscribes — the green bars show them week by week (grey bars are the May–Sept. 2025 bot weeks); the blue line is the net list total after churn and imports.`
       : '';
     $("#growthInsight").innerHTML =
-      `<b style="color:var(--vc-black)">The long view:</b> Subscribers went from ${fmtN(first.cum_subs)} (${esc(first.month)}) to ${fmtN(last.cum_subs)} (today) — that's ${growthMult}× the list, a net gain of ${netGain.toLocaleString()} subscribers since the end of ${esc(first.month)} (after unsubscribes, including list imports and about 2,400 bot accounts from 2025 still on the list).${grossLine}${openLine}`;
+      `<b style="color:var(--vc-black)">The long view:</b> Subscribers went from ${fmtN(first.cum_subs)} (${esc(first.month)}) to ${fmtN(last.cum_subs)} (today) by Mailchimp’s record, which runs lower than Ghost’s count — that's ${growthMult}× the list, a net gain of ${netGain.toLocaleString()} subscribers since the end of ${esc(first.month)} (after unsubscribes, including list imports and about 2,400 bot accounts from 2025 still on the list).${grossLine}${openLine}`;
   }
 }
 
@@ -3027,37 +2966,6 @@ function wrapTables(){
   });
 }
 
-// Fold each priority section (sechead → all cards until the next sechead).
-// Click the header to collapse/expand; the choice is saved per device.
-function setupSectionCollapse(){
-  const KEY = "vc_growth_sections_collapsed";
-  let saved = null;
-  try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
-  // First-visit default: only "List health" starts folded.
-  const collapsed = new Set(Array.isArray(saved) ? saved : ["sec-health"]);
-  document.querySelectorAll(".sechead").forEach(head=>{
-    if(!head.id) return;
-    // The section body = every sibling up to (not including) the next sechead.
-    const body = [];
-    for(let el = head.nextElementSibling; el && !el.classList.contains("sechead"); el = el.nextElementSibling) body.push(el);
-    const title = head.querySelector(".sechead-title");
-    if(title && !title.querySelector(".chev")){
-      const c = document.createElement("span"); c.className = "chev"; c.textContent = "▸"; title.prepend(c);
-    }
-    const apply = (isColl)=>{
-      head.classList.toggle("collapsed", isColl);
-      body.forEach(b=> b.style.display = isColl ? "none" : "");
-    };
-    apply(collapsed.has(head.id));
-    head.addEventListener("click", ()=>{
-      const nowColl = !head.classList.contains("collapsed");
-      apply(nowColl);
-      nowColl ? collapsed.add(head.id) : collapsed.delete(head.id);
-      try { localStorage.setItem(KEY, JSON.stringify([...collapsed])); } catch(e){}
-    });
-  });
-}
-
 // Tiny condensed-chart sparkline for a folded card (the "key chart" in miniature).
 function sparkSVG(vals, opts){
   opts=opts||{}; const w=opts.w||172,h=opts.h||38,pad=3,color=opts.color||'#217ebe',bars=opts.bars;
@@ -3113,7 +3021,7 @@ function cardPeek(id, d){
     case 'bigPicture':  return 'The whole-history picture — subscribers and website traffic by year.';
     case 'audienceQuality': return 'The on-mission cuts — visitor → subscriber → engaged → donor, and who is reading.';
     case 'perspective': return 'How the field is trending — email is the retention engine; clicks beat opens.';
-    case 'growthChart': return B(F(mc.total_subscribers||0))+' subscribers · weekly list size and reach over the last 18 months.';
+    case 'growthChart': return B(F(listSize(d)))+' subscribers · weekly list size and reach over the last 18 months.';
     case 'acquisition': return 'Where new subscribers come from — Direct and Google lead recent signups (Ghost attribution).';
     case 'contentCard': return 'Which published pieces convert readers into newsletter subscribers.';
     case 'trend':       { const s=r('subs',30),u=r('unsubs',30); return '30 days to yesterday: '+B('+'+F(s))+' signups · '+B('−'+F(u))+' unsubscribes (net '+(s-u>=0?'+':'−')+F(Math.abs(s-u))+').'; }
@@ -3149,14 +3057,14 @@ function capFeeds(){
   });
 }
 function setupCardCollapse(data){
-  // Open by default: the monthly indicators, who is reading, the last seven
-  // days and giving. Everything else starts folded, showing its one-line peek.
-  // (Key bumped Sept. 23, 2026 so the new defaults reach devices once.)
-  const KEY = "vc_growth_cards_collapsed_v2";
-  const OPEN = new Set(["scorecard","policyCircle","sources","weekPulse","fundraising"]);
+  // Each tab holds a handful of cards, so they start open; these long or
+  // rarely read ones start folded, showing their one-line peek.
+  // (Key bumped in Dec. 2026, with the tabs, so the new defaults reach devices once.)
+  const KEY = "vc_growth_cards_collapsed_v3";
+  const SHUT = new Set(["kpis","audienceQuality","lifecycle","sendItems","abTests","searchConsole","topSearches"]);
   const cards = [...document.querySelectorAll("main .card")].filter(c=>c.id && c.querySelector(":scope > h2"));
   let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
-  const collapsed = new Set(Array.isArray(saved) ? saved : cards.filter(c=>!OPEN.has(c.id)).map(c=>c.id));
+  const collapsed = new Set(Array.isArray(saved) ? saved : cards.filter(c=>SHUT.has(c.id)).map(c=>c.id));
   cards.forEach(card=>{
     const h2 = card.querySelector(":scope > h2");
     if(!h2.querySelector(".cchev")){ const c=document.createElement("span"); c.className="cchev"; c.textContent="▸"; h2.prepend(c); }
@@ -3602,46 +3510,43 @@ function renderPieceLookup(data){
   inp.addEventListener("input", ()=>{ rep.innerHTML=""; suggest(inp.value); });
 }
 
-// Jump-to bar: highlight whichever section you're currently looking at, so the
-// sticky bar doubles as a "you are here". Scroll-position based (not
-// IntersectionObserver) because collapsed cards can zero-height and would
-// otherwise never trigger an intersection.
-function setupJumpNav(){
-  const nav = document.getElementById("jumpNav");
-  if(!nav || nav._bound) return;
-  nav._bound = true;
-  const links = [...nav.querySelectorAll("a")];
-  // Sort by DOCUMENT position, not link order — the two must not be assumed
-  // equal (they weren't: "The long view" sits above "Growing the list" in the
-  // DOM), or "last target above the fold" marks the wrong link.
-  const targets = links.map(a => ({a, el: document.getElementById(a.getAttribute("href").slice(1))}))
-    .filter(t => t.el)
-    .sort((x, y) => (x.el.compareDocumentPosition(y.el) & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1);
-  // Publish the bar's real height so anchor targets can clear it (it wraps to
-  // several rows when the window is narrow).
-  const sizeNav = () => document.documentElement.style.setProperty("--navh", nav.offsetHeight + "px");
-  let tick = false;
-  const mark = () => {
-    tick = false;
-    const y = window.scrollY + nav.offsetHeight + 16;
-    let cur = null;
-    for(const t of targets){
-      if(t.el.getBoundingClientRect().top + window.scrollY <= y) cur = t;
-    }
-    links.forEach(a => a.classList.toggle("on", !!cur && a === cur.a));
-  };
-  sizeNav();
-  window.addEventListener("resize", () => { sizeNav(); mark(); }, {passive:true});
-  window.addEventListener("scroll", () => { if(!tick){ tick = true; requestAnimationFrame(mark); } }, {passive:true});
-  // Expand a collapsed section when you jump to it, else the click lands on a
-  // closed card and looks broken.
-  nav.addEventListener("click", e => {
-    const a = e.target.closest("a"); if(!a) return;
-    const el = document.getElementById(a.getAttribute("href").slice(1));
-    if(el && el.classList.contains("ccol")) el.classList.remove("ccol");
-    setTimeout(mark, 60);
-  });
-  mark();
+// Growth is one question per tab. Which tab a card belongs to is declared here
+// and nowhere else; a card added to the page without a home shows up under "At
+// a glance", so it can't vanish. A link to a card (growth/#trafficCard) opens
+// its tab and unfolds it.
+const GTABS=[
+  ["glance","At a glance",["sec-glance","leadLine","scorecard","kpis","weekPulse"]],
+  ["readers","Who's reading",["policyCircle","sources","audienceQuality","bigPicture"]],
+  ["list","The list",["sec-growth","growthChart","engagedTrend","acquisition","gating","trend","whyLeave","sec-health","lifecycle"]],
+  ["giving","Donors",["sec-donors","fundraising"]],
+  ["content","Content",["sec-content","catShape","benchmarks","perf","sendItems","abTests"]],
+  ["reach","Reach",["sec-reach","trafficCard","preferredSource","searchConsole","topSearches","social","appCard"]],
+  ["reports","Reports",["rangeReport"]],
+  ["coverage","Coverage",["brand"]]
+];
+function showTab(id, keep){
+  const lay=document.querySelector(".layout"); if(!lay) return;
+  if(!GTABS.some(t=>t[0]===id)) id="glance";
+  lay.querySelectorAll("[data-gt]").forEach(el=>el.classList.toggle("gton", el.dataset.gt===id));
+  document.querySelectorAll("#jumpNav button").forEach(b=>{ const on=b.dataset.tab===id; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on?"true":"false"); if(on) b.parentNode.scrollLeft=Math.max(0,b.offsetLeft-b.parentNode.offsetLeft-40); });
+  if(!keep){ try{ sessionStorage.setItem("vc_growth_tab",id); }catch(e){} }
+}
+function tabOf(el){ const h=el&&el.closest("[data-gt]"); return h?h.dataset.gt:null; }
+function setupTabs(){
+  const nav=document.getElementById("jumpNav"), lay=document.querySelector(".layout"); if(!nav||!lay) return;
+  const home={}; GTABS.forEach(([t,,ids])=>ids.forEach(i=>home[i]=t));
+  [...lay.querySelector("main").children, document.getElementById("brand")].forEach(el=>{ if(el&&el!==nav) el.dataset.gt=home[el.id]||"glance"; });
+  if(!nav._bound){
+    nav._bound=true;
+    nav.innerHTML=GTABS.map(([t,l])=>`<button type="button" data-tab="${t}">${l}</button>`).join("");
+    nav.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+      if(location.hash) history.replaceState(null,"",location.pathname+location.search);
+      showTab(b.dataset.tab); window.scrollTo({top:Math.min(window.scrollY, nav.offsetTop)}); });
+  }
+  lay.classList.add("tabbed");
+  let t="glance"; try{ t=sessionStorage.getItem("vc_growth_tab")||t; }catch(e){}
+  const el=document.getElementById((location.hash||"").slice(1));
+  showTab((el&&tabOf(el))||t, !!el);
 }
 
 // Custom reports card: three ways in (date range / piece / author). Bound once;
@@ -5682,7 +5587,7 @@ function renderLifecycle(lc, stayHTML, mc){
         <div class="pl">Activation · new 30d</div>
         <div class="pn">${act.pct||0}%</div>
         <div class="pd ${actCls}">${fmtN(act.engaged||0)} of ${fmtN(act.cohort_size||0)} opened ≥1 email</div>
-        ${(()=>{ const m=mc||{}, a=+((m.mau||{}).active_users)||0, t=+m.total_subscribers||0; return a&&t?`<div class="pd flat" title="Everyone on the list who opened at least one email sent in the last 30 days, out of everyone subscribed.">Whole list: ${Math.round(100*a/t)}% (${fmtN(a)} of ${fmtN(t)})</div>`:""; })()}
+        ${(()=>{ const m=mc||{}, a=+((m.mau||{}).active_users)||0, t=+m.total_subscribers||0; return a&&t?`<div class="pd flat" title="Everyone on the list who opened at least one email sent in the last 30 days, out of everyone subscribed.">Whole list: ${Math.round(100*a/t)}% (${fmtN(a)} of the ${fmtN(t)} on Mailchimp's list)</div>`:""; })()}
       </div>
       <div class="perfcell" title="Subscribers who opened at least one email in the past year but nothing in the last 30 days. They've drifted but you've earned their attention before — the highest-ROI re-engagement target. Click the number to see who they are.">
         <div class="pl">At-risk · lapsed but reachable</div>
@@ -6264,7 +6169,7 @@ function renderWeekPulse(data, span){
     const ser=mc.mau_series||{};
     const lbl="Active newsletter readers (opened an email in the last 30 days)";
     const onList = Math.round((+mc.total_subscribers||0) - (act||[]).filter(r=>r.d>curEnd).reduce((t,r)=>t+(+r.subs||0)-(+r.unsubs||0),0));
-    const share = n => onList>0 ? `; ${Math.round(n/onList*100)}% of the ${fmtN(onList)} on the list` : "";
+    const share = n => onList>0 ? `; ${Math.round(n/onList*100)}% of the ${fmtN(onList)} on Mailchimp's list` : "";
     const tip = `People who opened at least one Vital City email sent in the 30 days up to the date given. It rises and falls with how many emails went out in those 30 days. Some email apps (Apple Mail especially) open messages automatically, which inflates it, so the click rate is the stricter measure of reading. From Mailchimp.`;
     const endV=ser[curEnd], before=shift(curStart,-1), startV=ser[before];
     let value, dtxt, cls="flat", now=null, base=null;
@@ -6537,7 +6442,7 @@ function scorecardModel(data){
    {k:"list", name:"Newsletter list growth", unit:"signups minus unsubscribes in", kind:"stock", good:1,
     def:"New subscribers minus departures each month. The line shows the list's size.",
     vals:S(m=>ms[m]?ms[m].cum_subs:null), fmt:n0,
-    extra: mc.total_subscribers ? `${fmtN(mc.total_subscribers)} on the list now` : "",
+    extra: listSize(data) ? `${fmtN(listSize(data))} on the list now, by Ghost's count. The line is Mailchimp's record, which runs lower.` : "",
     note:"About 2,400 bot accounts from the 2025 signup surge are still on the list. The comparison leaves out the bot months (May to September 2025), the March 2026 catch-up import and the May 2026 cleanup of about 500 inactive addresses.",
     std:()=>{ const c=avgOf(churnM,CUR); return c==null?"":`Departures: ${c.toFixed(1)}% of the list unsubscribes in a typical month (${curLbl}). Nonprofits lost 12% of their lists to unsubscribes over 2025, roughly 1% a month (M+R Benchmarks 2026).`; }},
    {k:"visits", name:"Website visits", unit:"visits in", kind:"flow", good:1,
@@ -6554,7 +6459,7 @@ function scorecardModel(data){
     def:"People who opened at least one Vital City email sent in the 30 days up to the last day of the month. Some email apps open messages automatically, which inflates it; it also moves with how many emails went out.",
     vals:S(m=>{ const [yy,mm]=m.split("-").map(Number); const e=new Date(Date.UTC(yy,mm,0)).toISOString().slice(0,10); const v=(mc.mau_series||{})[e]; return v==null?null:v; }), fmt:n0,
     note:"Counted day by day from late October 2025; earlier months are blank.",
-    std:(x)=>{ const tot=+mc.total_subscribers||0; return (x.now!=null&&tot)?`${Math.round(x.now/tot*100)}% of the ${fmtN(tot)} on the list. No reliable public standard; compared with Vital City's own recent average.`:""; }},
+    std:(x)=>{ const tot=+mc.total_subscribers||0; return (x.now!=null&&tot)?`${Math.round(x.now/tot*100)}% of the ${fmtN(tot)} on Mailchimp's list. No reliable public standard; compared with Vital City's own recent average.`:""; }},
    {k:"signups", name:"New signups", unit:"people signed up in", kind:"flow", good:1,
     def:"People who joined the newsletter, dated by the day they signed up (the Ghost form since March 2026, Mailchimp's before).",
     vals:S(m=>actM[m]?actM[m].s:null), fmt:n0,
@@ -6942,10 +6847,14 @@ function roleMonthlyHTML(data){
 }
 // One plain sentence at the top of the page: the list now and this month so
 // far. Borrowed from the Cowork dashboard, Oct. 2026. Facts only.
+// The newsletter's size, one figure for the whole toolkit: Ghost's live count
+// of subscribed members. Mailchimp's list runs lower; its own total is used
+// only where the other half of the sum is Mailchimp's too (open and churn rates).
+function listSize(d){ const g=(d||{}).ghost_subscribers||{}; return +g.subscribed||+((d||{}).mailchimp||{}).total_subscribers||0; }
 function renderLeadLine(data){
   const el=document.getElementById("leadLine"); if(!el) return;
   try{
-    const mc=data.mailchimp||{}, tot=+mc.total_subscribers||0; if(!tot) return;
+    const mc=data.mailchimp||{}, tot=listSize(data); if(!tot) return;
     const rows=mc.daily_activity||[], last=rows.length?rows[rows.length-1].d:"";
     const mo=String(last).slice(0,7); if(!mo) return;
     const inMo=rows.filter(r=>String(r.d).startsWith(mo));
@@ -8514,13 +8423,12 @@ function gotoCardFromHash(){
   const id=(location.hash||"").replace(/^#/,""); if(!id) return;
   const card=document.getElementById(id); if(!card||!card.classList.contains("card")) return;
   card.classList.remove("ccol");
-  let s=card.previousElementSibling; while(s&&!s.classList.contains("sechead")) s=s.previousElementSibling;
-  if(s&&s.classList.contains("collapsed")){
-    s.classList.remove("collapsed");
-    for(let el=s.nextElementSibling; el&&!el.classList.contains("sechead"); el=el.nextElementSibling){ if(el.style.display==="none") el.style.display=""; }
-  }
+  const tb=tabOf(card); if(tb) showTab(tb,true);
   if(card.style.display==="none") card.style.display="";
-  setTimeout(()=>{ card.scrollIntoView({behavior:"smooth",block:"start"}); card.classList.add("cardflash"); setTimeout(()=>card.classList.remove("cardflash"),1800); },150);
+  // Jump, then check once more: a smooth scroll is cancelled when the page is still settling.
+  const go=()=>card.scrollIntoView({behavior:"instant",block:"start"});
+  setTimeout(()=>{ go(); card.classList.add("cardflash"); setTimeout(()=>card.classList.remove("cardflash"),1800); },150);
+  setTimeout(()=>{ const y=card.getBoundingClientRect().top; if(y>innerHeight||y<-200) go(); },1300);
 }
 window.addEventListener("hashchange",gotoCardFromHash);
 </script>

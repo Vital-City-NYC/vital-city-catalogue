@@ -14,7 +14,7 @@ Passphrase from $VC_NETWORK_PASS (same AES-256-GCM / PBKDF2-SHA256 scheme as
 encrypt_people.py). If there's no prior data.enc or it can't be decrypted
 (first run, rotated passphrase), we pass with a notice rather than block.
 """
-import base64, json, os, sys
+import base64, gzip, json, os, sys
 from datetime import datetime, timezone
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -87,7 +87,7 @@ def prev_counts():
         key = derive(pw, base64.b64decode(blob["salt"]), blob.get("iters", 600_000))
         plain = AESGCM(key).decrypt(base64.b64decode(blob["iv"]),
                                     base64.b64decode(blob["ct"]), None)
-        people = json.loads(plain)
+        people = json.loads(gzip.decompress(plain) if blob.get("gz") else plain)
     except Exception as e:
         print(f"sanity_check: could not decrypt prior data.enc ({e}); skipping comparison.")
         note_blind("could not decrypt the published payload")

@@ -784,6 +784,8 @@ async function openPiece(slug, fromHash){
   const draw=()=>{ d.innerHTML=pieceHTML(r); d.querySelector(".vcx-x").addEventListener("click",closePiece);
     d.querySelectorAll("[data-pfilter]").forEach(a=>a.addEventListener("click",e=>{ e.preventDefault(); const i=a.dataset.pfilter.indexOf("|"), k=a.dataset.pfilter.slice(0,i), v=a.dataset.pfilter.slice(i+1);
       if(k==="author") $("#fAuthor").value=v; if(k==="topic") $("#fTopic").value=v; closePiece(); render(); window.scrollTo({top:0,behavior:"smooth"}); }));
+    d.querySelector("#pdSummary")?.addEventListener("click",e=>{ const b=e.currentTarget, s=pieceSummary(r);
+      (navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>{ b.textContent="Summary copied"; setTimeout(()=>b.textContent="Copy summary",1600); }).catch(()=>prompt("Copy this summary:",s)); });
     d.querySelector("#pdCopy")?.addEventListener("click",e=>{ const b=e.currentTarget; const u=location.href.split("#")[0]+"#piece="+encodeURIComponent(slug);
       (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{ b.textContent="Link copied"; setTimeout(()=>b.textContent="Copy link",1600); }).catch(()=>prompt("Copy this link:",u)); }); };
   draw();
@@ -803,6 +805,18 @@ document.addEventListener("keydown",e=>{
     else if(!e.shiftKey&&document.activeElement===f[f.length-1]){ e.preventDefault(); f[0].focus(); }
   }
 });
+// The same facts as plain text, for an email to an author, a funder or the board.
+function pieceSummary(r){
+  const slug=r.slug||slugOf(r.url), x=(LINKS&&LINKS.pieces||{})[slug]||{}, rd=(PREADERS||READERS||{})[slug]||null;
+  const views=rd?rd.v:x.v, C=(LINKS&&LINKS.citations&&LINKS.citations.rows)||[], cites=(x.c||[]).map(i=>C[i]).filter(Boolean);
+  const asof=LINKS?apDate(String(LINKS.generated_at).slice(0,10)):"", since=LINKS&&LINKS.signups_since?apDate(LINKS.signups_since):"March 2026";
+  const L=[r.title, `By ${(r.authors||[]).join(", ")||"Vital City"}, ${apDate(r.published_date)}`, r.url, ""];
+  if(views!=null) L.push(`${pN(views)} page views${asof?` through ${asof}`:""}`);
+  if(x.su) L.push(`${pN(x.su)} newsletter signup${x.su===1?"":"s"} on the page since ${since}`);
+  if(x.nlc) L.push(`${pN(x.nlc)} newsletter click${x.nlc===1?"":"s"}`);
+  if(cites.length){ L.push("",`Cited or featured elsewhere (${cites.length}):`); cites.forEach(c=>L.push(`- ${c.source||"Web"}, ${apDate(c.date)}: ${c.title}`,`  ${c.url}`)); }
+  return L.join("\n");
+}
 function pieceHTML(r){
   const slug=r.slug||slugOf(r.url), x=(LINKS&&LINKS.pieces||{})[slug]||{}, rd=(PREADERS||READERS||{})[slug]||null;
   const members=(r.visibility||"public")!=="public";
@@ -826,6 +840,7 @@ function pieceHTML(r){
         <a class="vcx-btn" href="${pEsc(r.url)}" target="_blank" rel="noopener">Read it ↗</a>
         <a class="vcx-btn" href="../press/?q=${encodeURIComponent([r.title,r.summary].filter(Boolean).join(". "))}" title="The press map, asked which reporters cover what this piece is about">Who should hear about it</a>
         ${author0?`<a class="vcx-btn" href="../network/#${encodeURIComponent(JSON.stringify({author:author0}))}" title="The author's record in Contacts">Author in Contacts</a>`:""}
+        <button type="button" class="vcx-btn" id="pdSummary" title="Copy a plain summary: readers, signups, newsletter clicks and who cited it">Copy summary</button>
         <button type="button" class="vcx-btn" id="pdCopy">Copy link</button>
       </div></div>`;
   let body="";
@@ -842,6 +857,12 @@ function pieceHTML(r){
   const C=(LINKS&&LINKS.citations&&LINKS.citations.rows)||[];
   const cites=(x.c||[]).map(i=>C[i]).filter(Boolean);
   if(cites.length) body+=`<div class="vcx-sec"><h4>Cited or featured elsewhere (${cites.length})</h4><ul class="vcx-list">${cites.slice(0,12).map(c=>`<li><span class="vcx-tag">${pEsc(CITE_KIND[c.kind]||c.kind)}</span><a href="${pEsc(c.url)}" target="_blank" rel="noopener">${pEsc(c.title)}</a><span class="vcx-meta">${pEsc(c.source||"")} · ${apDate(c.date)}</span></li>`).join("")}</ul></div>`;
+  // Reporters whose own bylines fall on this subject (build_links.py ranks them the way the press page does)
+  const REP=(LINKS&&LINKS.reporters)||{}, BL=(LINKS&&LINKS.beats)||{};
+  const pitch=(x.pt||[]).filter(p=>REP[p[0]]);
+  if(pitch.length) body+=`<div class="vcx-sec"><h4>Reporters to pitch</h4><ul class="vcx-list">${pitch.map(([id,b,n])=>{ const [nm,out,em,fr]=REP[id];
+    return `<li><a href="../press/?q=${encodeURIComponent(nm)}"><b>${pEsc(nm)}</b></a>, ${pEsc(out)}${fr?' <span class="vcx-tag blue">Our press list</span>':""}<span class="vcx-meta">${pN(n)} ${n===1?"story":"stories"} on ${pEsc((BL[b]||b).replace(/^([A-Z])(?=[a-z])/,m=>m.toLowerCase()))}${em?` · <a href="mailto:${pEsc(em)}">${pEsc(em)}</a>`:""}</span></li>`; }).join("")}</ul>
+    <a class="vcx-go" href="../press/?q=${encodeURIComponent([r.title,r.summary].filter(Boolean).join(". "))}">The full list on the press map →</a></div>`;
   if(x.rs||x.ao) body+=`<div class="vcx-sec"><h4>Reshare</h4><ul class="vcx-list">${(x.rs||[]).map(s=>`<li><b>${apDate(s.date)}</b> · ${pEsc(s.label||"")}</li>`).join("")}${x.ao?`<li>On the always-on list: worth posting in any quiet week.</li>`:""}</ul><a class="vcx-go" href="../resharing/">What to reshare →</a></div>`;
   if(x.q&&x.q.length) body+=`<div class="vcx-sec"><h4>What people searched to find it</h4><div style="font-size:13px">${x.q.map(q=>`“${pEsc(q)}”`).join(" · ")}</div></div>`;
   if((r.topics||[]).length) body+=`<div class="vcx-sec"><h4>Topics</h4>${r.topics.map(t=>`<a href="#" class="pill" data-pfilter="topic|${pEsc(t)}" style="text-decoration:none">${pEsc(t)}</a>`).join(" ")}</div>`;
@@ -860,7 +881,8 @@ function render() {
   if (!rows.length) { $("#rows").innerHTML = `<tr><td colspan="7" class="empty">No articles match these filters.</td></tr>`; return; }
 
   const esc = s => (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-  $("#rows").innerHTML = rows.map(r => `
+  // Sixty rows at a time: the next batch is drawn as you near the bottom.
+  const rowHTML = r => `
     <tr>
       <td class="date">${fmtDate(r.published_date)}</td>
       <td class="typecell">${r.type?`<span class="tt ${typeClass(r.type)}" data-type="${esc(r.type)}">${esc(r.type)}</span>`:''}</td>
@@ -871,7 +893,15 @@ function render() {
       <td>${(r.issues||[]).map(n=>`<span class="pill issue" data-issue="${esc(n)}">${esc(issueLabel(n))}</span>`).join("")}</td>
       <td class="words"${r.word_count==null&&(r.visibility||"public")!=="public"?' title="Members-only: Ghost shares only the free preview, so the full length isn\'t known here."':''}>${r.word_count?.toLocaleString()||""}</td>
       ${READERS?`<td class="readcell">${readersCell(r)}</td>`:""}
-    </tr>`).join("");
+    </tr>`;
+  const STEP=60; let shown=0; const body=$("#rows"); body.innerHTML="";
+  const more=()=>{ body.querySelector(".moretr")?.remove();
+    body.insertAdjacentHTML("beforeend", rows.slice(shown,shown+STEP).map(rowHTML).join("")); shown=Math.min(shown+STEP,rows.length);
+    if(shown<rows.length){ body.insertAdjacentHTML("beforeend",`<tr class="moretr"><td colspan="${READERS?9:8}"><button type="button" class="vcx-btn">Show more (${(rows.length-shown).toLocaleString()} left)</button></td></tr>`);
+      const tr=body.querySelector(".moretr"); tr.querySelector("button").addEventListener("click",more); render.io.observe(tr); } };
+  if(render.io) render.io.disconnect();
+  render.io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)) { render.io.disconnect(); more(); } },{rootMargin:"900px"});
+  more();
 }
 
 // Keep the sticky column header pinned exactly below the (variable-height) filter bar.

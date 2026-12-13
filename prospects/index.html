@@ -96,7 +96,7 @@
   #pedit .msg{font-size:12px;color:var(--vc-charcoal)}
   html.dark #pedit button{background:var(--vc-cerulean);color:#fff}
   html.dark #pedit button.ghost{background:transparent;color:var(--vc-black)}
-  .exp{background:var(--vc-white);border:1px solid var(--vc-cloud);border-radius:4px;padding:4px 10px;font-size:10.5px;font-weight:700;cursor:pointer;font-family:inherit;float:right}
+  .exp{color:var(--vc-black);background:var(--vc-white);border:1px solid var(--vc-cloud);border-radius:4px;padding:4px 10px;font-size:10.5px;font-weight:700;cursor:pointer;font-family:inherit;float:right}
   .deckcta{display:flex;align-items:center;gap:14px;background:var(--vc-paper2);border:1px solid var(--vc-cloud);padding:12px 14px;margin:2px 0 16px;flex-wrap:wrap}
   .deckbtn{background:var(--vc-black);color:#fff;font-weight:900;font-size:14px;padding:11px 18px;text-decoration:none;border-radius:4px;white-space:nowrap}
   .deckbtn:hover{background:var(--vc-cerulean);color:#fff}
@@ -373,7 +373,6 @@ let RAW=null;
    nightly build reads them and folds them in. Until then this device keeps its
    own copy so the editor sees the change at once; a copy older than the build
    it is looking at is dropped, because the build already has it. */
-const BACKEND_URL="https://script.google.com/macros/s/AKfycbw-lsFo3rHWZX3BnL0mEOo1kgRGqcsznH8WC3e5bcEu95zuwMG7NSCYpazP2Z4z7w3hPQ/exec";
 const SHEET_URL="https://docs.google.com/spreadsheets/d/1XmLmlVsZOElAcj-0X-hFCnSes66tRLf3vY3ndbdkZSM/edit";
 const EDKEY="vc_prospect_edits";
 const SECTIONS={current:{current:true,lead:false,cat:null},warm:{current:false,lead:false,cat:null},
@@ -428,12 +427,9 @@ function withLocalEdits(d){
 function pushEdit(key,override){
   override.at=new Date().toISOString();
   saveLocal(key,override);
-  try{
-    fetch(BACKEND_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify({pass:loadPass()||"",key,override})}).catch(()=>{});
-  }catch(e){}
   boot(RAW);
-  flashMsg("Saved. You see it now; everyone else sees it after the next rebuild (7am or 7pm).");
+  // vcSave (../toolkit.js) says in the corner of the page whether it saved, and keeps the change if it didn't
+  if(window.vcSave) window.vcSave(key,override).then(r=>{ if(r&&r.ok) flashMsg("Saved. You see it now; everyone else sees it after the next update (7am or 7pm)."); });
 }
 function flashMsg(t){ let m=document.getElementById("editToast"); if(!m){ m=document.createElement("div"); m.id="editToast";
   m.style.cssText="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--vc-black);color:var(--vc-white);padding:10px 16px;font-size:12.5px;z-index:700";

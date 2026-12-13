@@ -19,7 +19,7 @@ Environment:
 
 Local dry run (no network):  python3 sheet_sync.py --dry-run
 """
-import argparse, base64, datetime, json, os, pathlib, sys, time, urllib.request, urllib.error
+import argparse, base64, datetime, gzip, json, os, pathlib, sys, time, urllib.request, urllib.error
 
 ROOT = pathlib.Path(__file__).resolve().parent
 ENC = ROOT / "network" / "data.enc"
@@ -45,7 +45,8 @@ def load_people():
     b = json.loads(ENC.read_text())
     k = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=base64.b64decode(b["salt"]),
                    iterations=b["iters"]).derive(pw.encode())
-    d = json.loads(AESGCM(k).decrypt(base64.b64decode(b["iv"]), base64.b64decode(b["ct"]), None))
+    plain = AESGCM(k).decrypt(base64.b64decode(b["iv"]), base64.b64decode(b["ct"]), None)
+    d = json.loads(gzip.decompress(plain) if b.get("gz") else plain)
     return d if isinstance(d, list) else list(d.values())[0]
 
 

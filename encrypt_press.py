@@ -7,7 +7,7 @@ Writes press/data.enc        (AES-256-GCM ciphertext)
 Reuses the same passphrase as the contact tool (VC_NETWORK_PASS) so there's
 only one shared password to remember.
 """
-import base64, json, os, secrets
+import base64, gzip, json, os, secrets
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
@@ -36,9 +36,10 @@ def main():
     iv = secrets.token_bytes(12)
     kdf = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=ITERS)
     key = kdf.derive(passphrase.encode())
-    ct = AESGCM(key).encrypt(iv, data, None)
+    # Zipped before sealing ("gz"): the same data at about a fifth of the download.
+    ct = AESGCM(key).encrypt(iv, gzip.compress(data, 9), None)
     blob = {
-        "v": 1, "kdf": "PBKDF2-SHA256", "iters": ITERS,
+        "v": 1, "gz": 1, "kdf": "PBKDF2-SHA256", "iters": ITERS,
         "salt": base64.b64encode(salt).decode(),
         "iv":   base64.b64encode(iv).decode(),
         "ct":   base64.b64encode(ct).decode(),

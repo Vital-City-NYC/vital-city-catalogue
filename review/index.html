@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- installable app (VC Toolkit): phone home-screen only, no effect on the desktop page -->
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="VC Toolkit">
+<meta name="robots" content="noindex,nofollow">
+<title>Vital City — Review</title>
+<link rel="stylesheet" href="https://use.typekit.net/qqk2vto.css">
+<link rel="stylesheet" href="../toolkit.css">
+<style>
+  :root{
+    --vc-paper:#f7f7f4; --vc-white:#fff; --vc-black:#050507; --vc-charcoal:#707175;
+    --vc-cloud:#dddddd; --vc-cerulean:#217ebe; --vc-paper2:#eeeeec;
+    --vc-sans:"halyard-text","Inter Tight","Inter",system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--vc-paper);color:var(--vc-black);font-family:var(--vc-sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:var(--vc-cerulean)}
+  /* gate */
+  #gate{position:fixed;inset:0;background:var(--vc-paper);display:flex;align-items:center;justify-content:center;z-index:500}
+  .gatebox{background:var(--vc-white);border:1px solid var(--vc-black);padding:34px;max-width:440px;width:92%;box-shadow:7px 7px 0 rgba(5,5,7,.14)}
+  .gatebox .wm{font-weight:900;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+  .gatebox h1{font-size:24px;font-weight:900;margin:10px 0 6px}
+  .gatebox p{font-size:13px;color:var(--vc-charcoal);margin:0 0 16px}
+  .gatebox input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--vc-black);margin-bottom:10px}
+  .gatebox button{width:100%;background:var(--vc-black);color:#fff;border:0;padding:11px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit}
+  .gateerr{color:#c8102e;font-size:12.5px;min-height:18px;margin-top:8px}
+  .gatebox .conf{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--vc-charcoal);margin-top:14px}
+  #app{display:none}
+  /* chrome */
+  .confbar{background:var(--vc-black);color:#fff;font-size:10px;text-transform:uppercase;letter-spacing:.11em;padding:5px 30px;font-weight:700;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  header.mast{border-bottom:1px solid var(--vc-black);padding:22px 30px 16px;background:var(--vc-white);position:relative}
+  header.mast h1{font-weight:900;font-size:26px;margin:6px 0 2px;letter-spacing:-.01em}
+  header.mast .sub{font-size:13px;color:var(--vc-charcoal);max-width:780px}
+  .mastlinks{position:absolute;right:30px;top:20px;display:flex;align-items:center;gap:14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+  .mastlinks a{color:var(--vc-cerulean);text-decoration:none;white-space:nowrap;cursor:pointer}
+  .mastlinks a:hover{text-decoration:underline}
+  .tabs{display:flex;gap:26px;padding:12px 30px 0;border-bottom:1px solid var(--vc-black);background:var(--vc-paper)}
+  .tabs button{font:inherit;font-size:15px;font-weight:700;background:none;border:0;border-bottom:3px solid transparent;color:var(--vc-charcoal);padding:4px 0 9px;cursor:pointer}
+  .tabs button.on{color:var(--vc-black);border-bottom-color:var(--vc-cerulean)}
+  .tabs button:hover,.tabs button:focus-visible{color:var(--vc-black);outline:none}
+  main{max-width:860px;margin:0;padding:22px 30px 80px}
+  .note{font-size:13.5px;color:var(--vc-charcoal);margin:0 0 18px;max-width:680px}
+  .item{border-top:1px solid var(--vc-cloud);padding:18px 0 20px}
+  .item h2{font-size:18px;line-height:1.3;font-weight:800;margin:0 0 3px}
+  .item h2 a{color:var(--vc-black);text-decoration:none}
+  .item h2 a:hover{color:var(--vc-cerulean);text-decoration:underline}
+  .item .meta{font-size:13px;color:var(--vc-charcoal);overflow-wrap:anywhere}
+  .item .snip{font-size:13.5px;margin:7px 0 0;max-width:700px}
+  .ans{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .ans button,.more{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--vc-black);background:var(--vc-white);color:var(--vc-black);padding:7px 12px;cursor:pointer}
+  .ans button:hover,.ans button:focus-visible,.more:hover{background:var(--vc-black);color:var(--vc-paper);outline:none}
+  .ans button.quiet{border-color:var(--vc-cloud);color:var(--vc-charcoal);font-weight:600}
+  .ans button.quiet:hover{background:var(--vc-cloud);color:var(--vc-black)}
+  .item input{font:inherit;font-size:14px;padding:6px 9px;border:1px solid var(--vc-black);background:var(--vc-white);color:var(--vc-black);width:230px;max-width:100%}
+  .item.said{padding:10px 0;display:flex;gap:14px;align-items:baseline;font-size:13px;color:var(--vc-charcoal)}
+  .item.said button{font:inherit;font-weight:700;background:none;border:0;color:var(--vc-cerulean);cursor:pointer;padding:0;white-space:nowrap}
+  .done{font-size:15px;padding:26px 0;border-top:1px solid var(--vc-cloud)}
+  html.dark{--vc-paper:#161719;--vc-white:#212329;--vc-black:#e8e8e5;--vc-cloud:#3a3c43;--vc-charcoal:#9a9ca2;--vc-paper2:#1d1e21}
+  html.dark body{background:var(--vc-paper);color:var(--vc-black)}
+  html.dark input,html.dark select{background:#1b1c1f!important;color:var(--vc-black)!important;border-color:var(--vc-cloud)!important}
+  html.dark .confbar{background:#0b0b0d;color:#cfcfcf}
+  @media(max-width:700px){
+    .confbar,header.mast,.tabs{padding-left:16px;padding-right:16px}
+    main{padding:18px 16px 70px}
+    .mastlinks{position:static;flex-wrap:wrap;gap:10px 14px;margin:0 0 10px}
+    .ans button{padding:9px 12px}
+  }
+</style>
+</head>
+<body>
+<div id="gate">
+  <div class="gatebox">
+    <div class="wm">Vital City</div>
+    <h1>Review</h1>
+    <p>Quick questions only a person can answer. Enter the shared passphrase.</p>
+    <input id="pw" type="password" placeholder="Passphrase" autocomplete="off" autofocus>
+    <button id="unlock">Unlock</button>
+    <div class="gateerr" id="err"></div>
+    <div class="conf">Confidential · internal use only</div>
+  </div>
+</div>
+<div id="app">
+<div class="confbar"><span>Confidential · internal use only</span><span id="asof"></span></div>
+<div data-toolkit-nav></div>
+<header class="mast">
+  <div class="mastlinks">
+    <a href="#" id="themeToggle">🌙 Dark mode</a>
+    <a href="#" id="lock" title="Lock forgets the saved passphrase on this device.">Lock</a>
+  </div>
+  <h1>Review</h1>
+  <div class="sub">Quick questions only a person can answer. Each answer is saved for everyone and shows up across the toolkit after the next update, 7am or 7pm.</div>
+</header>
+<div class="tabs" role="group" aria-label="Lists to review"><button type="button" data-t="mentions">Press mentions</button><button type="button" data-t="names">Names</button></div>
+<main id="out"></main>
+</div>
+<script src="../toolkit.js" data-tool="review" defer></script>
+<script src="../mentions.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* ---------- theme ---------- */
+function applyTheme(t){
+  document.documentElement.classList.toggle("dark", t==="dark");
+  const b=$("#themeToggle"); if(b) b.textContent = t==="dark" ? "☀️ Light mode" : "🌙 Dark mode";
+}
+(function(){ let t=null; try{ t=localStorage.getItem("vc_theme"); }catch(e){}
+  applyTheme(t || ((window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light")); })();
+$("#themeToggle").addEventListener("click",e=>{ e.preventDefault(); const t=document.documentElement.classList.contains("dark")?"light":"dark"; try{ localStorage.setItem("vc_theme",t); }catch(_){} applyTheme(t); });
+
+function b64d(s){const b=atob(s);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+async function decryptBlob(pass,blob){
+  const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64d(blob.salt),iterations:blob.iters,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(blob.iv)},key,b64d(blob.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+const PASSKEY="vc_net_pass", PASS_TTL_DAYS=90;
+function savePass(p){try{localStorage.setItem(PASSKEY,JSON.stringify({pass:p,exp:Date.now()+PASS_TTL_DAYS*864e5}));}catch(e){}}
+function loadPass(){try{const r=localStorage.getItem(PASSKEY);if(!r)return null;if(r[0]!=="{")return r;
+  const o=JSON.parse(r);if(o&&o.pass&&o.exp&&o.exp>Date.now())return o.pass;localStorage.removeItem(PASSKEY);return null;}catch(e){return null;}}
+function clearPass(){try{localStorage.removeItem(PASSKEY);sessionStorage.removeItem(PASSKEY);}catch(e){}}
+// Answers given here, so a question already answered doesn't come back before
+// the nightly build has read the answer.
+const SAID="vc_review_said"; let said={}; try{ said=JSON.parse(localStorage.getItem(SAID)||"{}"); }catch(e){}
+function keep(k,v){ if(v==null) delete said[k]; else said[k]={v,at:Date.now()};
+  const old=Date.now()-30*864e5; Object.keys(said).forEach(x=>{ if(said[x].at<old) delete said[x]; });
+  try{ localStorage.setItem(SAID,JSON.stringify(said)); }catch(e){} }
+const STEP=10; let D=null, EDITS=null, TAB="mentions", shown=STEP, fresh=[];
+const KINDS=vcMentions.KINDS.filter(k=>k.k!=="unchecked");
+const keyOf=x=>TAB==="mentions"?"m:"+x.u:"n:"+x.k;
+async function unlock(fromStore){
+  const pass=$("#pw").value.trim(); $("#err").textContent="";
+  if(!pass){ $("#err").textContent="Enter the passphrase."; return; }
+  if(!window.vcOpen){ setTimeout(()=>unlock(fromStore),60); return; }
+  $("#unlock").textContent="Opening…";
+  const had=loadPass(); savePass(pass);
+  D=await vcOpen("data/review.enc");
+  if(!D){ if(had!==pass) clearPass(); $("#err").textContent="That didn't open. Check the passphrase and your connection, then try again."; $("#unlock").textContent="Unlock"; return; }
+  // What is already saved for each person, so a name confirmed here is added to
+  // it: the sheet keeps one row per person and replaces it whole.
+  const L=await vcLinks(); EDITS=L&&L.edits||null;
+  $("#gate").style.display="none"; $("#app").style.display="block";
+  vcStamp("#asof",D.generated_at);
+  TAB=location.hash==="#names"?"names":"mentions"; draw();
+}
+const open=()=>D[TAB].filter(x=>!said[keyOf(x)]||fresh.includes(keyOf(x)));
+function left(t){ const p=t==="mentions"?"m:":"n:", n=D[t].filter(x=>said[p+(x.u||x.k)]).length; return (t==="names"?D.names_total:D.mentions.length)-n; }
+function draw(){
+  document.querySelectorAll(".tabs button").forEach(b=>{ const t=b.dataset.t; b.classList.toggle("on",t===TAB); b.setAttribute("aria-pressed",t===TAB);
+    b.textContent=(t==="names"?"Names":"Press mentions")+" ("+left(t).toLocaleString()+")"; });
+  const list=open(), part=list.slice(0,shown);
+  $("#out").innerHTML=`<p class="note">${TAB==="mentions"
+      ?"The tracker found Vital City on these pages but couldn’t read them, so nobody knows how they use our work. Open the story, then say which it is. The largest outlets come first."
+      :"These names were guessed from an email address, so some are wrong. Government officials, press and funders come first. Confirmed names are used in greetings, exports and cards."}</p>`
+    +part.map((x,i)=>said[keyOf(x)]?saidHTML(x,i):TAB==="mentions"?mentionHTML(x,i):nameHTML(x,i)).join("")
+    +(list.length>shown?`<button type="button" class="more" id="more">Show ten more</button>`:list.length?"":`<div class="done">Nothing left to review here.</div>`);
+  $("#more")?.addEventListener("click",()=>{ shown+=STEP; draw(); });
+}
+const label=v=>v==="not"?"Not about us":(KINDS.find(k=>k.k===v)||{}).l||v;
+function saidHTML(x,i){ return `<div class="item said"><span>${esc(x.t||x.n)}: <b>${esc(TAB==="mentions"?label(said[keyOf(x)].v):said[keyOf(x)].v)}</b></span><button type="button" data-i="${i}" data-a="undo">Change</button></div>`; }
+function mentionHTML(x,i){
+  return `<div class="item"><h2><a href="${/^https?:/i.test(x.u)?esc(x.u):"#"}" target="_blank" rel="noopener">${esc(x.t)}</a></h2><div class="meta">${esc([x.s,x.d&&vcApDate(x.d)].filter(Boolean).join(" · "))}</div>${x.sn&&!x.sn.startsWith(x.t.slice(0,40))?`<p class="snip">${esc(x.sn)}</p>`:""}
+    <div class="ans">${KINDS.map(k=>`<button type="button" data-i="${i}" data-a="${k.k}" title="${esc(k.t)}">${esc(k.l)}</button>`).join("")}<button type="button" class="quiet" data-i="${i}" data-a="not" title="Another Vital City, or the words used generically. It comes off every list.">Not about us</button></div></div>`; }
+function nameHTML(x,i){
+  return `<div class="item"><h2>${esc(x.n)}</h2><div class="meta">${esc([x.k,x.org,x.role,...x.why].filter(Boolean).join(" · "))}</div>
+    <div class="ans">${/\s/.test(x.n.trim())?`<button type="button" data-i="${i}" data-a="yes">Right</button>`:""}<input aria-label="Correct name" data-i="${i}" placeholder="${/\s/.test(x.n.trim())?"Or type the right name":"Type the full name"}"><button type="button" data-i="${i}" data-a="fix">Save this name</button><button type="button" class="quiet" data-i="${i}" data-a="later">Not sure</button></div></div>`; }
+function answer(i,a){
+  const x=open()[i], k=keyOf(x); if(!x) return;
+  if(a==="undo"){ keep(k,null); draw(); return; }
+  if(TAB==="mentions"){ keep(k,a); vcSave("mention:"+x.u,{url:x.u,kind:a,title:x.t}); }
+  else if(a==="later"){ keep(k,"not sure"); }
+  else{
+    const name=a==="yes"?x.n:document.querySelector(`.item input[data-i="${i}"]`).value.trim().replace(/\s+/g," ");
+    if(!name) return;
+    if(!EDITS){ alert("The saved contact edits didn’t load, so this can’t be added safely. Reload the page and try again."); return; }
+    const o=Object.assign({},EDITS[x.k]||{},{n:name}); delete o.fn; delete o.ln;
+    EDITS[x.k]=o; keep(k,name); vcSave(x.k,o);
+  }
+  if(!fresh.includes(k)){ fresh.push(k); shown++; }      // keep ten open questions on screen
+  draw();
+}
+$("#out").addEventListener("click",e=>{ const b=e.target.closest("button[data-a]"); if(b) answer(+b.dataset.i,b.dataset.a); });
+$("#out").addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target.matches("input[data-i]")) answer(+e.target.dataset.i,"fix"); });
+document.querySelector(".tabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; TAB=b.dataset.t; shown=STEP; fresh=[];
+  history.replaceState(null,"",location.pathname+(TAB==="names"?"#names":"")); draw(); });
+$("#unlock").addEventListener("click",()=>unlock(false));
+$("#pw").addEventListener("keydown",e=>{ if(e.key==="Enter") unlock(false); });
+$("#lock").addEventListener("click",e=>{ e.preventDefault(); clearPass(); location.reload(); });
+(function(){ const s=loadPass(); if(s){ $("#pw").value=s; unlock(true); } })();
+</script>
+</body>
+</html>
