@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-14T10:27:24.187611+00:00",
+    "generated_at": "2026-12-14T19:36:10.955784+00:00",
     "site": "https://www.vitalcitynyc.org",
     "total_posts": 1034,
     "total_authors": 564,
@@ -389,7 +389,7 @@
   "wc_stats": {
     "n": 989,
     "median": 1640,
-    "mean": 2184,
+    "mean": 2185,
     "p90": 3276,
     "max": 15166,
     "p10": 951,
@@ -444,12 +444,12 @@
       {
         "floor": 500,
         "label": "500",
-        "n": 14
+        "n": 13
       },
       {
         "floor": 750,
         "label": "750",
-        "n": 48
+        "n": 49
       },
       {
         "floor": 1000,
