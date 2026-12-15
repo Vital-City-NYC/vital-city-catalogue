@@ -3986,7 +3986,7 @@ _MR_SOCIAL = re.compile(r"(^|\.)(x\.com|twitter\.com|linkedin\.com|bsky\.app|fac
 _MR_AUDIO = re.compile(r"podcasts\.apple\.com|open\.spotify\.com|simplecast|wnyc\.org|wnycstudios|youtube\.com|youtu\.be|ny1\.com|pod\.link|podbean|/podcast", re.I)
 _MR_GOV = re.compile(r"(^|\.)(nyc\.gov|ny\.gov|nysenate\.gov|nyassembly\.gov|council\.nyc\.gov|congress\.gov|[a-z-]+\.gov)$")
 _MR_POLICY = re.compile(r"Manhattan Institute|Citizens Union|Citizens Budget Commission|Brennan|Vera Institute|Niskanen|Center for an Urban Future|Regional Plan|Urban Institute|Brookings|Council on Criminal Justice|Partnership for New York", re.I)
-_MR_STAFF = re.compile(r"Elizabeth Glazer|Liz Glazer|Josh Greenman|Glazer|Greenman")
+_MR_STAFF = re.compile(r"Glazer|Greenman|Reeping|Greg Berman|Jamie Rubin|Ted Alcorn")   # the people in VC_VOICES
 
 
 def _mr_parse(md):
@@ -4091,15 +4091,39 @@ def merge_mentions_record(news, ledger, record):
     found are skipped by their address. Rows Cowork marked unverified, or that
     have no link, stay in the doc only. Returns how many were added, by kind."""
     def canon(u):
-        u = re.sub(r"^https?://(www\.|m\.)?", "", (u or "").strip().lower())
+        # YouTube videos and Apple podcast episodes are told apart only by the
+        # part after the "?", so that part is kept for them (as written: video
+        # ids are case-sensitive). Dropping it made every video one page.
+        raw = (u or "").strip()
+        yt = re.search(r"(?:youtube\.com/watch\?(?:[^#]*&)?v=|youtu\.be/|youtube\.com/(?:live|shorts|embed)/)([\w-]{6,})", raw)
+        if yt:
+            return "youtube:" + yt.group(1)
+        ep = re.search(r"podcasts\.apple\.com/.*[?&]i=(\d+)", raw)
+        if ep:
+            return "applepodcast:" + ep.group(1)
+        u = re.sub(r"^https?://(www\.|m\.)?", "", raw.lower())
         return u.split("#")[0].split("?")[0].rstrip("/")
     have = {canon(m.get(k)) for m in news for k in ("url", "resolved_url") if m.get(k)}
     have |= {canon(x.get("url")) for x in (ledger.get("items") or []) if x.get("url")}
     to_kind = {"press": "media", "government": "gov", "policy": "republication", "social": "social"}
-    added = {}
+    # Pages that refuse our nightly check (the Times, Politico) but that someone
+    # has read for the doc: the doc's note settles it.
+    by_url = {}
+    for m in news:
+        for k in ("url", "resolved_url"):
+            if m.get(k):
+                by_url.setdefault(canon(m[k]), []).append(m)
+    added, settled = {}, 0
     for r in record.get("items") or []:
         if r.get("unverified") or not r.get("url"):
             continue
+        for u in r.get("urls") or [r["url"]]:
+            for m in by_url.get(canon(u), []):
+                if not m.get("verified") and "could not be fetched" in (m.get("verify_note") or "") and r.get("note"):
+                    m["verified"], m["incidental"] = True, False
+                    m["verify_note"] = "page refuses our check; read for the mentions record"
+                    m["mention_context"] = m.get("mention_context") or r["note"]
+                    settled += 1
         if any(canon(u) in have for u in (r.get("urls") or [r["url"]])):
             continue
         have.add(canon(r["url"]))
@@ -4137,7 +4161,8 @@ def merge_mentions_record(news, ledger, record):
         ledger["appearances"] = sum(1 for i in ledger["items"] if i.get("role") == "appearance")
         ledger["citations"] = sum(1 for i in ledger["items"] if i.get("role") == "citation")
         ledger["available"] = True
-    log(f"  mentions record: added {added or 'nothing'} that the searches had not found")
+    log(f"  mentions record: added {added or 'nothing'} that the searches had not found; "
+        f"settled {settled} the searches could not read")
     return added
 
 
