@@ -781,7 +781,16 @@ _COMMENT = ("x.com", "twitter.com", "linkedin.com", "substack.com", "slowboring.
 
 
 def _canon(u):
-    u = re.sub(r"^https?://(www\.)?", "", (u or "").strip().lower())
+    # YouTube videos and Apple podcast episodes differ only after the "?", so
+    # that part is kept for them; without it every video counts as one page.
+    raw = (u or "").strip()
+    yt = re.search(r"(?:youtube\.com/watch\?(?:[^#]*&)?v=|youtu\.be/|youtube\.com/(?:live|shorts|embed)/)([\w-]{6,})", raw)
+    if yt:
+        return "youtube.com/watch?v=" + yt.group(1)
+    u = re.sub(r"^https?://(www\.)?", "", raw.lower())
+    ep = re.search(r"podcasts\.apple\.com/[^?#]*\?(?:[^#]*&)?i=(\d+)", raw)
+    if ep:
+        return u.split("?")[0].rstrip("/") + "?i=" + ep.group(1)
     return u.split("#")[0].split("?")[0].rstrip("/")
 
 
@@ -794,7 +803,7 @@ def _words(t):
 
 
 def _slug_title(u):
-    parts = [p for p in _canon(u).split("/")[1:] if p and not re.fullmatch(r"[\d-]+|p|news|article|articles|opinion|id\d+|status", p)]
+    parts = [p for p in _canon(u).split("?")[0].split("/")[1:] if p and not re.fullmatch(r"[\d-]+|p|news|article|articles|opinion|id\d+|status", p)]
     s = parts[-1] if parts else ""
     s = re.sub(r"-\d{5,}$", "", re.sub(r"\.html?$", "", s)).replace("-", " ").strip()
     return (s[:1].upper() + s[1:]) if s else ""
