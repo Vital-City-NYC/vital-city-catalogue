@@ -1,27 +1,34 @@
 {
   "meta": {
-    "generated_at": "2026-12-16T10:06:49.575822+00:00",
+    "generated_at": "2026-12-16T20:14:51.266534+00:00",
     "site": "https://www.vitalcitynyc.org",
-    "total_posts": 1034,
+    "total_posts": 1035,
     "total_authors": 564,
     "total_issues": 34,
     "total_topics": 241,
     "date_range": [
       "2021-09-15",
-      "2026-12-10"
+      "2026-12-16"
     ],
     "first_run": false,
-    "new_article_count": 0,
-    "new_articles": []
+    "new_article_count": 1,
+    "new_articles": [
+      {
+        "title": "YIMBYs Were Some of the Biggest Winners on Election Night. Now Comes the Hard Part.",
+        "url": "https://www.vitalcitynyc.org/yimby-housing-campaign-promises/",
+        "published_date": "2026-12-16",
+        "primary_author": "Ned Resnikoff"
+      }
+    ]
   },
-  "total_pieces": 1034,
+  "total_pieces": 1035,
   "by_year": {
     "2021": 1,
     "2022": 46,
     "2023": 153,
     "2024": 226,
     "2025": 304,
-    "2026": 304
+    "2026": 305
   },
   "by_month": {
     "2021-09": 1,
@@ -81,12 +88,12 @@
     "2026-09": 32,
     "2026-10": 26,
     "2026-11": 39,
-    "2026-12": 9
+    "2026-12": 10
   },
   "by_type": [
     [
       "opinion/commentary",
-      815
+      816
     ],
     [
       "q&a",
@@ -140,7 +147,7 @@
     ],
     [
       "Housing",
-      88
+      89
     ],
     [
       "Justice",
@@ -231,7 +238,7 @@
     ],
     [
       "Other / unclassified",
-      121
+      120
     ],
     [
       "Nonprofit / advocacy",
@@ -247,7 +254,7 @@
     ],
     [
       "Think tank / research institute",
-      63
+      65
     ],
     [
       "Business / private sector",
@@ -277,7 +284,7 @@
     ],
     [
       "Other / unclassified",
-      127
+      126
     ],
     [
       "Nonprofit / advocacy",
@@ -288,11 +295,11 @@
       40
     ],
     [
-      "Government / public official",
-      35
+      "Think tank / research institute",
+      36
     ],
     [
-      "Think tank / research institute",
+      "Government / public official",
       35
     ],
     [
@@ -369,7 +376,7 @@
       "2023": 5,
       "2024": 11,
       "2025": 37,
-      "2026": 35
+      "2026": 36
     },
     "Justice": {
       "2022": 4,
@@ -396,7 +403,7 @@
     "p25": 1293,
     "p75": 2223,
     "p95": 5884,
-    "no_count": 45,
+    "no_count": 46,
     "core_1000_2499": 714,
     "under_500": 43,
     "over_5000": 58
@@ -551,7 +558,7 @@
     }
   ],
   "by_nauthors": {
-    "1": 876,
+    "1": 877,
     "2": 129,
     "3": 26,
     "4": 1,
@@ -710,34 +717,34 @@
       },
       {
         "year": "2026",
-        "weeks": 49.1,
-        "pieces": 304,
-        "outside_issues": 198,
-        "per_week_all": 6.19,
-        "per_week_outside_issues": 4.03,
+        "weeks": 50.0,
+        "pieces": 305,
+        "outside_issues": 199,
+        "per_week_all": 6.1,
+        "per_week_outside_issues": 3.98,
         "partial": true
       }
     ],
-    "total_weeks": 273.1,
-    "all_time_per_week": 3.79,
-    "all_time_per_week_outside_issues": 1.82,
+    "total_weeks": 274.0,
+    "all_time_per_week": 3.78,
+    "all_time_per_week_outside_issues": 1.81,
     "current_year": "2026",
-    "current_per_week_outside_issues": 4.03,
-    "current_per_week_all": 6.19,
+    "current_per_week_outside_issues": 3.98,
+    "current_per_week_all": 6.1,
     "robustness": {
       "drop_window_days": 3,
       "issue_tagged_pieces": 538,
       "published_away_from_drop": 70,
       "share_of_issue_pieces": 13.0,
-      "current_year_strict": 4.03,
-      "current_year_loose": 4.29,
-      "all_time_strict": 1.82,
+      "current_year_strict": 3.98,
+      "current_year_loose": 4.24,
+      "all_time_strict": 1.81,
       "all_time_loose": 2.07,
-      "all_time_all": 3.79
+      "all_time_all": 3.78
     }
   },
   "rhythm": {
-    "n_dated": 1034,
+    "n_dated": 1035,
     "by_weekday": [
       {
         "day": "Mon",
@@ -751,7 +758,7 @@
       },
       {
         "day": "Wed",
-        "pieces": 497,
+        "pieces": 498,
         "share": 48.1
       },
       {
@@ -777,7 +784,7 @@
     ],
     "top_day": "Wed",
     "top_day_share": 48.1,
-    "midweek_share": 84.2,
+    "midweek_share": 84.3,
     "weekend_pieces": 28,
     "by_month": [
       {
@@ -860,9 +867,9 @@
       {
         "month": "December",
         "abbr": "Dec",
-        "pieces": 71,
+        "pieces": 72,
         "occurrences": 6,
-        "per_occurrence": 11.8
+        "per_occurrence": 12.0
       }
     ]
   }
