@@ -1,34 +1,40 @@
 {
   "meta": {
-    "generated_at": "2026-12-16T20:14:51.266534+00:00",
+    "generated_at": "2026-12-17T03:01:38.374296+00:00",
     "site": "https://www.vitalcitynyc.org",
-    "total_posts": 1035,
-    "total_authors": 564,
+    "total_posts": 1037,
+    "total_authors": 565,
     "total_issues": 34,
-    "total_topics": 241,
+    "total_topics": 242,
     "date_range": [
       "2021-09-15",
       "2026-12-16"
     ],
     "first_run": false,
-    "new_article_count": 1,
+    "new_article_count": 2,
     "new_articles": [
       {
-        "title": "YIMBYs Were Some of the Biggest Winners on Election Night. Now Comes the Hard Part.",
-        "url": "https://www.vitalcitynyc.org/yimby-housing-campaign-promises/",
+        "title": "New York\u2019s Battery Fires Are an Emergency. The Mayor Should Act Like It.",
+        "url": "https://www.vitalcitynyc.org/battery-fire-emergency-nyc/",
         "published_date": "2026-12-16",
-        "primary_author": "Ned Resnikoff"
+        "primary_author": "Melinda Hanson"
+      },
+      {
+        "title": "Power and Identity in Mamdani's New York",
+        "url": "https://www.vitalcitynyc.org/power-identity-mamdani-nyc-podcast/",
+        "published_date": "2026-12-16",
+        "primary_author": "Jamie Rubin"
       }
     ]
   },
-  "total_pieces": 1035,
+  "total_pieces": 1037,
   "by_year": {
     "2021": 1,
     "2022": 46,
     "2023": 153,
     "2024": 226,
     "2025": 304,
-    "2026": 305
+    "2026": 307
   },
   "by_month": {
     "2021-09": 1,
@@ -88,12 +94,12 @@
     "2026-09": 32,
     "2026-10": 26,
     "2026-11": 39,
-    "2026-12": 10
+    "2026-12": 12
   },
   "by_type": [
     [
       "opinion/commentary",
-      816
+      817
     ],
     [
       "q&a",
@@ -105,7 +111,7 @@
     ],
     [
       "podcast",
-      29
+      30
     ],
     [
       "something else",
@@ -126,11 +132,11 @@
   ],
   "by_topic_top25": [
     [
-      "Crime",
-      156
+      "City Government",
+      157
     ],
     [
-      "City Government",
+      "Crime",
       156
     ],
     [
@@ -183,7 +189,7 @@
     ],
     [
       "Technology",
-      48
+      49
     ],
     [
       "Education",
@@ -214,19 +220,19 @@
       31
     ],
     [
-      "data",
+      "Podcast",
       30
     ],
     [
-      "Podcast",
-      29
+      "data",
+      30
     ],
     [
       "Quality of Life",
       27
     ]
   ],
-  "n_topics_total": 241,
+  "n_topics_total": 242,
   "by_credential_pieces": [
     [
       "Academic",
@@ -237,11 +243,11 @@
       139
     ],
     [
-      "Other / unclassified",
-      120
+      "Nonprofit / advocacy",
+      121
     ],
     [
-      "Nonprofit / advocacy",
+      "Other / unclassified",
       120
     ],
     [
@@ -258,7 +264,7 @@
     ],
     [
       "Business / private sector",
-      59
+      60
     ],
     [
       "Architecture / design / planning",
@@ -288,7 +294,7 @@
     ],
     [
       "Nonprofit / advocacy",
-      86
+      87
     ],
     [
       "Journalist / media",
@@ -328,8 +334,8 @@
     ]
   ],
   "top_topics_for_stack": [
-    "Crime",
     "City Government",
+    "Crime",
     "History",
     "Government Operations",
     "City Planning",
@@ -338,18 +344,18 @@
     "Gun Violence"
   ],
   "topic_by_year": {
+    "City Government": {
+      "2023": 4,
+      "2024": 20,
+      "2025": 54,
+      "2026": 79
+    },
     "Crime": {
       "2022": 18,
       "2023": 37,
       "2024": 38,
       "2025": 31,
       "2026": 32
-    },
-    "City Government": {
-      "2023": 4,
-      "2024": 20,
-      "2025": 54,
-      "2026": 78
     },
     "History": {
       "2022": 12,
@@ -394,24 +400,24 @@
     }
   },
   "wc_stats": {
-    "n": 989,
+    "n": 991,
     "median": 1640,
-    "mean": 2185,
-    "p90": 3276,
+    "mean": 2182,
+    "p90": 3259,
     "max": 15166,
     "p10": 951,
-    "p25": 1293,
-    "p75": 2223,
-    "p95": 5884,
+    "p25": 1292,
+    "p75": 2222,
+    "p95": 5883,
     "no_count": 46,
-    "core_1000_2499": 714,
-    "under_500": 43,
+    "core_1000_2499": 715,
+    "under_500": 44,
     "over_5000": 58
   },
   "wc_buckets": [
     [
       "<500",
-      43
+      44
     ],
     [
       "500-999",
@@ -419,7 +425,7 @@
     ],
     [
       "1,000-1,999",
-      571
+      572
     ],
     [
       "2,000-2,999",
@@ -446,7 +452,7 @@
       {
         "floor": 250,
         "label": "250",
-        "n": 13
+        "n": 14
       },
       {
         "floor": 500,
@@ -476,7 +482,7 @@
       {
         "floor": 1750,
         "label": "1,750",
-        "n": 118
+        "n": 119
       },
       {
         "floor": 2000,
@@ -550,15 +556,15 @@
     },
     {
       "year": "2026",
-      "n": 261,
-      "p25": 1331,
+      "n": 263,
+      "p25": 1320,
       "median": 1709,
-      "p75": 2399,
+      "p75": 2397,
       "max": 13675
     }
   ],
   "by_nauthors": {
-    "1": 877,
+    "1": 879,
     "2": 129,
     "3": 26,
     "4": 1,
@@ -577,14 +583,14 @@
       "credential": "Government / public official"
     },
     {
+      "name": "Jamie Rubin",
+      "posts": 35,
+      "credential": "Business / private sector"
+    },
+    {
       "name": "Greg Berman",
       "posts": 35,
       "credential": "Nonprofit / advocacy"
-    },
-    {
-      "name": "Jamie Rubin",
-      "posts": 34,
-      "credential": "Business / private sector"
     },
     {
       "name": "New York Editorial Board",
@@ -718,33 +724,33 @@
       {
         "year": "2026",
         "weeks": 50.0,
-        "pieces": 305,
-        "outside_issues": 199,
-        "per_week_all": 6.1,
-        "per_week_outside_issues": 3.98,
+        "pieces": 307,
+        "outside_issues": 201,
+        "per_week_all": 6.14,
+        "per_week_outside_issues": 4.02,
         "partial": true
       }
     ],
     "total_weeks": 274.0,
     "all_time_per_week": 3.78,
-    "all_time_per_week_outside_issues": 1.81,
+    "all_time_per_week_outside_issues": 1.82,
     "current_year": "2026",
-    "current_per_week_outside_issues": 3.98,
-    "current_per_week_all": 6.1,
+    "current_per_week_outside_issues": 4.02,
+    "current_per_week_all": 6.14,
     "robustness": {
       "drop_window_days": 3,
       "issue_tagged_pieces": 538,
       "published_away_from_drop": 70,
       "share_of_issue_pieces": 13.0,
-      "current_year_strict": 3.98,
-      "current_year_loose": 4.24,
-      "all_time_strict": 1.81,
-      "all_time_loose": 2.07,
+      "current_year_strict": 4.02,
+      "current_year_loose": 4.28,
+      "all_time_strict": 1.82,
+      "all_time_loose": 2.08,
       "all_time_all": 3.78
     }
   },
   "rhythm": {
-    "n_dated": 1035,
+    "n_dated": 1037,
     "by_weekday": [
       {
         "day": "Mon",
@@ -758,8 +764,8 @@
       },
       {
         "day": "Wed",
-        "pieces": 498,
-        "share": 48.1
+        "pieces": 500,
+        "share": 48.2
       },
       {
         "day": "Thu",
@@ -783,7 +789,7 @@
       }
     ],
     "top_day": "Wed",
-    "top_day_share": 48.1,
+    "top_day_share": 48.2,
     "midweek_share": 84.3,
     "weekend_pieces": 28,
     "by_month": [
@@ -867,9 +873,9 @@
       {
         "month": "December",
         "abbr": "Dec",
-        "pieces": 72,
+        "pieces": 74,
         "occurrences": 6,
-        "per_occurrence": 12.0
+        "per_occurrence": 12.3
       }
     ]
   }
