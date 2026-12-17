@@ -1,40 +1,34 @@
 {
   "meta": {
-    "generated_at": "2026-12-17T03:01:38.374296+00:00",
+    "generated_at": "2026-12-17T17:08:51.298913+00:00",
     "site": "https://www.vitalcitynyc.org",
-    "total_posts": 1037,
+    "total_posts": 1038,
     "total_authors": 565,
     "total_issues": 34,
     "total_topics": 242,
     "date_range": [
       "2021-09-15",
-      "2026-12-16"
+      "2026-12-17"
     ],
     "first_run": false,
-    "new_article_count": 2,
+    "new_article_count": 1,
     "new_articles": [
       {
-        "title": "New York\u2019s Battery Fires Are an Emergency. The Mayor Should Act Like It.",
-        "url": "https://www.vitalcitynyc.org/battery-fire-emergency-nyc/",
-        "published_date": "2026-12-16",
-        "primary_author": "Melinda Hanson"
-      },
-      {
-        "title": "Power and Identity in Mamdani's New York",
-        "url": "https://www.vitalcitynyc.org/power-identity-mamdani-nyc-podcast/",
-        "published_date": "2026-12-16",
-        "primary_author": "Jamie Rubin"
+        "title": "Emily Oster on What Went Wrong With New York\u2019s Reading Scores",
+        "url": "https://www.vitalcitynyc.org/ny-reading-score-decline-emily-oster/",
+        "published_date": "2026-12-17",
+        "primary_author": "Josh Greenman"
       }
     ]
   },
-  "total_pieces": 1037,
+  "total_pieces": 1038,
   "by_year": {
     "2021": 1,
     "2022": 46,
     "2023": 153,
     "2024": 226,
     "2025": 304,
-    "2026": 307
+    "2026": 308
   },
   "by_month": {
     "2021-09": 1,
@@ -94,7 +88,7 @@
     "2026-09": 32,
     "2026-10": 26,
     "2026-11": 39,
-    "2026-12": 12
+    "2026-12": 13
   },
   "by_type": [
     [
@@ -103,7 +97,7 @@
     ],
     [
       "q&a",
-      92
+      93
     ],
     [
       "data analysis",
@@ -168,6 +162,10 @@
       79
     ],
     [
+      "Interview",
+      58
+    ],
+    [
       "Police Reform",
       58
     ],
@@ -180,10 +178,6 @@
       58
     ],
     [
-      "Interview",
-      57
-    ],
-    [
       "Jails",
       50
     ],
@@ -193,7 +187,7 @@
     ],
     [
       "Education",
-      44
+      45
     ],
     [
       "Social Science",
@@ -240,7 +234,7 @@
     ],
     [
       "Journalist / media",
-      139
+      140
     ],
     [
       "Nonprofit / advocacy",
@@ -409,7 +403,7 @@
     "p25": 1292,
     "p75": 2222,
     "p95": 5883,
-    "no_count": 46,
+    "no_count": 47,
     "core_1000_2499": 715,
     "under_500": 44,
     "over_5000": 58
@@ -564,7 +558,7 @@
     }
   ],
   "by_nauthors": {
-    "1": 879,
+    "1": 880,
     "2": 129,
     "3": 26,
     "4": 1,
@@ -599,7 +593,7 @@
     },
     {
       "name": "Josh Greenman",
-      "posts": 20,
+      "posts": 21,
       "credential": "Journalist / media"
     },
     {
@@ -723,39 +717,39 @@
       },
       {
         "year": "2026",
-        "weeks": 50.0,
-        "pieces": 307,
-        "outside_issues": 201,
+        "weeks": 50.1,
+        "pieces": 308,
+        "outside_issues": 202,
         "per_week_all": 6.14,
-        "per_week_outside_issues": 4.02,
+        "per_week_outside_issues": 4.03,
         "partial": true
       }
     ],
-    "total_weeks": 274.0,
-    "all_time_per_week": 3.78,
+    "total_weeks": 274.1,
+    "all_time_per_week": 3.79,
     "all_time_per_week_outside_issues": 1.82,
     "current_year": "2026",
-    "current_per_week_outside_issues": 4.02,
+    "current_per_week_outside_issues": 4.03,
     "current_per_week_all": 6.14,
     "robustness": {
       "drop_window_days": 3,
       "issue_tagged_pieces": 538,
       "published_away_from_drop": 70,
       "share_of_issue_pieces": 13.0,
-      "current_year_strict": 4.02,
-      "current_year_loose": 4.28,
+      "current_year_strict": 4.03,
+      "current_year_loose": 4.29,
       "all_time_strict": 1.82,
       "all_time_loose": 2.08,
-      "all_time_all": 3.78
+      "all_time_all": 3.79
     }
   },
   "rhythm": {
-    "n_dated": 1037,
+    "n_dated": 1038,
     "by_weekday": [
       {
         "day": "Mon",
         "pieces": 70,
-        "share": 6.8
+        "share": 6.7
       },
       {
         "day": "Tue",
@@ -769,8 +763,8 @@
       },
       {
         "day": "Thu",
-        "pieces": 203,
-        "share": 19.6
+        "pieces": 204,
+        "share": 19.7
       },
       {
         "day": "Fri",
@@ -873,9 +867,9 @@
       {
         "month": "December",
         "abbr": "Dec",
-        "pieces": 74,
+        "pieces": 75,
         "occurrences": 6,
-        "per_occurrence": 12.3
+        "per_occurrence": 12.5
       }
     ]
   }
