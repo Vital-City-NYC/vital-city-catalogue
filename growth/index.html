@@ -614,6 +614,11 @@
   .rpttab{font:inherit;font-size:12px;font-weight:700;letter-spacing:.02em;padding:7px 14px;border:0;border-bottom:2px solid transparent;background:none;color:var(--vc-charcoal);cursor:pointer}
   .rpttab:hover{color:var(--vc-black)}
   .rpttab.on{color:var(--vc-black);border-bottom-color:var(--vc-black)}
+  .whogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 34px;align-items:start}
+  .whobtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
+  .whotbl .wd{width:92px;white-space:nowrap;color:var(--vc-charcoal);font-size:12px;font-variant-numeric:tabular-nums}
+  .whotbl .we{font-size:12.5px;overflow-wrap:anywhere}
+  .whotbl .wl{font-size:11.5px;color:var(--vc-magenta)}
   .rptbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-bottom:8px}
   .rptbar label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--vc-charcoal);font-weight:700;display:flex;flex-direction:column;gap:4px}
   .rptbar input[type=date]{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--vc-cloud);background:var(--vc-white);color:var(--vc-black)}
@@ -746,6 +751,22 @@
       <div class="sechead-title" id="sec-glance" style="margin:24px 0 4px">At a glance</div>
       <div style="font-size:12.5px;color:var(--vc-charcoal);margin:0 0 12px;max-width:760px">The monthly measures to steer by and the last seven days. The tabs above hold everything else; click a heading to fold or open it.</div>
       <p id="leadLine" style="font-size:17px;line-height:1.45;margin:0 0 14px;max-width:760px;display:none"></p>
+      <div class="card" id="whoCard">
+        <h2>Who joined and who left <span class="hint">names and emails of everyone who subscribed or unsubscribed between any two dates</span></h2>
+        <div class="rptbar noprint">
+          <label>From <input type="date" id="whoFrom"></label>
+          <label>To <input type="date" id="whoTo"></label>
+          <button class="btn-rpt primary" id="whoGo">Show names</button>
+          <span class="rptquick">
+            <button class="qchip" data-q="7">Last 7d</button>
+            <button class="qchip" data-q="30">Last 30d</button>
+            <button class="qchip" data-q="90">Last 90d</button>
+            <button class="qchip" data-q="mtd">This month</button>
+            <button class="qchip" data-q="ytd">Year to date</button>
+          </span>
+        </div>
+        <div id="whoOut" aria-live="polite"></div>
+      </div>
       <div class="card" id="scorecard"><h2>Key indicators</h2><div class="hint">Loading…</div></div>
       <div class="card" id="policyCircle">
         <h2>Who's reading <span class="hint">notable and government readers active in the last 30 days &middot; the measure the mission turns on</span></h2>
@@ -1173,7 +1194,9 @@ async function decryptBlob(pass,blob){
   const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);
   const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64d(blob.salt),iterations:blob.iters,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
   const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(blob.iv)},key,b64d(blob.ct));
-  return JSON.parse(new TextDecoder().decode(pt));
+  // the Contacts file is zipped before sealing (blob.gz)
+  const raw=blob.gz?await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer():pt;
+  return JSON.parse(new TextDecoder().decode(raw));
 }
 
 // The written summaries: plain-language paragraphs for each report view,
@@ -1207,7 +1230,7 @@ async function unlock(fromStore){
   try{
     const blob=await fetch("data.enc",{cache:"no-cache"}).then(r=>r.json());
     const data=await decryptBlob(pass,blob);
-    savePass(pass);
+    savePass(pass); window.__netPass=pass;
     window._vcData = data;      // used by the "analyze with AI" export below
     boot(data);
     loadAnalysis(pass);
@@ -1806,6 +1829,7 @@ function boot(data){
   installInfoDots();
   // Make each card foldable (caret in its title).
   setupCardCollapse(data);
+  setupWho();
   setupTabs();          // last: every chart has been measured while still visible
   capFeeds(); setTimeout(capFeeds,1500);
   setupCardTools();          // per-card "link" + "PDF" buttons (top-right, on hover)
@@ -3017,6 +3041,7 @@ function cardPeek(id, d){
   const scT=sc.totals||((sc.windows&&sc.windows['28'])||{}).totals||{};
   switch(id){
     case 'weekPulse':   return '7 days to yesterday: '+B('+'+F(r('subs',7)))+' signups · '+B('−'+F(r('unsubs',7)))+' unsubscribes';
+    case 'whoCard':     return 'Pick any two dates → the names and emails of everyone who subscribed or unsubscribed.';
     case 'rangeReport': return 'Pick any two dates → a full indicator report, with PDF / CSV / Markdown export.';
     case 'bigPicture':  return 'The whole-history picture — subscribers and website traffic by year.';
     case 'audienceQuality': return 'The on-mission cuts — visitor → subscriber → engaged → donor, and who is reading.';
@@ -3515,7 +3540,7 @@ function renderPieceLookup(data){
 // a glance", so it can't vanish. A link to a card (growth/#trafficCard) opens
 // its tab and unfolds it.
 const GTABS=[
-  ["glance","At a glance",["sec-glance","leadLine","scorecard","kpis","weekPulse"]],
+  ["glance","At a glance",["sec-glance","leadLine","whoCard","scorecard","kpis","weekPulse"]],
   ["readers","Who's reading",["policyCircle","sources","audienceQuality","bigPicture"]],
   ["list","The list",["sec-growth","growthChart","engagedTrend","acquisition","gating","trend","whyLeave","sec-health","lifecycle"]],
   ["giving","Donors",["sec-donors","fundraising"]],
@@ -7586,6 +7611,84 @@ function openPulseReport(all){
   w.document.write(pulseReportHTML(m)); w.document.close(); w.focus();
 }
 
+// ===== Who joined and who left, for any dates ============================
+// The growth file only carries names for the last three weeks. The Contacts
+// file (same passphrase, same site) has a join date and a leave date for
+// everyone, so it is opened the first time someone asks and kept for the visit.
+// The three-week feeds are folded in because they can be a few hours fresher.
+let whoPeople=null;
+function loadWho(){
+  if(!whoPeople) whoPeople=(async()=>{
+    const pass=window.__netPass||loadPass(); if(!pass) throw new Error("no passphrase");
+    const r=await fetch("../network/data.enc",{cache:"no-cache"});
+    if(!r.ok) throw new Error("contacts file: "+r.status);
+    return decryptBlob(pass, await r.json());
+  })().catch(e=>{ whoPeople=null; throw e; });
+  return whoPeople;
+}
+function whoLists(people,from,to){
+  const d=window.__GD||{}, day=x=>String(x||"").slice(0,10), inR=x=>{ x=day(x); return x>=from && x<=to; };
+  const lc=e=>String(e||"").toLowerCase().trim();
+  const mails=p=>[...new Set([p.e,...(p.emails||[])].map(lc).filter(Boolean))];
+  // A name worked out from the address is a guess, so it isn't shown as a name.
+  const nm=p=>p.ns==="guess"?"":(p.n||"");
+  const run=(dateOf,feed,left)=>{
+    const rows=[], seen=new Set();
+    people.forEach(p=>{ const dt=day(dateOf(p)); if(!dt||!inR(dt)) return;
+      const m=mails(p); if(!m.length) return; m.forEach(e=>seen.add(e));
+      rows.push({date:dt, name:nm(p), email:m[0], left:left||!p.unsub?"":day(p.udate)}); });
+    (feed||[]).forEach(r=>{ const e=lc(r.email); if(!e||seen.has(e)||!inR(r.date)) return; seen.add(e);
+      rows.push({date:day(r.date), name:r.name||"", email:e, left:""}); });
+    return rows.sort((a,b)=>b.date.localeCompare(a.date)||a.email.localeCompare(b.email));
+  };
+  return { joined:run(p=>p.since||(p.unsub?p.ujoin:""), (d.ghost_signup_attribution||{}).recent_signups, false),
+           left:run(p=>p.unsub?p.udate:"", d.recent_unsubs, true) };
+}
+function whoCSV(groups){
+  // A leading = + - or @ would run as a formula in Excel or Sheets.
+  const q=s=>{ s=String(s==null?"":s); if(/^[=+\-@\t\r]/.test(s)) s="'"+s; return '"'+s.replace(/"/g,'""')+'"'; };
+  const rows=[["Status","Date","Name","Email","Unsubscribed on"]];
+  groups.forEach(([s,l])=>l.forEach(r=>rows.push([s,r.date,r.name,r.email,s==="Unsubscribed"?r.date:r.left])));
+  return "\ufeff"+rows.map(r=>r.map(q).join(",")).join("\r\n");
+}
+let whoRun=0;
+async function whoShow(){
+  const out=$("#whoOut"); let from=$("#whoFrom").value, to=$("#whoTo").value;
+  if(!from||!to){ out.innerHTML='<div class="rpt-caveat">Pick both a start and an end date.</div>'; return; }
+  if(from>to){ [from,to]=[to,from]; $("#whoFrom").value=from; $("#whoTo").value=to; }
+  const run=++whoRun; out.innerHTML='<div class="hint">Opening the subscriber list…</div>';
+  let people;
+  try{ people=await loadWho(); }
+  catch(e){ console.warn("who lists",e); if(run===whoRun) out.innerHTML='<div class="rpt-caveat">The subscriber list didn’t open. Reload the page and try again.</div>'; return; }
+  if(run!==whoRun) return;
+  const L=whoLists(people,from,to), full=x=>pxDay(x)+", "+x.slice(0,4);
+  const act=((window.__GD||{}).mailchimp||{}).daily_activity||[];
+  const cs=sumRange(act,from,to,"subs"), cu=sumRange(act,from,to,"unsubs");
+  const noDate=people.filter(p=>(p.mem||p.unsub)&&!p.since&&!(p.unsub&&p.ujoin)).length;
+  const N=100;
+  const list=(title,key,rows)=>`<section class="wholist"><div class="rpt-sec">${title} (${fmtN(rows.length)})</div>`+
+    (rows.length?`<div class="whobtns noprint"><button class="btn-rpt" data-csv="${key}">⬇ Download .csv</button><button class="btn-rpt" data-copy="${key}">⧉ Copy emails</button></div>
+      <table class="rpt whotbl"><tbody>${rows.map((r,i)=>`<tr${i>=N?' hidden':''}><td class="wd">${esc(r.date)}</td><td><a class="pl" target="_blank" href="${cdbHref(r)}" title="Open in Contacts">${esc(r.name||"(no name)")}</a><div class="we">${esc(r.email)}</div>${r.left?`<div class="wl">since unsubscribed, ${esc(r.left)}</div>`:""}</td></tr>`).join("")}</tbody></table>
+      ${rows.length>N?`<button class="btn-rpt noprint" data-all="1">Show all ${fmtN(rows.length)}</button>`:""}`
+     :`<div class="hint">Nobody in these dates.</div>`)+`</section>`;
+  out.innerHTML=`<div class="rpt-period"><b>${esc(full(from))} to ${esc(full(to))}</b></div>
+    <div class="whogrid">${list("Subscribed","joined",L.joined)}${list("Unsubscribed","left",L.left)}</div>
+    <div class="rpt-caveat">${from>=SIGNUP_NORM_FROM?`The daily count for these dates is ${fmtN(cs)} signups and ${fmtN(cu)} unsubscribes. The names can differ slightly, because someone with two addresses is listed once and someone who left and came back isn’t listed as having left.`:`Someone with two addresses is listed once, and someone who left and came back isn’t listed as having left.${noDate?` ${fmtN(noDate)} people, nearly all from before the March 2026 site move, have no join date on file, so they can’t be placed under Subscribed.`:""}`}${overlapsBot(from,to)?" Many signups from May to September 2025 were bots.":""}</div>`;
+  const file=(k)=>`vital-city-${k==="joined"?"subscribed":"unsubscribed"}_${from}_to_${to}.csv`;
+  out.querySelectorAll("[data-csv]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.csv; rptDownload(file(k), whoCSV([[k==="joined"?"Subscribed":"Unsubscribed",L[k]]]), "text/csv"); }));
+  out.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>navigator.clipboard.writeText(L[b.dataset.copy].map(r=>r.email).join("\n")).then(()=>rptFlash(b,"Copied!"),()=>rptFlash(b,"Copy failed"))));
+  out.querySelectorAll("[data-all]").forEach(b=>b.addEventListener("click",()=>{ b.closest("section").querySelectorAll("tr[hidden]").forEach(t=>t.hidden=false); b.remove(); }));
+}
+function setupWho(){
+  const f=$("#whoFrom"), t=$("#whoTo"); if(!f||!t||setupWho._wired) return; setupWho._wired=true;
+  const today=daysAgo(0); [f,t].forEach(el=>el.max=today);
+  f.value=daysAgo(6); t.value=today;
+  $("#whoGo").addEventListener("click",whoShow);
+  [f,t].forEach(el=>el.addEventListener("keydown",e=>{ if(e.key==="Enter") whoShow(); }));
+  document.querySelectorAll("#whoCard .qchip").forEach(b=>b.addEventListener("click",()=>{ const q=b.dataset.q;
+    f.value = q==="mtd"?today.slice(0,8)+"01" : q==="ytd"?today.slice(0,5)+"01-01" : daysAgo(+q-1); t.value=today; whoShow(); }));
+}
+
 // ===== Custom date-range report tool =====================================
 // Builds an indicator summary for ANY [from,to] from the series we actually
 // hold day-by-day (newsletter activity, sends, online giving, traffic), with
@@ -7736,7 +7839,9 @@ function rptModel(r){
   const gt = d.ghost_traffic || {};
   const win = (d.ghost_signup_attribution||{}).window_days || 21;
   const recentStart = daysAgo(win-1);
-  const namesShow = r.from >= recentStart;
+  // Full lists come from the Contacts file (loadWho); without it, only the
+  // three-week feeds are on hand, and they are shown only if they cover the range.
+  const namesShow = r.namesFull || r.from >= recentStart;
   const cmpYoy = r.cmp==='yoy';
   const cmpShort = cmpYoy ? 'vs last year' : 'vs prior';
   const cmpWord = cmpYoy ? 'the year-ago period' : 'the previous '+r.dayCount+' days';
@@ -7818,7 +7923,7 @@ function rptModel(r){
   const groups=[
     {name:"Who signed up", rows:r.names.signups.map(x=>({a:x.name||"(no name)", b:x.email||"", c:x.date||""}))},
     {name:"Who unsubscribed", rows:r.names.unsubs.map(x=>({a:x.name||"(no name)", b:x.email||"", c:x.date||""}))},
-    {name:"Who gave", rows:r.names.gifts.map(x=>({a:x.donor||"(anonymous)", b:(x.amount!=null?fmtUSD(x.amount):""), c:x.date||""}))},
+    {name:"Who gave", rows:(r.from>=recentStart?r.names.gifts:[]).map(x=>({a:x.donor||"(anonymous)", b:(x.amount!=null?fmtUSD(x.amount):""), c:x.date||""}))},
   ];
 
   const cav=[
@@ -7826,7 +7931,8 @@ function rptModel(r){
     "Signups are dated by each person's real signup date and unsubscribes by their Mailchimp date — each on the system that records it in real time, so the counts here aren't distorted by the weekly cross-sync. (Ghost signups only batch into Mailchimp on Thursdays, so the headline \"Subscribers\" total can trail recent signups by up to a week; unsubscribes hit Mailchimp at once but reflect in the contact tool on Thursdays.)",
     pxTwoRecords(window.__GD||{}),
     "Online gifts only — checks, wires and fiscal-sponsor gifts aren't counted, and Donorbox data can lag a few days.",
-    "The \"who\" lists draw from recent-activity feeds covering roughly the last 3-4 weeks"+(namesShow?"; for ranges that reach further back than that they may be partial":"; this range reaches further back, so they're omitted")+".",
+    r.namesFull ? "Subscribed and unsubscribed names come from the Contacts file and cover the whole range"+(r.from>=recentStart?".":"; donor names are listed only for ranges within the last three weeks.")
+      : "The \"who\" lists cover roughly the last three weeks"+(namesShow?".":"; this range reaches further back, so they're omitted."),
     "Not sliceable to custom dates (fixed-window only, see their own cards): Google search queries, per-piece engaged-time, social-follower counts and most-read rankings.",
   ];
   return {from:r.from, to:r.to, dayCount:r.dayCount, generated:r.generated,
@@ -8045,11 +8151,16 @@ function rptQuick(q){
   const minD=$("#rptFrom").min; if(minD && from<minD) from=minD;
   $("#rptFrom").value=from; $("#rptTo").value=to;
 }
-function rptGenerate(){
+let rptRun=0;
+async function rptGenerate(){
   let from=$("#rptFrom").value, to=$("#rptTo").value;
   if(!from||!to){ $("#rptOut").innerHTML='<div class="rpt-caveat">Pick both a start and an end date.</div>'; $("#rptExport").style.display="none"; return; }
   if(from>to){ const t=from; from=to; to=t; $("#rptFrom").value=from; $("#rptTo").value=to; }
-  const model=rptModel(rptCompute(from,to));
+  const run=++rptRun, r=rptCompute(from,to);
+  try{ const L=whoLists(await loadWho(),from,to); r.names.signups=L.joined; r.names.unsubs=L.left; r.namesFull=true; }
+  catch(e){ console.warn("who lists",e); }
+  if(run!==rptRun) return;
+  const model=rptModel(r);
   window._rptModel=model;
   $("#rptOut").innerHTML=rptHTML(model);
   $("#rptExport").style.display="flex";

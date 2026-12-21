@@ -765,6 +765,7 @@ def fold(q, p):
     q["d7"] = round(q["d7"] + p["d7"], 2); q["d7c"] += p["d7c"]
     q["d30"] = round(q["d30"] + p["d30"], 2); q["d30c"] += p["d30c"]
     if p["udate"] > q["udate"]: q["udate"] = p["udate"]
+    if p.get("ujoin") and (not q.get("ujoin") or p["ujoin"] < q["ujoin"]): q["ujoin"] = p["ujoin"]
     q["erate"]=max(q["erate"],p["erate"]); q["eopen"]=max(q["eopen"],p["eopen"]); q["eclick"]=max(q["eclick"],p["eclick"])
     q["types"] = sorted(set(q["types"]) | set(p["types"]))
     q["topics"] = sorted(set(q["topics"]) | set(p["topics"]))
@@ -1132,6 +1133,12 @@ def main():
                 ud = (row.get("Unsub Date") or "").strip()[:10]
                 if ud > p["udate"]:
                     p["udate"] = ud
+                # Mailchimp's join date for someone who left. Kept apart from
+                # "since" (Ghost's), which other tools count signups from; the
+                # Growth page's date lookup uses it when "since" is blank.
+                jd = (row.get("Join Date") or "").strip()[:10]
+                if jd and (not p.get("ujoin") or jd < p["ujoin"]):
+                    p["ujoin"] = jd
                 MC_UNSUB[email] = max(ud, MC_UNSUB.get(email, ""))   # Mailchimp unsubscribe date for this email
                 if "unsub" not in p["src"]:
                     p["src"].append("unsub")

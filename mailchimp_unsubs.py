@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Pull UNSUBSCRIBED members from the Vital City newsletter Mailchimp audience and
-write private/unsubscribed_source.csv (Email, First Name, Last Name).
+write private/unsubscribed_source.csv (Email, First Name, Last Name, Unsub Date,
+Join Date).
 
 Mailchimp is used ONLY for the unsubscribe signal — Ghost stays the source of
 truth for who *is* subscribed. build_network flags these emails `unsub`, which
@@ -30,7 +31,8 @@ def main():
     rows, offset, count = [], 0, 1000
     while True:
         url = (f"{BASE}/lists/{LIST}/members?status=unsubscribed&count={count}&offset={offset}"
-               "&fields=members.email_address,members.merge_fields,members.last_changed,total_items")
+               "&fields=members.email_address,members.merge_fields,members.last_changed,"
+               "members.timestamp_opt,members.timestamp_signup,total_items")
         d = get(url)
         members = d.get("members", [])
         for m in members:
@@ -39,14 +41,17 @@ def main():
             if email:
                 # last_changed ~= when they unsubscribed (their last status change)
                 udate = (m.get("last_changed") or "")[:10]
-                rows.append([email, (mf.get("FNAME") or "").strip(), (mf.get("LNAME") or "").strip(), udate])
+                # when they first joined, so a list of who signed up in some past
+                # window can include the people who have left since
+                jdate = (m.get("timestamp_signup") or m.get("timestamp_opt") or "")[:10]
+                rows.append([email, (mf.get("FNAME") or "").strip(), (mf.get("LNAME") or "").strip(), udate, jdate])
         offset += len(members)
         if not members or offset >= d.get("total_items", 0):
             break
     out = PRIV / "unsubscribed_source.csv"
     with open(out, "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["Email", "First Name", "Last Name", "Unsub Date"])
+        w.writerow(["Email", "First Name", "Last Name", "Unsub Date", "Join Date"])
         w.writerows(rows)
     print(f"wrote {len(rows)} unsubscribed contacts -> {out.name}", file=sys.stderr)
 
