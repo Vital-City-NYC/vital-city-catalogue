@@ -3167,14 +3167,32 @@ def pull_ghost_signup_attribution(days_back=180, url_since="2026-03-01"):
     by_email  = {}         # email -> {source, medium, landing_url, ts} (for channel-LTV join)
     recent = []            # last-21d signups w/ name+email+date for the click-through list
     recent_cut = (datetime.now(timezone.utc) - timedelta(days=21)).isoformat()
-    # Signups per landing page per day for the last 95 days, counts only, so
-    # the dashboard can show any window up to 90 days (the 21-day list above
-    # carries names and stays short).
+    # Signups per landing page per day since the March 2026 move to Ghost,
+    # counts only, so the dashboard can show the last 7 to 90 days or the
+    # whole time since the move (the 21-day list above carries names and
+    # stays short). The old site's members copied in during the migration
+    # (import events up to March 3) are left out: they are not new signups.
     page_days = {}
-    page_cut = (datetime.now(timezone.utc) - timedelta(days=95)).isoformat()
-    # Signups per source per day for the same 95 days, counts only, so the
+    page_cut = url_since + "T00:00:00"
+    # Signups per source per day over the same span, counts only, so the
     # dashboard's sources card can share the pages card's date-range toggle.
     source_days = {}
+
+    def _count_days(d, ts):
+        if not ts or ts < page_cut:
+            return
+        _imp = d.get("source") == "import"
+        if _imp and ts[:10] <= "2026-03-03":
+            return
+        _ap = d.get("attribution") or {}
+        _k = (ts[:10], _ap.get("title") or "", _ap.get("type") or "", (_ap.get("url") or "").rstrip("/"))
+        page_days[_k] = page_days.get(_k, 0) + 1
+        if _imp:
+            _em = ((d.get("member") or {}).get("email") or "").lower().strip()
+            _src = "Event: " + event_lists.get(_em, "a registration list")
+        else:
+            _src = (_ap.get("referrer_source") or "(unknown)").strip() or "(unknown)"
+        source_days[(ts[:10], _src)] = source_days.get((ts[:10], _src), 0) + 1
     # Members-only study (analytics dashboard): every signup since Aug. 10,
     # 2026, as [New York day, landing type, landing path, homepage?]. No
     # emails or names, so it can ride in the payload as is.
@@ -3209,6 +3227,7 @@ def pull_ghost_signup_attribution(days_back=180, url_since="2026-03-01"):
         for e in events:
             d = e.get("data") or {}
             ts = (d.get("created_at") or "")
+            _count_days(d, ts)
             if ts and ts[:19] >= gate_since:
                 _ga = d.get("attribution") or {}
                 _gu = d.get("attribution_url") or _ga.get("url") or ""
@@ -3232,10 +3251,6 @@ def pull_ghost_signup_attribution(days_back=180, url_since="2026-03-01"):
             if ts:
                 day = ts[:10]
                 by_day[day] = by_day.get(day, 0) + 1
-            if ts and ts >= page_cut:
-                _ap = d.get("attribution") or {}
-                _k = (ts[:10], _ap.get("title") or "", _ap.get("type") or "", (_ap.get("url") or "").rstrip("/"))
-                page_days[_k] = page_days.get(_k, 0) + 1
             # Recent-signups list (names behind the 7d-box "New signups" tile)
             if ts and ts >= recent_cut:
                 m = d.get("member") or {}
@@ -3263,8 +3278,6 @@ def pull_ghost_signup_attribution(days_back=180, url_since="2026-03-01"):
             # per-URL counts.
             src = (att.get("referrer_source") or "(unknown)").strip() or "(unknown)"
             by_source[src] = by_source.get(src, 0) + 1
-            if ts and ts >= page_cut:
-                source_days[(ts[:10], src)] = source_days.get((ts[:10], src), 0) + 1
             # The iPhone app opens the signup page with ?ref=Vital City app
             # (app 1.0.1 and later), so its signups carry that source.
             if src == APP_SIGNUP_SOURCE and ts:
