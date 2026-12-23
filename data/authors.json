@@ -1,7 +1,7 @@
 [
  {
   "name": "Vital City",
-  "post_count": 105,
+  "post_count": 106,
   "slugs": [
    "2025-a-look-back-most-read",
    "a-conversation-with-former-federal-prosecutor-carrie-cohen-on-smartphone-seizures-in-the-investigation-of-mayor-eric-adams",
@@ -44,6 +44,7 @@
    "leslie-day-interview-hudson-river-houseboat",
    "longtime-daily-news-opinion-and-editorial-page-editor-josh-greenman-joins-vital-city-as-managing-editor",
    "mamdani-first-100-days-scorecard-nyc",
+   "mamdani-nyc-2026-data",
    "mamdani-rent-freeze-conversation",
    "margaret-haney-interview",
    "michael-lipetri-interview",
@@ -752,6 +753,22 @@
   "website": null
  },
  {
+  "name": "Aaron Short",
+  "post_count": 5,
+  "slugs": [
+   "eric-adams-legal-headaches-reforming-new-york-travel-expenses-laws",
+   "how-new-york-city-got-to-the-brink-of-hosting-vegas-style-casinos",
+   "mamdani-2026-accomplishments",
+   "new-york-too-much-of-an-undocumented-immigrant-sanctuary-or-not-enough",
+   "what-has-mamdani-done-so-far"
+  ],
+  "slug": "short-aaron",
+  "bio": "is a Brooklyn-based journalist who has covered politics, policy, real estate, transportation and art. His work has appeared in New York Magazine, the New York Post, Business Insider, Hyperallergic and Streetsblog.",
+  "url": "https://www.vitalcitynyc.org/author/short-aaron/",
+  "twitter": null,
+  "website": null
+ },
+ {
   "name": "Philip J. Cook",
   "post_count": 5,
   "slugs": [
@@ -905,21 +922,6 @@
   "slug": "francis-paul",
   "bio": "is the chairman of the Step Two Policy Project. He served as New York state\u2019s director of the budget, deputy secretary for health and human services under Gov. Andrew Cuomo and as a senior policy advisor to Andrew Cuomo in his 2025 mayoral campaign.",
   "url": "https://www.vitalcitynyc.org/author/francis-paul/",
-  "twitter": null,
-  "website": null
- },
- {
-  "name": "Aaron Short",
-  "post_count": 4,
-  "slugs": [
-   "eric-adams-legal-headaches-reforming-new-york-travel-expenses-laws",
-   "how-new-york-city-got-to-the-brink-of-hosting-vegas-style-casinos",
-   "new-york-too-much-of-an-undocumented-immigrant-sanctuary-or-not-enough",
-   "what-has-mamdani-done-so-far"
-  ],
-  "slug": "short-aaron",
-  "bio": "is a Brooklyn-based journalist who has covered politics, policy, real estate, transportation and art. His work has appeared in New York Magazine, the New York Post, Business Insider, Hyperallergic and Streetsblog.",
-  "url": "https://www.vitalcitynyc.org/author/short-aaron/",
   "twitter": null,
   "website": null
  },
@@ -1122,6 +1124,20 @@
   "slug": "stroud-hernandez",
   "bio": "is a counsel in the Justice Program of the Brennan Center for Justice at New York University School of Law.",
   "url": "https://www.vitalcitynyc.org/author/stroud-hernandez/",
+  "twitter": null,
+  "website": null
+ },
+ {
+  "name": "Khaled Eltokhy",
+  "post_count": 3,
+  "slugs": [
+   "fast-bus-lanes-nyc",
+   "nyc-parks-construction-project-delays",
+   "snow-complaints-staten-island-nyc"
+  ],
+  "slug": "eltokhy-khaled",
+  "bio": "is a Ph.D. candidate in economics at the CUNY Graduate Center, where he studies urban infrastructure, public investment and political coordination failures.",
+  "url": "https://www.vitalcitynyc.org/author/eltokhy-khaled/",
   "twitter": null,
   "website": null
  },
@@ -1539,6 +1555,19 @@
   "website": null
  },
  {
+  "name": "Andres Sevtsuk",
+  "post_count": 2,
+  "slugs": [
+   "pedestrian-foot-tracking-nyc-map-model-mit",
+   "racial-income-differences-mobility-patterns"
+  ],
+  "slug": "sevtsuk-andres",
+  "bio": "is an associate professor of urban science and planning at MIT, where he leads the City Design and Development program group and directs the City Form Lab.",
+  "url": "https://www.vitalcitynyc.org/author/sevtsuk-andres/",
+  "twitter": null,
+  "website": null
+ },
+ {
   "name": "Ned Resnikoff",
   "post_count": 2,
   "slugs": [
@@ -1548,19 +1577,6 @@
   "slug": "resnikoff-ned",
   "bio": "is a writer, freelance policy analyst, and Roosevelt Institute fellow. He is author of the book \u201cBuild or Die: How America Is Suffocating Its Cities and What to Do About It\u201d and the newsletter Public Comment.",
   "url": "https://www.vitalcitynyc.org/author/resnikoff-ned/",
-  "twitter": null,
-  "website": null
- },
- {
-  "name": "Khaled Eltokhy",
-  "post_count": 2,
-  "slugs": [
-   "nyc-parks-construction-project-delays",
-   "snow-complaints-staten-island-nyc"
-  ],
-  "slug": "eltokhy-khaled",
-  "bio": "is a Ph.D. candidate in economics at the CUNY Graduate Center, where he studies urban infrastructure, public investment and political coordination failures.",
-  "url": "https://www.vitalcitynyc.org/author/eltokhy-khaled/",
   "twitter": null,
   "website": null
  },
@@ -2781,6 +2797,18 @@
   "twitter": null,
   "website": null,
   "senior": true
+ },
+ {
+  "name": "Ashwin Agarwal",
+  "post_count": 1,
+  "slugs": [
+   "fast-bus-lanes-nyc"
+  ],
+  "slug": "agarwal-ashwin",
+  "bio": "is a transportation planner and researcher at the MIT Transit Lab. He uses real-time vehicle data to help transit agencies make buses faster and more reliable.",
+  "url": "https://www.vitalcitynyc.org/author/agarwal-ashwin/",
+  "twitter": null,
+  "website": null
  },
  {
   "name": "Melinda Hanson",
@@ -4231,18 +4259,6 @@
   "slug": "whitelemons-carson",
   "bio": "is director of criminal justice at Arnold Ventures, which is a Vital City funder.",
   "url": "https://www.vitalcitynyc.org/author/whitelemons-carson/",
-  "twitter": null,
-  "website": null
- },
- {
-  "name": "Andres Sevtsuk",
-  "post_count": 1,
-  "slugs": [
-   "pedestrian-foot-tracking-nyc-map-model-mit"
-  ],
-  "slug": "sevtsuk-andres",
-  "bio": "is an associate professor of urban science and planning at MIT, where he leads the City Design and Development program group and directs the City Form Lab.",
-  "url": "https://www.vitalcitynyc.org/author/sevtsuk-andres/",
   "twitter": null,
   "website": null
  },

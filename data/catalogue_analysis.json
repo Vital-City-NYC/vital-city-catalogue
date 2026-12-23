@@ -1,27 +1,52 @@
 {
   "meta": {
-    "generated_at": "2026-12-23T14:45:30.961103+00:00",
+    "generated_at": "2026-12-23T17:49:01.993056+00:00",
     "site": "https://www.vitalcitynyc.org",
-    "total_posts": 1038,
-    "total_authors": 565,
+    "total_posts": 1042,
+    "total_authors": 566,
     "total_issues": 34,
     "total_topics": 242,
     "date_range": [
       "2021-09-15",
-      "2026-12-17"
+      "2026-12-23"
     ],
     "first_run": false,
-    "new_article_count": 0,
-    "new_articles": []
+    "new_article_count": 4,
+    "new_articles": [
+      {
+        "title": "One Year In, What Has Mamdani Accomplished?",
+        "url": "https://www.vitalcitynyc.org/mamdani-2026-accomplishments/",
+        "published_date": "2026-12-23",
+        "primary_author": "Aaron Short"
+      },
+      {
+        "title": "Mamdani\u2019s New York \u2014 as of the Start of 2027 \u2014 in 11 Charts",
+        "url": "https://www.vitalcitynyc.org/mamdani-nyc-2026-data/",
+        "published_date": "2026-12-23",
+        "primary_author": "Vital City"
+      },
+      {
+        "title": "New York's Buses Only Get Substantially Faster When Cars Give Up Space",
+        "url": "https://www.vitalcitynyc.org/fast-bus-lanes-nyc/",
+        "published_date": "2026-12-23",
+        "primary_author": "Ashwin Agarwal"
+      },
+      {
+        "title": "Nearness of Neighbors",
+        "url": "https://www.vitalcitynyc.org/racial-income-differences-mobility-patterns/",
+        "published_date": "2026-12-23",
+        "primary_author": "Andres Sevtsuk"
+      }
+    ]
   },
-  "total_pieces": 1038,
+  "total_pieces": 1042,
   "by_year": {
     "2021": 1,
     "2022": 46,
     "2023": 153,
     "2024": 226,
     "2025": 304,
-    "2026": 308
+    "2026": 312
   },
   "by_month": {
     "2021-09": 1,
@@ -81,12 +106,12 @@
     "2026-09": 32,
     "2026-10": 26,
     "2026-11": 39,
-    "2026-12": 13
+    "2026-12": 17
   },
   "by_type": [
     [
       "opinion/commentary",
-      817
+      820
     ],
     [
       "q&a",
@@ -94,7 +119,7 @@
     ],
     [
       "data analysis",
-      53
+      54
     ],
     [
       "podcast",
@@ -120,7 +145,7 @@
   "by_topic_top25": [
     [
       "City Government",
-      157
+      159
     ],
     [
       "Crime",
@@ -132,11 +157,11 @@
     ],
     [
       "Government Operations",
-      128
+      130
     ],
     [
       "City Planning",
-      112
+      113
     ],
     [
       "Housing",
@@ -155,15 +180,15 @@
       79
     ],
     [
+      "Economics",
+      59
+    ],
+    [
       "Interview",
       58
     ],
     [
       "Police Reform",
-      58
-    ],
-    [
-      "Economics",
       58
     ],
     [
@@ -188,7 +213,7 @@
     ],
     [
       "Transit",
-      39
+      40
     ],
     [
       "Artifical Intelligence",
@@ -203,15 +228,15 @@
       32
     ],
     [
+      "data",
+      31
+    ],
+    [
       "Budget",
       31
     ],
     [
       "Podcast",
-      30
-    ],
-    [
-      "data",
       30
     ],
     [
@@ -223,23 +248,23 @@
   "by_credential_pieces": [
     [
       "Academic",
-      246
+      247
     ],
     [
       "Journalist / media",
-      140
+      141
+    ],
+    [
+      "Other / unclassified",
+      121
     ],
     [
       "Nonprofit / advocacy",
       121
     ],
     [
-      "Other / unclassified",
-      120
-    ],
-    [
       "Vital City (institutional)",
-      105
+      106
     ],
     [
       "Government / public official",
@@ -277,7 +302,7 @@
     ],
     [
       "Other / unclassified",
-      126
+      127
     ],
     [
       "Nonprofit / advocacy",
@@ -335,7 +360,7 @@
       "2023": 4,
       "2024": 20,
       "2025": 54,
-      "2026": 79
+      "2026": 81
     },
     "Crime": {
       "2022": 18,
@@ -356,14 +381,14 @@
       "2023": 16,
       "2024": 38,
       "2025": 57,
-      "2026": 16
+      "2026": 18
     },
     "City Planning": {
       "2022": 6,
       "2023": 17,
       "2024": 32,
       "2025": 39,
-      "2026": 18
+      "2026": 19
     },
     "Housing": {
       "2023": 5,
@@ -387,17 +412,17 @@
     }
   },
   "wc_stats": {
-    "n": 991,
+    "n": 992,
     "median": 1640,
     "mean": 2182,
     "p90": 3259,
     "max": 15166,
     "p10": 951,
     "p25": 1292,
-    "p75": 2222,
+    "p75": 2219,
     "p95": 5883,
-    "no_count": 47,
-    "core_1000_2499": 715,
+    "no_count": 50,
+    "core_1000_2499": 716,
     "under_500": 44,
     "over_5000": 58
   },
@@ -412,7 +437,7 @@
     ],
     [
       "1,000-1,999",
-      572
+      573
     ],
     [
       "2,000-2,999",
@@ -464,7 +489,7 @@
       {
         "floor": 1500,
         "label": "1,500",
-        "n": 181
+        "n": 182
       },
       {
         "floor": 1750,
@@ -543,16 +568,16 @@
     },
     {
       "year": "2026",
-      "n": 263,
-      "p25": 1320,
-      "median": 1709,
-      "p75": 2397,
+      "n": 264,
+      "p25": 1325,
+      "median": 1704,
+      "p75": 2395,
       "max": 13675
     }
   ],
   "by_nauthors": {
-    "1": 880,
-    "2": 129,
+    "1": 883,
+    "2": 130,
     "3": 26,
     "4": 1,
     "8": 1,
@@ -561,7 +586,7 @@
   "prolific": [
     {
       "name": "Vital City",
-      "posts": 105,
+      "posts": 106,
       "credential": "Vital City (institutional)"
     },
     {
@@ -710,34 +735,34 @@
       },
       {
         "year": "2026",
-        "weeks": 50.1,
-        "pieces": 308,
-        "outside_issues": 202,
-        "per_week_all": 6.14,
-        "per_week_outside_issues": 4.03,
+        "weeks": 51.0,
+        "pieces": 312,
+        "outside_issues": 206,
+        "per_week_all": 6.12,
+        "per_week_outside_issues": 4.04,
         "partial": true
       }
     ],
-    "total_weeks": 274.1,
+    "total_weeks": 275.0,
     "all_time_per_week": 3.79,
-    "all_time_per_week_outside_issues": 1.82,
+    "all_time_per_week_outside_issues": 1.83,
     "current_year": "2026",
-    "current_per_week_outside_issues": 4.03,
-    "current_per_week_all": 6.14,
+    "current_per_week_outside_issues": 4.04,
+    "current_per_week_all": 6.12,
     "robustness": {
       "drop_window_days": 3,
       "issue_tagged_pieces": 538,
       "published_away_from_drop": 70,
       "share_of_issue_pieces": 13.0,
-      "current_year_strict": 4.03,
+      "current_year_strict": 4.04,
       "current_year_loose": 4.29,
-      "all_time_strict": 1.82,
-      "all_time_loose": 2.08,
+      "all_time_strict": 1.83,
+      "all_time_loose": 2.09,
       "all_time_all": 3.79
     }
   },
   "rhythm": {
-    "n_dated": 1038,
+    "n_dated": 1042,
     "by_weekday": [
       {
         "day": "Mon",
@@ -747,22 +772,22 @@
       {
         "day": "Tue",
         "pieces": 171,
-        "share": 16.5
+        "share": 16.4
       },
       {
         "day": "Wed",
-        "pieces": 500,
-        "share": 48.2
+        "pieces": 504,
+        "share": 48.4
       },
       {
         "day": "Thu",
         "pieces": 204,
-        "share": 19.7
+        "share": 19.6
       },
       {
         "day": "Fri",
         "pieces": 65,
-        "share": 6.3
+        "share": 6.2
       },
       {
         "day": "Sat",
@@ -776,8 +801,8 @@
       }
     ],
     "top_day": "Wed",
-    "top_day_share": 48.2,
-    "midweek_share": 84.3,
+    "top_day_share": 48.4,
+    "midweek_share": 84.4,
     "weekend_pieces": 28,
     "by_month": [
       {
@@ -860,9 +885,9 @@
       {
         "month": "December",
         "abbr": "Dec",
-        "pieces": 75,
+        "pieces": 79,
         "occurrences": 6,
-        "per_occurrence": 12.5
+        "per_occurrence": 13.2
       }
     ]
   }
