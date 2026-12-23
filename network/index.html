@@ -924,7 +924,7 @@ function buildStats(){
   const unsub=PEOPLE.length-cur.length;
   const S=[
     [cur.length.toLocaleString(),"people","all","Unique people in the tool right now — each individual counted once even if they have multiple emails. Click to reset all filters.",""],
-    [memTotal.toLocaleString(),"subscribers","subs","Unique newsletter subscribers — each person counted once, even if they're on the list under 2 or 3 email addresses. So this number reads lower than Ghost's count of the list, given just below. Click to toggle the Subscribers filter.",""],
+    [memTotal.toLocaleString(),"subscribers","subs","Unique newsletter subscribers — each person counted once, even if they're on the list under 2 or 3 email addresses. The size of the email list itself is given just below. Click to toggle the Subscribers filter.",""],
     [donors.toLocaleString(),"donors","donors","Donors — toggle the Donors filter",""],
     [auth.toLocaleString(),"authors","authors","Vital City contributors — toggle the Authors filter",""],
     [press.toLocaleString(),"press","press","Curated press/media contacts — reporters and editors. Some are also subscribers or donors. Click to toggle the Press filter.",""],
@@ -1429,7 +1429,7 @@ async function loadShared(){
   for(const [e,x] of Object.entries(L.people||{})) if(x.fw) shared[e]=x.fw;
   for(const [e,f] of Object.entries(mine)) if(!shared[e]||(f.at||"")>(shared[e].at||"")) shared[e]=f;
   FOLLOW=shared;
-  if(L.list&&L.list.n){ $("#listSize").innerHTML=`<b>Newsletter list: ${L.list.n.toLocaleString()}</b> addresses, by Ghost's count on ${apShort(L.list.asof)}. The tiles count people, and some subscribe under two or three addresses, so the subscribers tile is lower.`; }
+  if(L.list&&L.list.n){ $("#listSize").innerHTML=`<b>Newsletter list: ${L.list.n.toLocaleString()}</b> addresses on Mailchimp's list as of ${apShort(L.list.asof)}. The subscribers tile counts people who signed up on the site and haven't unsubscribed, including some whose addresses bounce, so the two differ.`; }
   // Edits made here that the shared store has never had (saving was broken from
   // Sept. 16 to Oct. 8, 2026).
   if(L.edits){ const ov=loadOverrides(), lost=Object.keys(ov).filter(k=>!L.edits[k]&&!(window.vcUnsaved&&vcUnsaved().includes(k))&&!SENT.has(k));

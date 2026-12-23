@@ -64,28 +64,20 @@ GRANTEES = _NOTES["GRANTEES"]
 EVENT_CSV = ROOT / "private" / "events" / "2025-11-fundraiser.csv"
 
 
-def ghost_newsletter_subscribers(mc_n):
-    """Members Ghost lists as subscribed to the newsletter, fetched live.
-    Fails loud: no Ghost answer, or one wildly out of line with Mailchimp,
-    stops the build rather than printing a wrong number on a funder page."""
-    import time, urllib.parse
-    from growth_pull import _ghost_admin_token, GHOST_ADMIN_API, http_get
-    err = None
-    for attempt in range(3):
-        try:
-            q = "limit=1&filter=" + urllib.parse.quote("subscribed:true")
-            d = json.loads(http_get(f"{GHOST_ADMIN_API}/members/?{q}",
-                headers={"Authorization": f"Ghost {_ghost_admin_token()}", "Accept-Version": "v5.0"}, timeout=60))
-            n = int(d["meta"]["pagination"]["total"])
-            break
-        except Exception as e:
-            err = e; time.sleep(5 * (attempt + 1))
-    else:
-        raise SystemExit(f"REFUSING TO BUILD: could not read Ghost's newsletter subscriber count ({err}).")
-    if n < 5000 or (mc_n and not (0.8 * mc_n <= n <= 1.3 * mc_n)):
-        raise SystemExit(f"REFUSING TO BUILD: Ghost says {n:,} newsletter subscribers, out of line "
-                         f"with Mailchimp's {mc_n:,}. Check Ghost before publishing.")
-    return n
+def mailchimp_list(mc_n):
+    """The addresses Mailchimp will send the newsletter to right now, from the
+    subscribed-members pull (mailchimp_engagement.py). Every reader count on a
+    funder page starts here. Ghost's count is not used: on Dec. 23, 2026, 1,295
+    of the 13,568 people it listed as subscribed had unsubscribed or bounced in
+    Mailchimp. Fails loud when the pull is missing or stale."""
+    import csv as _csv
+    f = ROOT / "private" / "engagement_source.csv"
+    on = {(r.get("Email") or "").lower().strip() for r in _csv.DictReader(open(f))} if f.exists() else set()
+    on.discard("")
+    if mc_n < 5000 or abs(len(on) - mc_n) > 0.03 * mc_n:
+        raise SystemExit(f"REFUSING TO BUILD: Mailchimp's list total is {mc_n:,} but the member pull has "
+                         f"{len(on):,}. Rerun mailchimp_engagement.py before publishing.")
+    return on
 
 def load_event(people):
     """The November 2025 house party — the one recorded ASK in the file.
@@ -1217,9 +1209,6 @@ def main():
         try: y, m = str(v)[:7].split("-"); return f"{_AP[int(m)]} {y}"
         except Exception: return v
     dom = lambda r: (r.get("e") or "").split("@")[-1].lower()
-    gov = [r for r in sub if dom(r).endswith(".gov")]
-    edu = [r for r in sub if dom(r).endswith(".edu")]
-    org = [r for r in sub if dom(r).endswith(".org")]
     core = sum(1 for r in sub if (r.get("eopen") or 0) >= 50)
     mentions = growth.get("news_mentions") or []
     m_outlets = len({(x.get("domain") or x.get("source") or "") for x in mentions if not x.get("own_post")})
@@ -1242,7 +1231,7 @@ def main():
     base2_mo = base2_n = None
     if _cum:
         base2_mo = f"{int(_mo[:4])-2}{_mo[4:]}"; base2_n = _cum.get(base2_mo)
-    list_growth_txt = (f"up from {base2_n:,} in {_ym(base2_mo)}" if base2_n else
+    list_growth_txt = (f"up from about {round(base2_n, -2):,} in {_ym(base2_mo)}" if base2_n else
                        (f"up {yoy_pct}% on {_ym(_prev)}" if yoy_pct else "Mailchimp, current"))
     # Drop rows dated before Vital City existed (Sept 2021): those are social
     # profile pages whose account-creation dates leak in as publication dates,
@@ -1270,10 +1259,20 @@ def main():
                             "title": x.get("title") or "", "url": x.get("url") or ""})
             seen_out.add(d0)
         if len(samples) >= 5: break
-    # The subscriber figure is Ghost's live newsletter count (Josh, Dec. 8,
-    # 2026: "use the number of ghost newsletter subscribers ... I can't do it
-    # by hand every time"). It replaces the hand-set 12,099 of Dec. 1.
-    _list_n = ghost_newsletter_subscribers(mc.get('total_subscribers') or 0)
+    # One rule for every reader count (Josh, Dec. 23, 2026: "consistent counting
+    # based on truly reliable/defensible sources"): people on Mailchimp's list
+    # now. Replaces Ghost's count, used Dec. 8 to 23. Live, never typed in.
+    _list_n = int(mc.get("total_subscribers") or 0)
+    _on = mailchimp_list(_list_n)
+    on_list = lambda r: any((e or "").lower().strip() in _on for e in [r.get("e")] + (r.get("emails") or []))
+    _mb = lambda k: int((_mbx.get(k) or {}).get("subs") or 0)
+    # Visitors against visitors: this year so far over all of last year, once it
+    # has passed it; before that, visits over the same dates.
+    _ly_users = (_yrs.get(str(TODAY.year - 1)) or {}).get("users") or 0
+    ytd_txt = (f"up {round(100 * (ytd_users - _ly_users) / _ly_users)}% over all of {TODAY.year-1}"
+               if ytd_users and _ly_users and ytd_users > _ly_users else
+               f"visits {'up' if ytd_visits_pct >= 0 else 'down'} {abs(ytd_visits_pct)}% from the same dates in {TODAY.year-1}"
+               if ytd_visits_pct is not None else "unique visitors, Google Analytics")
     funder_facts = {
       "asof": TODAY.isoformat(),
       "tiles": [
@@ -1287,8 +1286,7 @@ def main():
         {"n": f"{p_out.get('nytimes.com', 0)}", "l": "New York Times citations",
          "s": "more than any other national outlet"},
       ] + ([{"n": f"{ytd_users:,}", "l": f"Visitors, Jan. 1 to {_md(TODAY)}, {TODAY.year}",
-             "s": (f"visits up {ytd_visits_pct}% from the same dates in {TODAY.year-1}" if ytd_visits_pct is not None
-                   else "unique visitors, Google Analytics")}] if ytd_users else []) + [
+             "s": ytd_txt}] if ytd_users else []) + [
         {"n": f"{gt.get('visitors_30d') or 0:,}", "l": f"Site visitors, {_md(TODAY - timedelta(days=29))} to {_md(TODAY)}",
          # Compared with Ghost's own previous 30 days, as the analytics dashboard does
          # (Dec. 1, 2026): the old line set Ghost visitors against Google's
@@ -1297,8 +1295,8 @@ def main():
                if c and p else "the last 30 days, Ghost analytics")(gt.get("visitors_30d"), gt.get("visitors_prev_30d"))},
       ] + ([{"n": f"{_sct['impressions']:,}", "l": "Times shown in Google results, last 28 days",
              "s": f"{_sct.get('clicks') or 0:,} clicks through to the site in those 28 days"}] if _sct.get("impressions") else []) + [
-        {"n": f"{len(gov)+len(edu):,}", "l": "Government + university subscribers",
-         "s": f"{sum(1 for r in gov if 'nyc.gov' in dom(r)):,} on nyc.gov — City Hall, the courts, the DAs"},
+        {"n": f"{_mb('Government')+_mb('Academic'):,}", "l": "Government + university subscribers",
+         "s": f"{_mb('Academic'):,} at universities, {_mb('Government'):,} in government"},
         {"n": f"{len(cat):,}", "l": "Pieces published",
          "s": f"by {len(authors):,} contributors since 2021"},
       ],
@@ -1344,9 +1342,9 @@ def main():
       "cited_by_notable": ["The New York Times", "The Atlantic", "The Guardian", "City Journal", "Reason", "Mother Jones", "Last Week Tonight"],
       "republished_by": ["the New York Daily News", "Crain's New York Business", "The City Reporter", "Next City"],
       "oneliner": "Cheap to run, hard to replace and read by the people who make the decisions that shape every part of New York City.",
-      # People in Vital City's orbit by role, counted live from the contact
-      # database (named people, never estimates).
-      "roles": [{"label": lab, "n": sum(1 for r in people if t in (r.get("types") or []))}
+      # Named people by role in the contact database who are on Mailchimp's
+      # list now. Contributors are writers, so they count whether they subscribe or not.
+      "roles": [{"label": lab, "n": sum(1 for r in people if t in (r.get("types") or []) and (t == "VC contributor" or on_list(r)))}
                 for t, lab in [("VC contributor", "Contributors"), ("journalist", "Journalists"),
                                ("current nyc.gov", "Current city government"), ("nonprofit leadership", "Nonprofit leadership"),
                                ("academic", "Academics"), ("foundation leadership", "Foundation leadership"),
@@ -1408,9 +1406,9 @@ def main():
       "audience": [
         {"label": "Email list, full size", "value": f"{_list_n:,}",
          "note": list_growth_txt},
-        {"label": "Nonprofit addresses", "value": f"{len(org):,}", "note": "Vera, Osborne, Arnold Ventures, CBC, Court Innovation among the densest"},
+        {"label": "Nonprofit addresses", "value": f"{sum(e.endswith('.org') for e in _on):,}", "note": "Vera, Osborne, Arnold Ventures, CBC, Court Innovation among the densest"},
         {"label": "Staff at grantmaking foundations", "value": "Arnold Ventures, Bloomberg Philanthropies, Robin Hood, Guggenheim, Revson, Tiger, Clark, MacArthur", "note": "counts and names in the warm-doors table"},
-        {"label": "Wikipedia-notable subscribers", "value": f"{sum(1 for r in sub if r.get('wiki')):,}", "note": "conservative floor — matched, not estimated"},
+        {"label": "Wikipedia-notable subscribers", "value": f"{sum(1 for r in people if r.get('wiki') and on_list(r)):,}", "note": "conservative floor — matched, not estimated"},
       ],   # government open rates left out (Josh, Sept. 29, 2026: they can read as low)
       # Who funds Vital City: the "underwritten by" sentence on vitalcitynyc.org/about,
       # read at build time and cached in data/funders_current.json.
@@ -1507,7 +1505,7 @@ def main():
                   for k, v in (load(OVERRIDES) or {}).items()
                   if k.startswith("prospect:text:") and isinstance(v, dict) and isinstance(v.get("text"), str)},
         "event": event,
-        "counts": {"subscribers": len(sub), "donors": len(donors)},
+        "counts": {"subscribers": _list_n, "donors": len(donors)},
     }
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(out, indent=1))

@@ -22,7 +22,7 @@ writes one small encrypted file the pages read alongside their own data:
   week       the toolkit home page's Monday summary
   todo       the home page's list for today: donors to ask again, next steps
              that are due, people to welcome, pieces to pitch, posts to reshare
-  list       the newsletter's size, Ghost's live count, the one figure every
+  list       the newsletter's size, Mailchimp's live list, the one figure every
              page shows
 
 It writes two more files for pages that need them: search.json (the index
@@ -596,8 +596,8 @@ def main():
     for e, f in follow.items():
         persons.setdefault(e, {})["fw"] = f
     review = build_review(people, growth, press, verdicts, edits)
-    gs = growth.get("ghost_subscribers") or {}
-    size = {"n": gs.get("subscribed"), "asof": gs.get("as_of"), "src": "Ghost"} if gs.get("subscribed") else {}
+    ln = (growth.get("mailchimp") or {}).get("total_subscribers")
+    size = {"n": ln, "asof": growth.get("generated_at"), "src": "Mailchimp"} if ln else {}
     out = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "citations": cites, "pieces": pieces, "signups_since": signup_since,
            "people": persons, "week": week, "tiers": TIER_LABELS,

@@ -2411,7 +2411,7 @@ function renderGrowthChart(mc){
       ? ` Signups so far in ${gYear}: about <b>${gYtd.toLocaleString()}</b>, each dated by the day the person signed up (the Mailchimp form before the March move to Ghost, the Ghost form since), before any unsubscribes — the green bars show them week by week (grey bars are the May–Sept. 2025 bot weeks); the blue line is the net list total after churn and imports.`
       : '';
     $("#growthInsight").innerHTML =
-      `<b style="color:var(--vc-black)">The long view:</b> Subscribers went from ${fmtN(first.cum_subs)} (${esc(first.month)}) to ${fmtN(last.cum_subs)} (today) by Mailchimp’s record, which runs lower than Ghost’s count — that's ${growthMult}× the list, a net gain of ${netGain.toLocaleString()} subscribers since the end of ${esc(first.month)} (after unsubscribes, including list imports and about 2,400 bot accounts from 2025 still on the list).${grossLine}${openLine}`;
+      `<b style="color:var(--vc-black)">The long view:</b> Subscribers went from ${fmtN(first.cum_subs)} (${esc(first.month)}) to ${fmtN(last.cum_subs)} (today) by Mailchimp’s record — that's ${growthMult}× the list, a net gain of ${netGain.toLocaleString()} subscribers since the end of ${esc(first.month)} (after unsubscribes, including list imports and about 2,400 bot accounts from 2025 still on the list).${grossLine}${openLine}`;
   }
 }
 
@@ -6467,7 +6467,7 @@ function scorecardModel(data){
    {k:"list", name:"Newsletter list growth", unit:"signups minus unsubscribes in", kind:"stock", good:1,
     def:"New subscribers minus departures each month. The line shows the list's size.",
     vals:S(m=>ms[m]?ms[m].cum_subs:null), fmt:n0,
-    extra: listSize(data) ? `${fmtN(listSize(data))} on the list now, by Ghost's count. The line is Mailchimp's record, which runs lower.` : "",
+    extra: listSize(data) ? `${fmtN(listSize(data))} on the list now, by Mailchimp's count.` : "",
     note:"About 2,400 bot accounts from the 2025 signup surge are still on the list. The comparison leaves out the bot months (May to September 2025), the March 2026 catch-up import and the May 2026 cleanup of about 500 inactive addresses.",
     std:()=>{ const c=avgOf(churnM,CUR); return c==null?"":`Departures: ${c.toFixed(1)}% of the list unsubscribes in a typical month (${curLbl}). Nonprofits lost 12% of their lists to unsubscribes over 2025, roughly 1% a month (M+R Benchmarks 2026).`; }},
    {k:"visits", name:"Website visits", unit:"visits in", kind:"flow", good:1,
@@ -6872,10 +6872,10 @@ function roleMonthlyHTML(data){
 }
 // One plain sentence at the top of the page: the list now and this month so
 // far. Borrowed from the Cowork dashboard, Oct. 2026. Facts only.
-// The newsletter's size, one figure for the whole toolkit: Ghost's live count
-// of subscribed members. Mailchimp's list runs lower; its own total is used
-// only where the other half of the sum is Mailchimp's too (open and churn rates).
-function listSize(d){ const g=(d||{}).ghost_subscribers||{}; return +g.subscribed||+((d||{}).mailchimp||{}).total_subscribers||0; }
+// The newsletter's size, one figure for the whole toolkit: the people on
+// Mailchimp's list now. Ghost's count runs higher because it keeps people who
+// unsubscribed or whose addresses bounce.
+function listSize(d){ return +((d||{}).mailchimp||{}).total_subscribers||0; }
 function renderLeadLine(data){
   const el=document.getElementById("leadLine"); if(!el) return;
   try{

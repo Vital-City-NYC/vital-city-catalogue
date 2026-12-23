@@ -154,7 +154,7 @@ function build(d){
   // The Times count lives inside the citations tile (Josh, Sept. 29, 2026),
   // so the five tiles sit in one row.
   const tileList=[T("Newsletter subscribers"),T("Visitors, Jan. 1"),citeTile,T("Government + university"),T("Pieces published")].filter(Boolean);
-  tileList.forEach(t=>{ t.l=String(t.l).replace(" + "," and "); t.s=String(t.s).replace(/ on the same dates in /," from the same dates in ").replace(/^186 on nyc\.gov — /,"186 on nyc.gov: ").replace(/ on nyc\.gov — /," on nyc.gov: "); });
+  tileList.forEach(t=>{ t.l=String(t.l).replace("Newsletter subscribers","People on the email list").replace("Government + university subscribers","Government and university addresses").replace(" + "," and "); t.s=String(t.s).replace(/ on the same dates in /," from the same dates in ").replace(/^186 on nyc\.gov — /,"186 on nyc.gov: ").replace(/ on nyc\.gov — /," on nyc.gov: "); });
   const tiles=tileList.map(t=>`<div class="tile"><div class="n">${esc(t.n)}</div><div class="l">${esc(t.l)}</div><div class="s">${esc(t.s)}</div></div>`).join("");
   let rlist=(FF.receipts||[]).slice();
   if(V&&V.receipts) rlist.sort((a,b)=>{const i=V.receipts.indexOf(a.head),j=V.receipts.indexOf(b.head);return (i<0?99:i)-(j<0?99:j);});
@@ -175,10 +175,10 @@ function build(d){
   const work=(V&&V.shaped)?"":spots.length?`<div class="block"><div class="sec">${esc(V.spot_title||"Selected work")}</div>${spots.map(x=>`<div class="cite">${esc(clip(x.t,56))}${x.a?` <span style="color:var(--vc-charcoal)">— ${esc(x.a)}</span>`:""}</div>`).join("")}</div>`:"";
   const M=FF.mostread;
   const most=M&&M.visitors?`<div class="most"><b>Most read in ${esc(String(M.year))}:</b> “${esc(M.title)}” — ${esc(M.visitors.toLocaleString("en-US"))} readers.</div>`:"";
-  const ROLE={"Journalists":"journalists","Current city government":"in city government","Nonprofit leadership":"nonprofit leaders","Academics":"academics","Foundation leadership":"foundation leaders","State government":"in state government","Judges":"judges"};
+  const ROLE={"Journalists":"journalists","Current city government":"in city government","Nonprofit leadership":"nonprofit leaders","Academics":"academics","Foundation leadership":"foundation leaders","State government":"in state government","Judges":"current or former judges"};
   const roles=(FF.roles||[]).filter(r=>r.label!=="Contributors"&&r.n).map(r=>`<span class="role"><b>${esc(r.n.toLocaleString("en-US"))}</b> ${esc(ROLE[r.label]||r.label.toLowerCase())}</span>`).join("");
   const PR=FF.power_readers;
-  const audRows=(FF.audience||[]).filter(a=>/full size|Wikipedia/i.test(a.label)).slice(0,3);
+  const audRows=(FF.audience||[]).filter(a=>/Wikipedia/i.test(a.label)).slice(0,3);
   const AUD={"Email list, full size":["Email list",null],"Wikipedia-notable subscribers":["Subscribers with their own Wikipedia page","","confirmed"],"Government readers open":["Government readers open",null]};
   const aud=audRows.map(r=>{const m=AUD[r.label]||[r.label,null];const note=m[1]===""?"":(m[1]||r.note);return `<div><b>${esc(m[0])}:</b> ${esc(r.value)}${m[2]?" "+esc(m[2]):""}${note?` <span style="color:var(--vc-charcoal)">— ${esc(note)}</span>`:""}</div>`}).join("")
     +(false&&PR&&PR.count?`<div><b>Power readers:</b> ${esc(PR.count.toLocaleString("en-US"))} <span style="color:var(--vc-charcoal)">— one in ${Math.round(100/(PR.pct||10))} subscribers, opening ${esc(String(Math.round(PR.open||0)))}% of everything sent; disproportionately government, academic and press</span></div>`:"");
@@ -233,7 +233,7 @@ function build(d){
       </div>
       <div class="press">
         <div class="sec">Who reads it</div>
-        <div class="atleast">A conservative count: only readers we can identify by name and role are included, so the true numbers are higher.</div>
+        <div class="atleast">A conservative count: only people on the email list whom we can identify by name and role are included, so the true numbers are higher.</div>
         ${roles?`<div class="roles">${roles}</div>`:""}
         <div class="aud">${aud}</div>
         <div class="block"><div class="sec">In the press</div>
@@ -282,7 +282,7 @@ async function exportDocx(){
   kids.push(H("Who writes it"));
   const w=m.writes; kids.push(P([R(`${w.pool} contributors since 2021, ${w.count} of them senior contributors on the masthead`+(w.spot.length?", including ":".")),...w.spot.flatMap((x,i)=>[R(x.n,{bold:true}),R(` (${x.tag})`+(i<w.spot.length-2?", ":i===w.spot.length-2?" and ":"."))])]));
   kids.push(H("Who reads it"));
-  kids.push(P([R("A conservative count: only readers we can identify by name and role are included, so the true numbers are higher.",{color:"707175",size:16})],{after:40}));
+  kids.push(P([R("A conservative count: only people on the email list whom we can identify by name and role are included, so the true numbers are higher.",{color:"707175",size:16})],{after:40}));
   if(m.roles.length) kids.push(P([R(m.roles.map(r=>`${r.n.toLocaleString("en-US")} ${r.label}`).join(" · "))]));
   m.aud.forEach(a=>kids.push(P([R(a.label+": ",{bold:true}),R(a.value),R(a.note?" — "+a.note:"",{color:"707175"})],{after:40})));
   kids.push(H("In the press"));

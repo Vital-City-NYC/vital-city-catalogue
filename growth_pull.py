@@ -2838,8 +2838,8 @@ def pull_search_console():
 
 
 def pull_ghost_subscribers():
-    """Members Ghost lists as subscribed to the newsletter: the subscriber
-    figure the dashboard and funder pages use (Josh, Dec. 8, 2026)."""
+    """Members Ghost lists as subscribed to the newsletter. Kept for
+    comparison only: list size everywhere is Mailchimp's (Dec. 23, 2026)."""
     try:
         q = "limit=1&filter=" + urllib.parse.quote("subscribed:true")
         d = json.loads(http_get(f"{GHOST_ADMIN_API}/members/?{q}",
