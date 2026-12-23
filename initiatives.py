@@ -39,7 +39,7 @@ FALLBACK = [
     {"from": "2026-06", "label": "Rent-freeze webinar; registrants added to the list", "kind": "event"},
     {"from": "2026-06-04", "label": "Newsletter goes to the engaged part of the list only; open rates jump that week", "kind": "newsletter"},
     {"from": "2026-10-08", "label": "Some new pieces go members-only", "kind": "site"},
-    {"from": "2026-10-28", "label": "Signup boxes added inside and at the end of articles", "kind": "site"},
+    {"from": "2026-11", "label": "Gating becomes systematic: many more new pieces go members-only, and signups jump", "kind": "site"},
 ]
 
 _DATE = re.compile(r"^\d{4}-\d{2}(-\d{2})?$")
