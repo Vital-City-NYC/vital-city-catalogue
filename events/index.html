@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- installable app (VC Toolkit): phone home-screen only, no effect on the desktop page -->
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="VC Toolkit">
+<meta name="robots" content="noindex,nofollow">
+<title>Vital City — Events</title>
+<link rel="stylesheet" href="https://use.typekit.net/qqk2vto.css">
+<link rel="stylesheet" href="../toolkit.css">
+<style>
+  :root{
+    --vc-paper:#f7f7f4; --vc-white:#fff; --vc-black:#050507; --vc-charcoal:#707175;
+    --vc-cloud:#dddddd; --vc-cerulean:#217ebe; --vc-paper2:#eeeeec;
+    --sig:#217ebe; --uns:#d0612f;
+    --vc-sans:"halyard-text","Inter Tight","Inter",system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--vc-paper);color:var(--vc-black);font-family:var(--vc-sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:var(--vc-cerulean)}
+  #gate{position:fixed;inset:0;background:var(--vc-paper);display:flex;align-items:center;justify-content:center;z-index:500}
+  .gatebox{background:var(--vc-white);border:1px solid var(--vc-black);padding:34px;max-width:440px;width:92%;box-shadow:7px 7px 0 rgba(5,5,7,.14)}
+  .gatebox .wm{font-weight:900;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+  .gatebox h1{font-size:24px;font-weight:900;margin:10px 0 6px}
+  .gatebox p{font-size:13px;color:var(--vc-charcoal);margin:0 0 16px}
+  .gatebox input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--vc-black);margin-bottom:10px}
+  .gatebox button{width:100%;background:var(--vc-black);color:#fff;border:0;padding:11px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit}
+  .gateerr{color:#c8102e;font-size:12.5px;min-height:18px;margin-top:8px}
+  .gatebox .conf{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--vc-charcoal);margin-top:14px}
+  #app{display:none}
+  .confbar{background:var(--vc-black);color:#fff;font-size:10px;text-transform:uppercase;letter-spacing:.11em;padding:5px 30px;font-weight:700;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  header.mast{border-bottom:1px solid var(--vc-black);padding:22px 30px 16px;background:var(--vc-white);position:relative}
+  header.mast h1{font-weight:900;font-size:26px;margin:6px 0 2px;letter-spacing:-.01em}
+  header.mast .sub{font-size:13px;color:var(--vc-charcoal);max-width:780px}
+  .mastlinks{position:absolute;right:30px;top:20px;display:flex;align-items:center;gap:14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+  .mastlinks a{color:var(--vc-cerulean);text-decoration:none;white-space:nowrap;cursor:pointer}
+  .mastlinks a:hover{text-decoration:underline}
+  main{max-width:980px;margin:0 auto;padding:20px 30px 60px}
+  .tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .tools input,.tools select,.tools button{font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--vc-black);background:var(--vc-white);color:var(--vc-black)}
+  .tools input{flex:1 1 220px;min-width:0}
+  .tools button{font-weight:700;cursor:pointer}
+  #count{font-size:12.5px;color:var(--vc-charcoal);margin:0 0 4px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.45}
+  th{text-align:left;font-size:12px;font-weight:700;color:var(--vc-charcoal);padding:8px 14px 8px 0;border-bottom:2px solid var(--vc-black)}
+  td{vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--vc-cloud);overflow-wrap:anywhere}
+  th:last-child,td:last-child{padding-right:0}
+  td.d{white-space:nowrap}
+  td.e{font-weight:700}
+  td.e a{color:var(--vc-cerulean);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+  tr.yr td{font-size:18px;font-weight:900;padding:24px 0 6px;border-bottom:1px solid var(--vc-black)}
+  .none{color:var(--vc-charcoal)}
+  .up{display:block;font-size:12px;font-weight:700;color:var(--uns)}
+  .foot{font-size:12px;color:var(--vc-charcoal);border-top:1px solid var(--vc-cloud);padding-top:12px;margin-top:26px;max-width:760px}
+  html.dark{--vc-paper:#161719;--vc-white:#212329;--vc-black:#e8e8e5;--vc-cloud:#3a3c43;--vc-charcoal:#9a9ca2;--vc-paper2:#1d1e21;--sig:#4a9be0;--uns:#e07a4a}
+  html.dark body{background:var(--vc-paper);color:var(--vc-black)}
+  html.dark input,html.dark select{background:#1b1c1f!important;color:var(--vc-black)!important;border-color:var(--vc-cloud)!important}
+  html.dark .confbar{background:#0b0b0d;color:#cfcfcf}
+  html.dark .note.warn{color:#f0c27a;background:#2b2418;border-color:#5a4a2a}
+  @media(max-width:700px){
+    .confbar,header.mast{padding-left:16px;padding-right:16px}
+    main{padding:16px 16px 50px}
+    .mastlinks{position:static;flex-wrap:wrap;gap:10px 14px;margin:0 0 10px}
+    .tools input{flex-basis:100%} .tools select,.tools button{flex:1 1 0}
+    table,tbody{display:block} thead{display:none}
+    tr{display:block;border-bottom:1px solid var(--vc-cloud);padding:12px 0} tr.yr{padding:0;border:0}
+    td{display:block;border:0;padding:0 0 3px} td.d{color:var(--vc-charcoal);font-size:12.5px} td.e{font-size:15px;padding-bottom:5px}
+    .up{display:inline;margin-left:8px}
+    td[data-l]::before{content:attr(data-l) ": ";color:var(--vc-charcoal)}
+  }
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="gatebox">
+    <div class="wm">Vital City</div>
+    <h1>Events</h1>
+    <p>Every event Vital City has held, with turnout and cost. Enter the shared passphrase.</p>
+    <input id="pw" type="password" placeholder="Passphrase" autocomplete="off" autofocus>
+    <button id="unlock">Unlock</button>
+    <div class="gateerr" id="err"></div>
+    <div class="conf">Confidential · internal use only</div>
+  </div>
+</div>
+
+<div id="app">
+<div class="confbar"><span>Confidential · internal use only</span><span id="asof"></span></div>
+<div data-toolkit-nav></div>
+<header class="mast">
+  <div class="mastlinks">
+    <a href="#how" title="Where the information comes from.">How it works</a>
+    <a href="#" id="themeToggle" title="Switch between light and dark color themes. Your choice is remembered on this device and shared with the other tools.">🌙 Dark mode</a>
+    <a href="#" id="lock" title="You stay logged in on this device for 90 days, and the same login covers the other Vital City tools. Lock forgets the saved passphrase now.">Lock</a>
+  </div>
+  <h1>Events</h1>
+  <div class="sub">Panels, webinars, interviews and parties since 2022, newest first, with turnout and cost where we have them. Linked titles open the event’s page on vitalcitynyc.org.</div>
+</header>
+
+<main>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search events" aria-label="Search events">
+    <select id="year" aria-label="Year"></select>
+    <button id="csv">Download spreadsheet</button>
+  </div>
+  <p id="count" aria-live="polite"></p>
+  <table>
+    <thead><tr><th style="width:118px">Date</th><th style="width:34%">Event</th><th style="width:16%">Format</th><th>Turnout</th><th style="width:19%">Cost</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <div class="foot" id="how">
+    <p><b>Where this comes from.</b> A copy of the Events tab of <a id="src" target="_blank" rel="noopener">the audience data spreadsheet</a>, made <span id="made"></span>. It does not update by itself: a change in the spreadsheet has to be copied here.</p>
+    <p><b>Turnout.</b> Each event was counted differently. People registered, people on an attendee list and people who attended are different measures, so the numbers should not be added up or ranked.</p>
+    <p><b>Cost.</b> Costs were matched to events by date from spending records and may not be complete. "None found" means no matching charge turned up, not that the event was free.</p>
+  </div>
+</main>
+</div>
+
+<script src="../toolkit.js" data-tool="events" defer></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- theme ---------- */
+function applyTheme(t){
+  document.documentElement.classList.toggle("dark", t==="dark");
+  const b=$("#themeToggle"); if(b) b.textContent = t==="dark" ? "☀️ Light mode" : "🌙 Dark mode";
+}
+(function(){ let t=null; try{ t=localStorage.getItem("vc_theme"); }catch(e){}
+  applyTheme(t || ((window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light")); })();
+$("#themeToggle").addEventListener("click",e=>{ e.preventDefault(); const t=document.documentElement.classList.contains("dark")?"light":"dark"; try{ localStorage.setItem("vc_theme",t); }catch(_){} applyTheme(t); });
+
+/* ---------- gate: same format and passphrase as the other tools ---------- */
+function b64d(s){const b=atob(s);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+async function decryptBlob(pass,blob){
+  const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64d(blob.salt),iterations:blob.iters,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(blob.iv)},key,b64d(blob.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+const PASSKEY="vc_net_pass", PASS_TTL_DAYS=90;
+function savePass(p){try{localStorage.setItem(PASSKEY,JSON.stringify({pass:p,exp:Date.now()+PASS_TTL_DAYS*864e5}));}catch(e){}}
+function loadPass(){try{const r=localStorage.getItem(PASSKEY);if(!r)return null;if(r[0]!=="{")return r;
+  const o=JSON.parse(r);if(o&&o.pass&&o.exp&&o.exp>Date.now())return o.pass;localStorage.removeItem(PASSKEY);return null;}catch(e){return null;}}
+function clearPass(){try{localStorage.removeItem(PASSKEY);sessionStorage.removeItem(PASSKEY);}catch(e){}}
+async function unlock(fromStore){
+  $("#err").textContent="";
+  const pass=$("#pw").value.trim();
+  if(!pass){$("#err").textContent="Enter the passphrase.";return;}
+  $("#unlock").textContent="Decrypting…";
+  let blob, data;
+  try{ blob=await fetch("data.enc",{cache:"no-cache"}).then(r=>r.json()); }
+  catch(e){ $("#err").textContent="Couldn't load the data file — check your connection and try again."; $("#unlock").textContent="Unlock"; return; }
+  try{ data=await decryptBlob(pass,blob); }
+  catch(e){ if(fromStore) clearPass(); $("#err").textContent="Wrong passphrase, or data unavailable."; $("#unlock").textContent="Unlock"; return; }
+  savePass(pass);
+  $("#gate").style.display="none"; $("#app").style.display="block";
+  init(data);
+}
+$("#unlock").addEventListener("click",()=>unlock(false));
+$("#pw").addEventListener("keydown",e=>{if(e.key==="Enter")unlock(false);});
+(function(){const s=loadPass(); if(s){$("#pw").value=s; unlock(true);}})();
+$("#lock").addEventListener("click",e=>{e.preventDefault();clearPass();location.reload();});
+
+/* ---------- the list ---------- */
+const AP=["Jan.","Feb.","March","April","May","June","July","Aug.","Sept.","Oct.","Nov.","Dec."];
+const apDate=d=>{ const [y,m,n]=d.split("-").map(Number); return `${AP[m-1]} ${n}, ${y}`; };
+const pageUrl=e=>e.slug?`https://www.vitalcitynyc.org/${encodeURIComponent(e.slug)}/`:"";
+const today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+let EVENTS=[];
+function shown(){
+  const q=$("#q").value.trim().toLowerCase(), y=$("#year").value;
+  return EVENTS.filter(e=>(!y||e.sort.slice(0,4)===y)&&(!q||q.split(/\s+/).every(w=>[e.date,e.event,e.format,e.turnout,e.cost].join(" ").toLowerCase().includes(w))));
+}
+const cell=(label,v,none)=>`<td data-l="${label}">${v&&v!=="Not recorded"?esc(v):`<span class="none">${none}</span>`}</td>`;
+function draw(){
+  const list=shown(); let yr="", h="";
+  list.forEach(e=>{
+    const y=e.sort.slice(0,4); if(y!==yr){ yr=y; h+=`<tr class="yr"><td colspan="5">${esc(y)}</td></tr>`; }
+    const t=esc(e.event), u=pageUrl(e);
+    h+=`<tr><td class="d">${esc(e.date)}${e.sort>=today?'<span class="up">Upcoming</span>':""}</td>`
+      +`<td class="e">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:t}</td>`
+      +cell("Format",e.format,"Not recorded")+cell("Turnout",e.turnout,"Not recorded")+cell("Cost",e.cost,"None found")+`</tr>`;
+  });
+  $("#rows").innerHTML=h||'<tr><td colspan="5" class="none">No events match.</td></tr>';
+  $("#count").textContent=list.length===EVENTS.length?`${EVENTS.length} events`:`${list.length} of ${EVENTS.length} events`;
+}
+function init(data){
+  EVENTS=(data.events||[]).slice().sort((a,b)=>b.sort.localeCompare(a.sort));
+  if(window.vcStamp) vcStamp("#asof", data.as_of+"T12:00:00-05:00");
+  $("#made").textContent=apDate(data.as_of); $("#src").href=data.source;
+  $("#year").innerHTML='<option value="">All years</option>'+[...new Set(EVENTS.map(e=>e.sort.slice(0,4)))].map(y=>`<option>${esc(y)}</option>`).join("");
+  $("#q").addEventListener("input",draw); $("#year").addEventListener("change",draw);
+  $("#csv").addEventListener("click",()=>{
+    const f=v=>'"'+String(v||"").replace(/"/g,'""')+'"';
+    const out=[["Date","Event","Format","Turnout","Cost","Page"],...shown().map(e=>[e.date,e.event,e.format,e.turnout,e.cost,pageUrl(e)])].map(r=>r.map(f).join(",")).join("\r\n");
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["\ufeff"+out],{type:"text/csv"})); a.download="vital-city-events.csv"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  });
+  draw();
+}
+</script>
+</body>
+</html>

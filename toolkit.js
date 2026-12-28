@@ -49,6 +49,9 @@
         { id: "mentions", label: "Media mentions", path: "mentions/", gated: true, data: "growth/data.enc",
           blurb: "Every publication, government document and program that has cited Vital City, tagged by how it uses our work, on one page ready to copy." }
       ] },
+    // A copy of a spreadsheet tab, encrypted by build_events.py when it changes.
+    { id: "events",     label: "Events",     path: "events/",            gated: true,  data: "events/data.enc", static: true,
+      blurb: "Every event Vital City has held since 2022, with format, turnout and cost, linked to its page on the website." },
     // Rebuilt weekly, not nightly, so the home page allows it eight days before calling it stale.
     // menu:false keeps it off the bar; the home page still lists it.
     { id: "influence",  label: "Influence",  menu: false,  path: "influence/",         gated: true,  data: "influence/data.enc", staleHours: 192,
