@@ -5985,8 +5985,9 @@ def main():
     vc_tweets = [t.get("text","") for t in (xprof.get("recent_tweets") or [])] if xprof.get("available") else []
     own_social = pull_own_social_posts()
     flag_own_url_shares(news_mentions, all_titles, vc_tweets=vc_tweets, own_social=own_social)
-    resolve_press_links(news_mentions)
     mentions_record["added"] = merge_mentions_record(news_mentions, mentions_ledger, mentions_record)
+    # After the merge, because the hand-kept record holds Google News links too.
+    resolve_press_links(news_mentions)
     news_mentions = dedupe_press(news_mentions)
     # Capture MAU/AAU sets BEFORE they're popped, for the people.json enrich pass
     mau_set_for_enrich = mc.get("_mau_set") or set()
