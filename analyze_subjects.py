@@ -10,10 +10,10 @@
 #       exist to structure one issue's table of contents and name no subject
 #     - format/meta labels ("Podcast", "Data Stories", "Interview"), which
 #       duplicate what the `type` field already records
-#   This script sorts all 206 normalized topics into those three buckets by hand
-#   (below), maps the subjects onto 18 beats, and writes the aggregates to
-#   data/subject_analysis.json. Every topic is accounted for — nothing is
-#   silently dropped, and the rubric and meta lists are written to the output so
+#   This script sorts all the normalized topics into those three buckets by hand
+#   (below), maps the subjects onto beats, and writes the aggregates to
+#   data/subject_analysis.json. A tag not sorted yet is left out,
+#   with a warning, and listed as topics_unsorted; the rubric and meta lists are written to the output so
 #   the sort can be audited.
 # Dependencies: Python 3.9 stdlib only.
 import json, collections, re, statistics
@@ -45,14 +45,14 @@ BEATS = {
   "Land use & the built city": [
     "City Planning", "Urban Planning", "Urbanism", "Architecture", "Design",
     "Community Development", "Place", "Neighborhood Life", "Parks", "Streets",
-    "Supermarkets", "Building Blocks", "Pouring the Foundation", "Gentrification", "Population"],
-  "Transportation": ["Transit", "Transportation", "Subways", "Traffic", "Infrastructure",
+    "Supermarkets", "Public Works", "Scaffolding", "Building Blocks", "Pouring the Foundation", "Gentrification", "Population"],
+  "Transportation": ["Transit", "Transportation", "Subways", "Traffic", "Bicycles", "Infrastructure",
     "Why the Trains Matter"],
   "City government & governance": [
     "City Government", "Government Operations", "Governance", "Mayoralty",
     "Charter Revision", "COGE", "Policymakers", "Comings and Goings",
     "Leadership in Crisis", "Just Fix It", "The State of the City", "The State of Gotham",
-    "Local power", "Accountability"],
+    "Local power", "Accountability", "Emergency Response", "Fire Safety"],
   "Money, budgets & the economy": [
     "Economics", "Budget", "Jobs", "Labor", "What We Can and Can't Afford",
     "The $2 Trillion Question", "The Shape of the Economic Engine",
@@ -102,7 +102,7 @@ META = {
   "Press Releases", "Events", "About This Project", "In Memoriam", "Report",
   "Overview", "terminology", "policy", "Context: Politics and Data",
   "The Research That Changed My Thinking", "Reflections", "The Long View",
-  "New York Editorial Board",
+  "New York Editorial Board", "Gift Guide",
 }
 
 # --- Bucket 3: issue section rubrics ---------------------------------------
@@ -126,6 +126,7 @@ RUBRICS = {
   "Sweating the Small Stuff", "What Else Can Be Done",
   "Looking Back, Looking Forward", "The Culture Around Us",
   "What We Know and Don't Know", "When Women Wield Guns", "When Guns Harm Women",
+  "The Big Reboot", "Better Prompts, Better Services", "Retraining Our Systems",
 }
 
 # --- Rubrics, sorted again by the JOB they name -----------------------------
@@ -143,7 +144,7 @@ STANCES = {
     "Public Perception and Statistical Realities", "Beyond False Simplicity",
     "What It Looks Like Up Close", "What Does It All Mean?",
     "The Culture Around Us", "What We Know and Don't Know", "When Women Wield Guns",
-    "When Guns Harm Women"],
+    "When Guns Harm Women", "The Big Reboot"],
   "Diagnosing what's broken": [
     "How Did It Get This Bad?", "Mugged by Reality", "Persistent Problems Inside",
     "The Causes", "What Doesn’t Work", "Wrenches in the Gears", "Repercussions",
@@ -155,13 +156,14 @@ STANCES = {
     "The Way Forward", "Where Do We Go From Here?", "Where We Go From Here",
     "If I Had a Hammer...", "The Joy of Incrementalism", "Sweating the Small Stuff",
     "What's The Plan?", "Decisions, Decisions, Decisions",
-    "What’s Driving Trends and What to Do About It"],
+    "What’s Driving Trends and What to Do About It", "Better Prompts, Better Services"],
   "Looking ahead": [
     "Where We’re Headed", "What the Future Holds", "Dreams of the Future",
     "What Opportunities Await?", "What Could Go Wrong?", "The Upside — Yes, Really"],
   "Looking back": ["Looking Back", "Where We’ve Been", "Looking Back, Looking Forward"],
   "Staging a debate": ["The Great Debate"],
-  "Unsorted": ["Etc."],
+  # "Retraining Our Systems" mixes diagnosis, limits and fixes, so it names no one job.
+  "Unsorted": ["Etc.", "Retraining Our Systems"],
 }
 RUBRIC_STANCE = {}
 for st, rs in STANCES.items():
@@ -178,8 +180,8 @@ for r in CAT:
     for t in (r.get("topics") or []):
         all_topics[norm(t)] += 1
 unaccounted = sorted(t for t in all_topics if t not in SUBJECT_BEAT and t not in META and t not in RUBRICS)
-if unaccounted:
-    raise SystemExit("Topics not sorted into a bucket:\n  " + "\n  ".join(unaccounted))
+if unaccounted:   # left out of the beat counts, listed in the output and on the page
+    print("::warning title=Unsorted topic tags::Add to a bucket in analyze_subjects.py: " + "; ".join(unaccounted))
 
 # A catalogue refresh nulled `primary_author` on every piece (the authors list
 # survived), which collapsed all byline analysis onto one None byline and
@@ -282,10 +284,11 @@ beat_shift = sorted(
 # --- Who the journal argues with, by name in the headline -------------------
 # A crude but literal measure of mayoral attention: how often a mayor is named
 # in a headline. Checked by eye against the full hit lists — every "Adams" is
-# Eric Adams and every "Mamdani" is Zohran Mamdani, so the bare surname is safe
+# Eric Adams (Adrienne Adams is excluded by name) and every "Mamdani" is Zohran Mamdani, so the bare surname is safe
 # here. It would not be for a name like "Wilson".
 def headline_hits(name):
-    pat = re.compile(rf"\b{name}\b")
+    # Adrienne Adams, the former Council speaker, is not Eric Adams.
+    pat = re.compile(rf"(?<!Adrienne )\b{name}\b")
     hits = [r for r in CAT if pat.search(r.get("title") or "")]
     return {"name": name, "headlines": len(hits),
             "share": round(len(hits) / len(CAT) * 100, 1),
@@ -394,6 +397,10 @@ out = {
   "generated_from": json.load(open(ROOT / "data/meta.json"))["generated_at"],
   "total_pieces": len(CAT),
   "n_topics_normalized": len(all_topics),
+  "topics_unsorted": unaccounted,
+  "topics_in_use": {"subjects": sum(t in SUBJECT_BEAT for t in all_topics),
+                    "meta": sum(t in META for t in all_topics),
+                    "rubrics": sum(t in RUBRICS for t in all_topics)},
   "topic_bucket_sizes": {"subjects": len(SUBJECT_BEAT), "meta": len(META), "rubrics": len(RUBRICS)},
   "topic_bucket_piece_volume": {
      "subject_tag_applications": sum(v for t, v in all_topics.items() if t in SUBJECT_BEAT),

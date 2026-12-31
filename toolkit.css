@@ -324,8 +324,8 @@ html.dark .vcx-scrim { background: rgba(0, 0, 0, .55); }
 /* ----- Search everything (toolkit.js) ----- */
 html body nav.vckit .vckit-find {
   font: inherit; font-size: 12px; font-weight: 600; color: var(--vc-charcoal, #707175); background: var(--vc-white, #fff);
-  border: 1px solid var(--vc-cloud, #dddddd); padding: 5px 8px 5px 10px; margin: 0 0 7px; cursor: pointer; white-space: nowrap;
-  display: inline-flex; align-items: center; gap: 10px; align-self: center;
+  border: 1px solid var(--vc-cloud, #dddddd); padding: 4px 8px 4px 10px; margin: 0 0 9px; cursor: pointer; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 10px; align-self: baseline;   /* its words sit on the same line as the tab names */
 }
 html body nav.vckit .vckit-find:hover, html body nav.vckit .vckit-find:focus-visible { color: var(--vc-black, #050507); border-color: var(--vc-black, #050507); outline: none; }
 .vckit-find kbd { font: inherit; font-size: 11px; border: 1px solid var(--vc-cloud, #dddddd); padding: 0 5px; line-height: 1.4; }

@@ -4096,6 +4096,101 @@ def load_mentions_record():
     return rec
 
 
+def _press_addr(u):
+    """An article's address without protocol, www, query or trailing slash; ""
+    when what is left is too short to name one article (a home or section page)."""
+    u = re.sub(r"^https?://(www\.|m\.|amp\.)?", "", (u or "").strip().lower())
+    u = u.split("#")[0].split("?")[0].rstrip("/")
+    path = u.partition("/")[2]
+    if "news.google.com" in u or len(path) < 12 or re.search(r"\.(aspx|php)$", path):
+        return ""
+    return u
+
+
+def resolve_press_links(news, workers=8):
+    """Swap Google News links for the article's own address on press hits the
+    page check skips (older than about 13 months). Without this the same story
+    logged by hand and found by the search has two addresses and counts twice.
+    Answers are kept in data/gnews_links.json, so each link is asked for once."""
+    from concurrent.futures import ThreadPoolExecutor
+    path = ROOT / "data" / "gnews_links.json"
+    try:
+        known = json.loads(path.read_text()) if path.exists() else {}
+    except Exception:
+        known = {}
+    todo = [m for m in news if m.get("kind") == "media" and "news.google.com" in (m.get("url") or "")]
+    ask = sorted({m["url"] for m in todo if m["url"] not in known})
+    with ThreadPoolExecutor(workers) as ex:
+        for u, r in zip(ask, ex.map(resolve_gnews_url, ask)):
+            if "news.google.com" not in r:
+                known[u] = r
+    for m in todo:
+        if m["url"] in known:
+            m["url"] = m["resolved_url"] = known[m["url"]]
+    if ask:
+        path.write_text(json.dumps(known, indent=0, sort_keys=True) + "\n")
+    left = sum("news.google.com" in m["url"] for m in todo)
+    log(f"  press links: {len(todo)} from Google News, {len(ask)} looked up, {left} could not be resolved")
+
+
+def dedupe_press(news):
+    """One row per press article. Rows are the same article when their address
+    matches, or when the outlet and headline match within three days. The row
+    the search found is kept, because it has the real headline; a row logged by
+    hand passes on what a person knew about it (that it is a real citation, and
+    how it cites us). Social posts are never touched. Returns the shorter list."""
+    norm = lambda t: re.sub(r"[^a-z0-9]+", " ", (t or "").lower().replace("\u2019", "").replace("'", "")).strip()
+    def day(m):
+        try:
+            return datetime.fromisoformat((m.get("published_iso") or "")[:10])
+        except ValueError:
+            return None
+    by_addr, by_title, out, dropped = {}, {}, [], 0
+    rows = [m for m in news if m.get("kind") == "media"]
+    for m in sorted(rows, key=lambda m: bool(m.get("from_record"))):    # searched rows first
+        addr, t = _press_addr(m.get("resolved_url") or m.get("url")), norm(m.get("title"))
+        host = re.sub(r"^www\.", "", m.get("domain") or "")
+        first = by_addr.get(addr) if addr else None
+        if first is None and len(t.split()) >= 5:
+            for c in by_title.get((host, t), []):
+                if day(c) and day(m) and abs((day(c) - day(m)).days) <= 3:
+                    first = c
+                    break
+        if first is None:
+            out.append(m)
+            if addr:
+                by_addr[addr] = m
+            by_title.setdefault((host, t), []).append(m)
+            continue
+        dropped += 1
+        if m.get("from_record"):
+            first["verified"], first["incidental"] = True, False
+            first["verify_note"] = m.get("verify_note") or first.get("verify_note")
+        for k in ("mention_context", "kind_set", "snippet"):
+            if m.get(k) and not first.get(k):
+                first[k] = m[k]
+    keep = {id(m) for m in out}
+    # Government and policy pages: only the very same address is a duplicate,
+    # query included, because Council bills differ only in their query.
+    same = {}
+    for m in news:
+        if m.get("kind") in ("gov", "republication") and m.get("url"):
+            u = re.sub(r"^https?://(www\.)?", "", m["url"]).split("#")[0].rstrip("/")
+            if u not in same:
+                same[u] = m
+                keep.add(id(m))
+            else:
+                dropped += 1
+                if m.get("verified") and not same[u].get("verified"):
+                    keep.discard(id(same[u])); keep.add(id(m)); same[u] = m
+        elif m.get("kind") != "media":
+            keep.add(id(m))
+        elif not m.get("url"):
+            keep.add(id(m))
+    log(f"  press duplicates: {dropped} merged, {len(out)} articles left")
+    return [m for m in news if id(m) in keep]
+
+
 def merge_mentions_record(news, ledger, record):
     """Fold Cowork's record into the lists that already exist, so each mention
     shows up once, where its kind belongs: press in the media feed, government
@@ -5189,9 +5284,9 @@ def pull_donorbox():
 # these by hand (and bump as_of). Used only when the live fetch can't get a
 # count, so the Social-followers total can still include all four platforms.
 MANUAL_FOLLOWERS = {
-    "x":         {"followers": 4515, "as_of": "2026-09-09"},
-    "instagram":         {"followers": 836, "as_of": "2026-09-09"},
-    "facebook":         {"followers": 214, "as_of": "2026-09-09"},
+    "x":         {"followers": 4763, "as_of": "2026-12-31"},
+    "instagram":         {"followers": 976, "as_of": "2026-12-31"},
+    "facebook":         {"followers": 239, "as_of": "2026-12-31"},
 }
 
 
@@ -5890,7 +5985,9 @@ def main():
     vc_tweets = [t.get("text","") for t in (xprof.get("recent_tweets") or [])] if xprof.get("available") else []
     own_social = pull_own_social_posts()
     flag_own_url_shares(news_mentions, all_titles, vc_tweets=vc_tweets, own_social=own_social)
+    resolve_press_links(news_mentions)
     mentions_record["added"] = merge_mentions_record(news_mentions, mentions_ledger, mentions_record)
+    news_mentions = dedupe_press(news_mentions)
     # Capture MAU/AAU sets BEFORE they're popped, for the people.json enrich pass
     mau_set_for_enrich = mc.get("_mau_set") or set()
     aau_set_for_enrich = mc.get("_aau_set") or set()

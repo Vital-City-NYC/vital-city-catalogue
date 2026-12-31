@@ -17,7 +17,7 @@ The data is encrypted in the browser with a shared passphrase, so the files can 
 ## 0. Ownership & handover
 
 These tools were first built through Claude Code on a personal account, but **nothing depends on
-that person or account.** Everything required to run, fix and extend both tools lives in this repo
+that person or account.** Everything required to run, fix and extend the tools lives in this repo
 and in **GitHub Actions** (code, the scheduled refresh, the secrets). Anyone at Vital City with
 access to the `vitalcity-nyc` GitHub account (which owns the repo) and the shared secrets can fully
 manage them — there is no local machine, cron job or personal credential in the critical path.
@@ -31,15 +31,17 @@ carry a maintainer summary that points back here.
 
 ## 1. The five golden rules
 
-1. **Always `gh auth switch --user vitalcity-nyc` before any push or `gh` call.** The `vitalcity-nyc`
-   account owns the repo and admins the org. The active account silently flips to `joshgreenman1973`
-   sometimes — that account gets 403s here. Re-check with `gh api user --jq .login`.
+1. **Push as `vitalcity-nyc`, without switching accounts.** That account owns the repo and admins the
+   org; other accounts get 403s. On a machine signed in to several GitHub accounts, use a one-time token
+   for the push (`gh auth token --user vitalcity-nyc`) and leave `gh`'s active account alone, because
+   other jobs on that machine depend on it.
 2. **Never re-encrypt `*.enc` locally.** Only the GitHub Action encrypts, so the passphrase stays
    stable. Encrypting locally with a different/typo'd pass = a lockout. To publish a data change:
-   push the *code*, then run the workflow.
+   push the *code*, then run the workflow. The exceptions are hand-built files the workflow never
+   touches: `events/data.enc` (`build_events.py`) and the three manuals (`build_manual.py` and friends).
 3. **Front-end change → just push** (HTML/CSS/JS in `growth/index.html`, `network/index.html`, `index.html`
    deploy on push, no rebuild). **Data change → push, then run the workflow.**
-4. **Both tools are PWAs / cached.** After any change, hard-refresh (**Cmd-Shift-R**) or you'll see the old version.
+4. **The tools are cached.** After any change, hard-refresh (**Cmd-Shift-R**) or you'll see the old version.
 5. **Keep the numbers honest.** Every soft metric has a visible flag/caveat next to it (see §9). Match
    that when you add anything — and follow the Vital City voice (sentence case, no Oxford commas, straight quotes).
 
@@ -52,25 +54,30 @@ carry a maintainer summary that points back here.
 | Repo (primary) | `vitalcity-nyc/vital-city-catalogue` — push as **`vitalcity-nyc`** |
 | Institutional mirror | `Vital-City-NYC/vital-city-catalogue` (org) — a downstream copy, see §11 |
 | Deploy | GitHub Pages, built from `main` on every push |
-| Live — dashboard | https://vitalcity-nyc.github.io/vital-city-catalogue/growth/ |
-| Live — contacts | https://vitalcity-nyc.github.io/vital-city-catalogue/network/ |
-| Live — catalogue | https://vitalcity-nyc.github.io/vital-city-catalogue/ |
+| Live — toolkit home | https://vitalcity-nyc.github.io/vital-city-catalogue/ (lists every tool, with the date its data last changed) |
+| The tool list | `TOOLS` in `toolkit.js`. It drives the bar at the top of every page, the home page and search. Add, rename or unlist a tool there. |
+| Live — tools | `catalogue/`, `growth/`, `signups/`, `network/` (contacts), `prospects/`, `press/`, `events/`, `review/`, the manuals and `resharing/`, all under the address above |
+| Not in the menu | `influence/` (refresh retired Dec. 10, 2026; the page is still there), `growth/live/` (phone app) and the Vital City analytics dashboard in Claude, which keeps refreshing from `dashboard-data.yml` and `kpi-weekly.yml` |
 | "How it works" pages | `growth/about.html`, `network/about.html` (keep these in sync when you change a tool) |
-| Passphrase | shared out-of-band; also the `VC_NETWORK_PASS` secret. One passphrase covers both tools; a device stays unlocked ~90 days. |
+| Passphrase | shared out-of-band; also the `VC_NETWORK_PASS` secret. One passphrase covers every tool; a device stays unlocked ~90 days. |
 
 ---
 
 ## 3. How it refreshes
 
-One workflow rebuilds everything: **`.github/workflows/network-refresh.yml`**.
+One workflow rebuilds nearly everything: **`.github/workflows/network-refresh.yml`**.
 
-- Runs **twice daily, 11:00 and 23:00 UTC (≈ 7am and 7pm ET)**, plus manual `workflow_dispatch`.
-  The second run is resilience — GitHub's scheduler often delays or skips cron jobs.
+- Scheduled **four times a day** (03:23, 05:47, 11:00 and 23:00 UTC), plus manual `workflow_dispatch`.
+  The extra runs are resilience — GitHub's scheduler often delays or skips cron jobs.
 - Steps: unpack the encrypted source bundle → pull live data (Ghost, Mailchimp, Donorbox, GA4, Search
   Console, social, press) → rebuild `private/people.json` + `private/growth.json` → `sanity_check.py`
   gate (aborts if the dataset looks gutted) → **encrypt** to `network/data.enc` + `growth/data.enc` →
   commit & push (auto-deploys Pages) → mirror to the org (§11).
 - Trigger by hand: `gh workflow run network-refresh.yml`. Watch: `gh run watch <id> --exit-status`.
+- **Home page dates:** `freshness.py` runs last and records when each tool's data file changed
+  (`data/freshness.json`). A nightly tool that stops rebuilding shows as stale after 36 hours.
+- **New topic tags:** a Ghost tag not yet sorted in `analyze_subjects.py` is left out of the subject
+  charts, listed on that page and flagged as a warning on the run. Add it to a bucket there.
 - A second workflow, **`.github/workflows/mirror-all.yml`**, mirrors all public repos to the org (§11).
 
 ---
@@ -80,7 +87,7 @@ One workflow rebuilds everything: **`.github/workflows/network-refresh.yml`**.
 | Script | Produces | Notes |
 |---|---|---|
 | `build_network.py` | `private/people.json` | Fuses Ghost members + CRM xlsx + Donorbox + author roster + Wikipedia flags + saved edits. Email-domain → affiliation inference (`INST_DOMAINS`, registrable-suffix match, `WEBMAIL` blanklist, `refresh_stale_inst`). Also sets each author's latest-piece date (`alast`) from the catalogue. |
-| `growth_pull.py` | `private/growth.json` | Mailchimp, Ghost analytics, Donorbox, **GA4** (traffic, engagement, returning-vs-new, per-year + all-time leaderboards), **Search Console**, social, press/mentions. Slowest step (scrapes ~25 news outlets + social). `MANUAL_FOLLOWERS` holds the hand-entered X/IG counts. |
+| `growth_pull.py` | `private/growth.json` | Mailchimp, Ghost analytics, Donorbox, **GA4** (traffic, engagement, returning-vs-new, per-year + all-time leaderboards), **Search Console**, social, press/mentions. Slowest step (scrapes ~25 news outlets + social). `MANUAL_FOLLOWERS` holds the hand-entered X, Instagram and Facebook counts; update them with `update_social.py`. |
 | `scrape.py` | `data/catalogue.json` | Re-scrapes the article catalogue from the Ghost Content API. |
 | `encrypt_people.py` / `encrypt_growth.py` | `network/data.enc` / `growth/data.enc` | AES-256-GCM, PBKDF2-SHA256 (600k iters). Passphrase from `VC_NETWORK_PASS`. **Workflow-only.** |
 | `sanity_check.py` | (gate) | Non-zero exit stops the publish before encrypt/commit. |
@@ -129,7 +136,7 @@ data = json.loads(AESGCM(key).decrypt(base64.b64decode(b["iv"]), base64.b64decod
 | Google Search Console | queries, impressions, clicks, CTR, position (28/90/365-day windows) | live — reuses the GA4 service account on `sc-domain:vitalcitynyc.org` |
 | Contacts DB + catalogue | flags notable / government readers ("who's reading"); links pieces to bylines | live |
 | Social — LinkedIn, Bluesky | follower counts + recent posts | live |
-| Social — X, Instagram | follower counts | hand-entered (`MANUAL_FOLLOWERS`) |
+| Social — X, Instagram, Facebook | follower counts | hand-entered (`update_social.py`; last Dec. 31, 2026) |
 | Google Trends | search-interest embed | client-side |
 
 ---

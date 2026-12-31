@@ -252,16 +252,23 @@ async function renderWeek(){
 }
 
 // One row per tool, from the same registry the bar uses (toolkit.js). The date
-// on the right is when that tool's data file was last published, so a tool
-// whose nightly build has stopped shows up here instead of going quiet.
+// on the right is when that tool's data file last changed, so a tool whose
+// nightly build has stopped shows up here instead of going quiet. The dates come
+// from data/freshness.json (freshness.py, nightly): GitHub Pages stamps every
+// file with the time of the latest site publish, so its Last-Modified header
+// can't tell one tool from another. Files on other sites still use the header.
 const STALE_HOURS=36;
 function freshCell(id){ return `<span class="fresh" id="fresh-${esc(id)}">&nbsp;</span>`; }
+let freshP=null;
+function freshness(){ return freshP||(freshP=fetch("data/freshness.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}))); }
 async function fillFresh(id, url, isStatic, staleH){
-  const lim=staleH||STALE_HOURS;   // weekly tools (Influence) set their own limit
+  const lim=staleH||STALE_HOURS;   // a tool rebuilt less often can set its own limit
   const el=document.getElementById("fresh-"+id); if(!el||!url) return;
   try{
-    const r=await fetch(url,{method:"HEAD",cache:"no-cache"});
-    const lm=r.ok&&r.headers.get("last-modified"); if(!lm){ el.textContent=""; return; }
+    let lm;
+    if(/^https?:/.test(url)){ const r=await fetch(url,{method:"HEAD",cache:"no-cache"}); lm=r.ok&&r.headers.get("last-modified"); }
+    else lm=((await freshness())[url]||{}).changed;
+    if(!lm){ el.textContent=""; return; }
     const d=new Date(lm), hrs=isStatic?0:(Date.now()-d)/36e5;
     el.textContent=(hrs>lim?"Not updated since ":"Updated ")+(window.vcApDate?vcApDate(d):d.toDateString());
     if(hrs>lim){ el.classList.add("stale"); el.title=lim>STALE_HOURS?"Its weekly build has not published for more than eight days.":"Its nightly build has not published for more than a day and a half."; }
@@ -276,7 +283,6 @@ function renderTools(){
     return `<div class="tool"><a class="name" href="${esc(url(t))}">${esc(t.label)}</a><span class="blurb">${esc(t.blurb)}</span>${freshCell(t.id)}</div>`;
   }).join("");
   tools.forEach(t=>{ (t.views||[t]).forEach(v=>{
-    if(/^https:\/\/claude\.ai\//.test(v.href||"")){ const el=document.getElementById("fresh-"+v.id); if(el) el.textContent="In Claude · Mondays"; return; }
     fillFresh(v.id, v.dataHref||v.data, v.static, v.staleHours); }); });
 }
 

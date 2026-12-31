@@ -15,25 +15,22 @@
 (function () {
   "use strict";
 
-  // Not listed: catalogue-analysis (reached from the catalogue page itself) and
-  // growth/live (a phone app, not a desk tool).
+  // Not listed: catalogue-analysis (reached from the catalogue page itself),
+  // growth/live (a phone app, not a desk tool), the Vital City analytics Claude
+  // dashboard (it repeats much of Growth; still refreshed, just not a tab) and
+  // influence/ (its refresh was retired Dec. 10, 2026; the page is still there).
   var TOOLS = [
     { id: "catalogue",  label: "Catalogue",  path: "catalogue/",         gated: true,  data: "data/meta.json",
       blurb: "Every piece Vital City has published, searchable by author, topic, issue and date, with readership and contributor contacts." },
-    // Three views of one subject: the monthly dashboard here, signups by day
-    // (signups/, drawn from the same file's daily series), and the Vital City
-    // analytics Claude dashboard (daily data from vc_dashboard_build.py, plus
-    // the seven weekly measures from the key-indicators Google Sheet, which
-    // kpi_weekly.py writes every Monday).
+    // Two views of one subject: the monthly dashboard, and signups by day
+    // (signups/, drawn from the same file's daily series).
     { id: "growth",     label: "Growth",     path: "growth/",            gated: true,  data: "growth/data.enc",
       blurb: "The newsletter list, signups, sends, site traffic and giving, with the ten key indicators and the weekly report.",
       views: [
         { id: "growth", label: "Dashboard", path: "growth/", gated: true, data: "growth/data.enc",
           blurb: "The newsletter list, signups, sends, site traffic and giving, by month, with the ten key indicators and the weekly report." },
         { id: "signups", label: "Signups by day", path: "signups/", gated: true, data: "growth/data.enc",
-          blurb: "Newsletter signups and unsubscribes day by day, with the net for each day, one month at a time." },
-        { id: "analytics", label: "Analytics", href: "https://claude.ai/artifact/2YceF8cyNHLBYWuKoSjwjy", gated: false, static: true,
-          blurb: "Headline numbers updated through the day, with signups, newsletters, site traffic, giving, the app and the seven weekly key indicators. A Claude dashboard: open it signed in to claude.ai; the weekly indicators need the Google Sheets connector on." }
+          blurb: "Newsletter signups and unsubscribes day by day, with the net for each day, one month at a time." }
       ] },
     { id: "contacts",   label: "Contacts",   path: "network/",           gated: true,  data: "network/data.enc",
       blurb: "Everyone in Vital City's orbit: subscribers, contributors, press, funders and donors, searchable and exportable." },
@@ -52,10 +49,6 @@
     // A copy of a spreadsheet tab, encrypted by build_events.py when it changes.
     { id: "events",     label: "Events",     path: "events/",            gated: true,  data: "events/data.enc", static: true,
       blurb: "Every event Vital City has held since 2022, with format, turnout and cost, linked to its page on the website." },
-    // Rebuilt weekly, not nightly, so the home page allows it eight days before calling it stale.
-    // menu:false keeps it off the bar; the home page still lists it.
-    { id: "influence",  label: "Influence",  menu: false,  path: "influence/",         gated: true,  data: "influence/data.enc", staleHours: 192,
-      blurb: "Vital City's footprint in New York City policy (press, the official record, scholarship, Wikipedia, the web), measured against eleven peers the same way every year since 2022." },
     { id: "review",     label: "Review",     path: "review/",            gated: true,  data: "data/review.enc",
       blurb: "Quick yes-or-no lists: press mentions nobody has checked and names nobody has confirmed, most important first." },
     // Documents, not nightly datasets: "static" keeps the home page from

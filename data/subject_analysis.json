@@ -1,18 +1,25 @@
 {
- "generated_from": "2026-11-09T02:20:25.377278+00:00",
- "total_pieces": 992,
- "n_topics_normalized": 226,
+ "generated_from": "2026-12-31T18:28:03.373467+00:00",
+ "total_pieces": 1042,
+ "n_topics_normalized": 235,
+ "topics_unsorted": [],
+ "topics_in_use": {
+  "subjects": 154,
+  "meta": 25,
+  "rubrics": 56
+ },
  "topic_bucket_sizes": {
-  "subjects": 149,
-  "meta": 24,
-  "rubrics": 53
+  "subjects": 154,
+  "meta": 25,
+  "rubrics": 56
  },
  "topic_bucket_piece_volume": {
-  "subject_tag_applications": 2120,
-  "meta_tag_applications": 301,
-  "rubric_tag_applications": 314
+  "subject_tag_applications": 2234,
+  "meta_tag_applications": 308,
+  "rubric_tag_applications": 340
  },
  "rubrics_listed": [
+  "Better Prompts, Better Services",
   "Beyond False Simplicity",
   "Connecting Dots",
   "Currents",
@@ -29,12 +36,14 @@
   "Persistent Problems Inside",
   "Public Perception and Statistical Realities",
   "Repercussions",
+  "Retraining Our Systems",
   "Setting the Stage",
   "Solutions for Today and Tomorrow",
   "Solving Cases: The People",
   "Solving Cases: The System",
   "Some Policy Solutions",
   "Sweating the Small Stuff",
+  "The Big Reboot",
   "The Causes",
   "The Culture Around Us",
   "The Great Debate",
@@ -74,6 +83,7 @@
   "Conversations",
   "Data Stories",
   "Events",
+  "Gift Guide",
   "In Conversation With...",
   "In Memoriam",
   "Interview",
@@ -96,13 +106,13 @@
  "beats": [
   {
    "beat": "City government & governance",
-   "pieces": 266,
-   "share": 26.8,
-   "median_words": 1591,
+   "pieces": 283,
+   "share": 27.2,
+   "median_words": 1583,
    "types": [
     [
      "opinion/commentary",
-     215
+     231
     ],
     [
      "q&a",
@@ -110,7 +120,7 @@
     ],
     [
      "podcast",
-     15
+     16
     ],
     [
      "data analysis",
@@ -134,18 +144,18 @@
     "2023": 18,
     "2024": 58,
     "2025": 109,
-    "2026": 80
+    "2026": 97
    }
   },
   {
    "beat": "Crime & violence",
-   "pieces": 261,
-   "share": 26.3,
-   "median_words": 1635,
+   "pieces": 264,
+   "share": 25.3,
+   "median_words": 1617,
    "types": [
     [
      "opinion/commentary",
-     203
+     205
     ],
     [
      "data analysis",
@@ -164,12 +174,12 @@
      3
     ],
     [
-     "podcast",
+     "book review",
      2
     ],
     [
-     "book review",
-     1
+     "podcast",
+     2
     ],
     [
      "map/tool",
@@ -178,21 +188,21 @@
    ],
    "by_year": {
     "2022": 27,
-    "2023": 53,
-    "2024": 65,
+    "2023": 54,
+    "2024": 63,
     "2025": 66,
-    "2026": 50
+    "2026": 54
    }
   },
   {
    "beat": "Land use & the built city",
-   "pieces": 161,
+   "pieces": 169,
    "share": 16.2,
-   "median_words": 1603,
+   "median_words": 1611,
    "types": [
     [
      "opinion/commentary",
-     143
+     151
     ],
     [
      "podcast",
@@ -220,18 +230,18 @@
     "2023": 29,
     "2024": 35,
     "2025": 54,
-    "2026": 35
+    "2026": 43
    }
   },
   {
    "beat": "History & the long view",
-   "pieces": 157,
-   "share": 15.8,
-   "median_words": 1646,
+   "pieces": 158,
+   "share": 15.2,
+   "median_words": 1647,
    "types": [
     [
      "opinion/commentary",
-     142
+     143
     ],
     [
      "book review",
@@ -255,18 +265,18 @@
     "2023": 28,
     "2024": 39,
     "2025": 54,
-    "2026": 24
+    "2026": 25
    }
   },
   {
    "beat": "Courts & prosecution",
-   "pieces": 119,
-   "share": 12.0,
+   "pieces": 120,
+   "share": 11.5,
    "median_words": 1595,
    "types": [
     [
      "opinion/commentary",
-     92
+     93
     ],
     [
      "data analysis",
@@ -294,18 +304,18 @@
     "2023": 29,
     "2024": 39,
     "2025": 29,
-    "2026": 17
+    "2026": 18
    }
   },
   {
    "beat": "Culture & city life",
-   "pieces": 99,
-   "share": 10.0,
+   "pieces": 100,
+   "share": 9.6,
    "median_words": 1600,
    "types": [
     [
      "opinion/commentary",
-     88
+     89
     ],
     [
      "book review",
@@ -329,18 +339,18 @@
     "2023": 24,
     "2024": 26,
     "2025": 26,
-    "2026": 18
+    "2026": 19
    }
   },
   {
    "beat": "Money, budgets & the economy",
-   "pieces": 91,
-   "share": 9.2,
-   "median_words": 1608,
+   "pieces": 95,
+   "share": 9.1,
+   "median_words": 1591,
    "types": [
     [
      "opinion/commentary",
-     77
+     82
     ],
     [
      "podcast",
@@ -348,7 +358,7 @@
     ],
     [
      "data analysis",
-     3
+     2
     ],
     [
      "something else",
@@ -363,18 +373,18 @@
     "2023": 7,
     "2024": 15,
     "2025": 22,
-    "2026": 47
+    "2026": 51
    }
   },
   {
    "beat": "Housing",
-   "pieces": 83,
-   "share": 8.4,
+   "pieces": 90,
+   "share": 8.6,
    "median_words": 1820,
    "types": [
     [
      "opinion/commentary",
-     71
+     78
     ],
     [
      "podcast",
@@ -398,18 +408,18 @@
     "2023": 5,
     "2024": 11,
     "2025": 37,
-    "2026": 29
+    "2026": 36
    }
   },
   {
    "beat": "Transportation",
-   "pieces": 78,
-   "share": 7.9,
-   "median_words": 1618,
+   "pieces": 83,
+   "share": 8.0,
+   "median_words": 1622,
    "types": [
     [
      "opinion/commentary",
-     68
+     73
     ],
     [
      "q&a",
@@ -430,20 +440,20 @@
    ],
    "by_year": {
     "2023": 4,
-    "2024": 30,
+    "2024": 31,
     "2025": 20,
-    "2026": 24
+    "2026": 28
    }
   },
   {
    "beat": "Policing",
-   "pieces": 72,
-   "share": 7.3,
+   "pieces": 73,
+   "share": 7.0,
    "median_words": 1800,
    "types": [
     [
      "opinion/commentary",
-     50
+     51
     ],
     [
      "q&a",
@@ -471,18 +481,18 @@
     "2023": 18,
     "2024": 10,
     "2025": 10,
-    "2026": 26
+    "2026": 27
    }
   },
   {
    "beat": "Politics & elections",
-   "pieces": 69,
-   "share": 7.0,
-   "median_words": 1501,
+   "pieces": 72,
+   "share": 6.9,
+   "median_words": 1513,
    "types": [
     [
      "opinion/commentary",
-     62
+     65
     ],
     [
      "q&a",
@@ -501,18 +511,18 @@
     "2022": 1,
     "2024": 11,
     "2025": 44,
-    "2026": 13
+    "2026": 16
    }
   },
   {
    "beat": "Jails & incarceration",
-   "pieces": 69,
-   "share": 7.0,
-   "median_words": 1702,
+   "pieces": 70,
+   "share": 6.7,
+   "median_words": 1722,
    "types": [
     [
      "opinion/commentary",
-     52
+     53
     ],
     [
      "data analysis",
@@ -537,13 +547,43 @@
     "2023": 15,
     "2024": 34,
     "2025": 5,
-    "2026": 7
+    "2026": 8
+   }
+  },
+  {
+   "beat": "Technology",
+   "pieces": 65,
+   "share": 6.2,
+   "median_words": 1640,
+   "types": [
+    [
+     "opinion/commentary",
+     57
+    ],
+    [
+     "q&a",
+     6
+    ],
+    [
+     "something else",
+     1
+    ],
+    [
+     "data analysis",
+     1
+    ]
+   ],
+   "by_year": {
+    "2023": 3,
+    "2024": 8,
+    "2025": 9,
+    "2026": 45
    }
   },
   {
    "beat": "Health, mental health & drugs",
    "pieces": 63,
-   "share": 6.4,
+   "share": 6.0,
    "median_words": 1677,
    "types": [
     [
@@ -581,13 +621,17 @@
   },
   {
    "beat": "Education & youth",
-   "pieces": 49,
+   "pieces": 51,
    "share": 4.9,
-   "median_words": 1662,
+   "median_words": 1648,
    "types": [
     [
      "opinion/commentary",
-     46
+     47
+    ],
+    [
+     "q&a",
+     2
     ],
     [
      "policy",
@@ -596,28 +640,24 @@
     [
      "data analysis",
      1
-    ],
-    [
-     "q&a",
-     1
     ]
    ],
    "by_year": {
     "2023": 5,
     "2024": 8,
     "2025": 14,
-    "2026": 22
+    "2026": 24
    }
   },
   {
    "beat": "State, federal & beyond NYC",
-   "pieces": 40,
-   "share": 4.0,
-   "median_words": 1784,
+   "pieces": 41,
+   "share": 3.9,
+   "median_words": 1783,
    "types": [
     [
      "opinion/commentary",
-     31
+     32
     ],
     [
      "q&a",
@@ -641,65 +681,43 @@
     "2023": 3,
     "2024": 4,
     "2025": 7,
-    "2026": 25
-   }
-  },
-  {
-   "beat": "Technology",
-   "pieces": 39,
-   "share": 3.9,
-   "median_words": 1759,
-   "types": [
-    [
-     "opinion/commentary",
-     33
-    ],
-    [
-     "q&a",
-     6
-    ]
-   ],
-   "by_year": {
-    "2023": 3,
-    "2024": 8,
-    "2025": 9,
-    "2026": 19
+    "2026": 26
    }
   },
   {
    "beat": "Race, gender & inequality",
-   "pieces": 31,
-   "share": 3.1,
-   "median_words": 1820,
+   "pieces": 34,
+   "share": 3.3,
+   "median_words": 1808,
    "types": [
     [
      "opinion/commentary",
-     25
+     27
     ],
     [
      "q&a",
      3
     ],
     [
-     "book review",
+     "podcast",
      2
     ],
     [
-     "podcast",
-     1
+     "book review",
+     2
     ]
    ],
    "by_year": {
     "2023": 8,
     "2024": 4,
     "2025": 16,
-    "2026": 3
+    "2026": 6
    }
   },
   {
    "beat": "Climate, environment & sanitation",
    "pieces": 21,
-   "share": 2.1,
+   "share": 2.0,
    "median_words": 1804,
    "types": [
     [
@@ -724,7 +742,7 @@
   {
    "beat": "Homelessness & social services",
    "pieces": 18,
-   "share": 1.8,
+   "share": 1.7,
    "median_words": 1842,
    "types": [
     [
@@ -750,7 +768,7 @@
   {
    "beat": "Media & journalism",
    "pieces": 17,
-   "share": 1.7,
+   "share": 1.6,
    "median_words": 1577,
    "types": [
     [
@@ -779,7 +797,7 @@
   {
    "beat": "Civil society & philanthropy",
    "pieces": 17,
-   "share": 1.7,
+   "share": 1.6,
    "median_words": 1572,
    "types": [
     [
@@ -808,27 +826,27 @@
   {
    "a": "City government & governance",
    "b": "Politics & elections",
-   "pieces": 41
+   "pieces": 42
   },
   {
    "a": "Courts & prosecution",
    "b": "Crime & violence",
-   "pieces": 39
+   "pieces": 40
   },
   {
    "a": "Crime & violence",
    "b": "Policing",
-   "pieces": 38
+   "pieces": 40
+  },
+  {
+   "a": "Housing",
+   "b": "Land use & the built city",
+   "pieces": 37
   },
   {
    "a": "Crime & violence",
    "b": "History & the long view",
    "pieces": 37
-  },
-  {
-   "a": "Housing",
-   "b": "Land use & the built city",
-   "pieces": 36
   },
   {
    "a": "City government & governance",
@@ -838,7 +856,7 @@
   {
    "a": "Land use & the built city",
    "b": "Transportation",
-   "pieces": 30
+   "pieces": 31
   },
   {
    "a": "History & the long view",
@@ -848,12 +866,12 @@
   {
    "a": "City government & governance",
    "b": "Housing",
-   "pieces": 28
+   "pieces": 29
   },
   {
    "a": "City government & governance",
    "b": "Land use & the built city",
-   "pieces": 25
+   "pieces": 27
   },
   {
    "a": "Courts & prosecution",
@@ -876,6 +894,11 @@
    "pieces": 20
   },
   {
+   "a": "City government & governance",
+   "b": "Technology",
+   "pieces": 18
+  },
+  {
    "a": "Crime & violence",
    "b": "Culture & city life",
    "pieces": 18
@@ -883,12 +906,7 @@
   {
    "a": "Culture & city life",
    "b": "Land use & the built city",
-   "pieces": 17
-  },
-  {
-   "a": "City government & governance",
-   "b": "Crime & violence",
-   "pieces": 17
+   "pieces": 18
   },
   {
    "a": "Crime & violence",
@@ -896,9 +914,9 @@
    "pieces": 17
   },
   {
-   "a": "Housing",
-   "b": "Money, budgets & the economy",
-   "pieces": 14
+   "a": "City government & governance",
+   "b": "Crime & violence",
+   "pieces": 16
   }
  ],
  "byline_concentration": [
@@ -925,10 +943,10 @@
   },
   {
    "beat": "Jails & incarceration",
-   "pieces": 69,
-   "distinct_bylines": 31,
-   "top5_share": 58.0,
-   "vital_city_share": 20.3,
+   "pieces": 70,
+   "distinct_bylines": 32,
+   "top5_share": 57.1,
+   "vital_city_share": 20.0,
    "top3": [
     {
      "name": "Elizabeth Glazer",
@@ -967,10 +985,10 @@
   },
   {
    "beat": "Policing",
-   "pieces": 72,
+   "pieces": 73,
    "distinct_bylines": 34,
-   "top5_share": 48.6,
-   "vital_city_share": 22.2,
+   "top5_share": 47.9,
+   "vital_city_share": 21.9,
    "top3": [
     {
      "name": "Vital City",
@@ -988,10 +1006,10 @@
   },
   {
    "beat": "Politics & elections",
-   "pieces": 69,
-   "distinct_bylines": 47,
-   "top5_share": 37.7,
-   "vital_city_share": 5.8,
+   "pieces": 72,
+   "distinct_bylines": 50,
+   "top5_share": 36.1,
+   "vital_city_share": 5.6,
    "top3": [
     {
      "name": "Harry Siegel",
@@ -1051,10 +1069,10 @@
   },
   {
    "beat": "Courts & prosecution",
-   "pieces": 119,
-   "distinct_bylines": 74,
-   "top5_share": 31.9,
-   "vital_city_share": 16.0,
+   "pieces": 120,
+   "distinct_bylines": 75,
+   "top5_share": 31.7,
+   "vital_city_share": 15.8,
    "top3": [
     {
      "name": "Vital City",
@@ -1072,10 +1090,10 @@
   },
   {
    "beat": "State, federal & beyond NYC",
-   "pieces": 40,
-   "distinct_bylines": 33,
-   "top5_share": 30.0,
-   "vital_city_share": 10.0,
+   "pieces": 41,
+   "distinct_bylines": 34,
+   "top5_share": 29.3,
+   "vital_city_share": 9.8,
    "top3": [
     {
      "name": "Vital City",
@@ -1093,10 +1111,10 @@
   },
   {
    "beat": "Crime & violence",
-   "pieces": 261,
+   "pieces": 264,
    "distinct_bylines": 132,
-   "top5_share": 29.5,
-   "vital_city_share": 14.2,
+   "top5_share": 29.2,
+   "vital_city_share": 14.0,
    "top3": [
     {
      "name": "Vital City",
@@ -1113,32 +1131,11 @@
    ]
   },
   {
-   "beat": "Technology",
-   "pieces": 39,
-   "distinct_bylines": 33,
-   "top5_share": 28.2,
-   "vital_city_share": 7.7,
-   "top3": [
-    {
-     "name": "Cara Eckholm",
-     "pieces": 3
-    },
-    {
-     "name": "Vital City",
-     "pieces": 3
-    },
-    {
-     "name": "Jennifer Doleac",
-     "pieces": 2
-    }
-   ]
-  },
-  {
    "beat": "Culture & city life",
-   "pieces": 99,
+   "pieces": 100,
    "distinct_bylines": 65,
-   "top5_share": 27.3,
-   "vital_city_share": 3.0,
+   "top5_share": 28.0,
+   "vital_city_share": 4.0,
    "top3": [
     {
      "name": "Greg Berman",
@@ -1149,7 +1146,7 @@
      "pieces": 7
     },
     {
-     "name": "A Survey",
+     "name": "Vital City",
      "pieces": 4
     }
    ]
@@ -1177,31 +1174,31 @@
   },
   {
    "beat": "Race, gender & inequality",
-   "pieces": 31,
-   "distinct_bylines": 28,
-   "top5_share": 25.8,
-   "vital_city_share": 9.7,
+   "pieces": 34,
+   "distinct_bylines": 30,
+   "top5_share": 26.5,
+   "vital_city_share": 8.8,
    "top3": [
     {
      "name": "Vital City",
      "pieces": 3
     },
     {
-     "name": "Errol Louis",
+     "name": "Jamie Rubin",
      "pieces": 2
     },
     {
-     "name": "Tim DeRoche",
-     "pieces": 1
+     "name": "Errol Louis",
+     "pieces": 2
     }
    ]
   },
   {
    "beat": "Money, budgets & the economy",
-   "pieces": 91,
-   "distinct_bylines": 68,
-   "top5_share": 25.3,
-   "vital_city_share": 4.4,
+   "pieces": 95,
+   "distinct_bylines": 71,
+   "top5_share": 24.2,
+   "vital_city_share": 4.2,
    "top3": [
     {
      "name": "Jamie Rubin",
@@ -1219,18 +1216,18 @@
   },
   {
    "beat": "City government & governance",
-   "pieces": 266,
-   "distinct_bylines": 165,
-   "top5_share": 24.8,
-   "vital_city_share": 9.4,
+   "pieces": 283,
+   "distinct_bylines": 178,
+   "top5_share": 24.0,
+   "vital_city_share": 9.2,
    "top3": [
     {
      "name": "Vital City",
-     "pieces": 25
+     "pieces": 26
     },
     {
      "name": "Jamie Rubin",
-     "pieces": 16
+     "pieces": 17
     },
     {
      "name": "Elizabeth Glazer",
@@ -1240,10 +1237,10 @@
   },
   {
    "beat": "Transportation",
-   "pieces": 78,
-   "distinct_bylines": 56,
-   "top5_share": 23.1,
-   "vital_city_share": 5.1,
+   "pieces": 83,
+   "distinct_bylines": 59,
+   "top5_share": 21.7,
+   "vital_city_share": 4.8,
    "top3": [
     {
      "name": "Nicole Gelinas",
@@ -1260,11 +1257,32 @@
    ]
   },
   {
+   "beat": "Education & youth",
+   "pieces": 51,
+   "distinct_bylines": 42,
+   "top5_share": 21.6,
+   "vital_city_share": 5.9,
+   "top3": [
+    {
+     "name": "Vital City",
+     "pieces": 3
+    },
+    {
+     "name": "Daniel Weisberg",
+     "pieces": 2
+    },
+    {
+     "name": "Shael Polakow-Suransky",
+     "pieces": 2
+    }
+   ]
+  },
+  {
    "beat": "Housing",
-   "pieces": 83,
-   "distinct_bylines": 62,
-   "top5_share": 22.9,
-   "vital_city_share": 4.8,
+   "pieces": 90,
+   "distinct_bylines": 67,
+   "top5_share": 21.1,
+   "vital_city_share": 4.4,
    "top3": [
     {
      "name": "Jamie Rubin",
@@ -1275,37 +1293,37 @@
      "pieces": 4
     },
     {
-     "name": "Martha Stark",
+     "name": "Vishaan Chakrabarti",
      "pieces": 3
     }
    ]
   },
   {
-   "beat": "Education & youth",
-   "pieces": 49,
-   "distinct_bylines": 41,
-   "top5_share": 22.4,
-   "vital_city_share": 6.1,
+   "beat": "Technology",
+   "pieces": 65,
+   "distinct_bylines": 53,
+   "top5_share": 20.0,
+   "vital_city_share": 6.2,
    "top3": [
     {
      "name": "Vital City",
+     "pieces": 4
+    },
+    {
+     "name": "Cara Eckholm",
      "pieces": 3
     },
     {
-     "name": "Shael Polakow-Suransky",
-     "pieces": 2
-    },
-    {
-     "name": "Joseph P. Viteritti",
+     "name": "Alex Chohlas-Wood",
      "pieces": 2
     }
    ]
   },
   {
    "beat": "History & the long view",
-   "pieces": 157,
-   "distinct_bylines": 115,
-   "top5_share": 17.8,
+   "pieces": 158,
+   "distinct_bylines": 116,
+   "top5_share": 17.7,
    "vital_city_share": 5.1,
    "top3": [
     {
@@ -1324,14 +1342,14 @@
   },
   {
    "beat": "Land use & the built city",
-   "pieces": 161,
-   "distinct_bylines": 113,
-   "top5_share": 17.4,
-   "vital_city_share": 2.5,
+   "pieces": 169,
+   "distinct_bylines": 118,
+   "top5_share": 17.2,
+   "vital_city_share": 2.4,
    "top3": [
     {
      "name": "Vishaan Chakrabarti",
-     "pieces": 8
+     "pieces": 9
     },
     {
      "name": "Jamie Rubin",
@@ -1347,9 +1365,9 @@
  "history_lens_reach": [
   {
    "beat": "Culture & city life",
-   "pieces": 99,
+   "pieces": 100,
    "with_history": 43,
-   "share": 43.4
+   "share": 43.0
   },
   {
    "beat": "Civil society & philanthropy",
@@ -1359,21 +1377,21 @@
   },
   {
    "beat": "Race, gender & inequality",
-   "pieces": 31,
+   "pieces": 34,
    "with_history": 7,
-   "share": 22.6
+   "share": 20.6
   },
   {
    "beat": "Land use & the built city",
-   "pieces": 161,
+   "pieces": 169,
    "with_history": 30,
-   "share": 18.6
+   "share": 17.8
   },
   {
    "beat": "Crime & violence",
-   "pieces": 261,
+   "pieces": 264,
    "with_history": 37,
-   "share": 14.2
+   "share": 14.0
   },
   {
    "beat": "Media & journalism",
@@ -1388,13 +1406,13 @@
    "share": 11.1
   },
   {
-   "beat": "Transportation",
-   "pieces": 78,
-   "with_history": 8,
-   "share": 10.3
+   "beat": "Housing",
+   "pieces": 90,
+   "with_history": 9,
+   "share": 10.0
   },
   {
-   "beat": "Housing",
+   "beat": "Transportation",
    "pieces": 83,
    "with_history": 8,
    "share": 9.6
@@ -1407,21 +1425,21 @@
   },
   {
    "beat": "Courts & prosecution",
-   "pieces": 119,
+   "pieces": 120,
    "with_history": 11,
    "share": 9.2
   },
   {
    "beat": "City government & governance",
-   "pieces": 266,
+   "pieces": 283,
    "with_history": 20,
-   "share": 7.5
+   "share": 7.1
   },
   {
    "beat": "Jails & incarceration",
-   "pieces": 69,
+   "pieces": 70,
    "with_history": 5,
-   "share": 7.2
+   "share": 7.1
   },
   {
    "beat": "Homelessness & social services",
@@ -1431,39 +1449,39 @@
   },
   {
    "beat": "Policing",
-   "pieces": 72,
+   "pieces": 73,
    "with_history": 3,
-   "share": 4.2
-  },
-  {
-   "beat": "Education & youth",
-   "pieces": 49,
-   "with_history": 2,
    "share": 4.1
   },
   {
-   "beat": "Politics & elections",
-   "pieces": 69,
+   "beat": "Education & youth",
+   "pieces": 51,
    "with_history": 2,
-   "share": 2.9
+   "share": 3.9
   },
   {
-   "beat": "Technology",
-   "pieces": 39,
-   "with_history": 1,
-   "share": 2.6
+   "beat": "Politics & elections",
+   "pieces": 72,
+   "with_history": 2,
+   "share": 2.8
   },
   {
    "beat": "State, federal & beyond NYC",
-   "pieces": 40,
+   "pieces": 41,
    "with_history": 1,
-   "share": 2.5
+   "share": 2.4
   },
   {
    "beat": "Money, budgets & the economy",
-   "pieces": 91,
+   "pieces": 95,
    "with_history": 2,
-   "share": 2.2
+   "share": 2.1
+  },
+  {
+   "beat": "Technology",
+   "pieces": 65,
+   "with_history": 1,
+   "share": 1.5
   }
  ],
  "criminal_justice_cluster": {
@@ -1473,8 +1491,8 @@
    "Courts & prosecution",
    "Jails & incarceration"
   ],
-  "pieces": 411,
-  "share": 41.4,
+  "pieces": 413,
+  "share": 39.6,
   "by_year": {
    "2021": {
     "cj": 1,
@@ -1492,9 +1510,9 @@
     "share": 52.9
    },
    "2024": {
-    "cj": 119,
+    "cj": 116,
     "total": 226,
-    "share": 52.7
+    "share": 51.3
    },
    "2025": {
     "cj": 96,
@@ -1502,58 +1520,58 @@
     "share": 31.6
    },
    "2026": {
-    "cj": 79,
-    "total": 262,
-    "share": 30.2
+    "cj": 84,
+    "total": 312,
+    "share": 26.9
    }
   }
  },
  "beats_per_piece": {
-  "0": 48,
-  "1": 228,
-  "2": 577,
-  "3": 121,
-  "4": 15,
+  "0": 49,
+  "1": 249,
+  "2": 599,
+  "3": 126,
+  "4": 16,
   "5": 3
  },
  "stance": {
-  "pieces_with_rubric": 313,
-  "coverage_share": 31.6,
+  "pieces_with_rubric": 339,
+  "coverage_share": 32.5,
   "buckets": [
    {
     "stance": "Prescribing a fix",
-    "pieces": 116,
-    "share_of_rubriced": 37.1
+    "pieces": 126,
+    "share_of_rubriced": 37.2
    },
    {
     "stance": "Framing the terms",
-    "pieces": 85,
-    "share_of_rubriced": 27.2
+    "pieces": 93,
+    "share_of_rubriced": 27.4
    },
    {
     "stance": "Diagnosing what's broken",
     "pieces": 57,
-    "share_of_rubriced": 18.2
+    "share_of_rubriced": 16.8
    },
    {
     "stance": "Looking ahead",
     "pieces": 21,
-    "share_of_rubriced": 6.7
+    "share_of_rubriced": 6.2
    },
    {
     "stance": "Looking back",
     "pieces": 18,
-    "share_of_rubriced": 5.8
+    "share_of_rubriced": 5.3
+   },
+   {
+    "stance": "Unsorted",
+    "pieces": 15,
+    "share_of_rubriced": 4.4
    },
    {
     "stance": "Staging a debate",
     "pieces": 9,
-    "share_of_rubriced": 2.9
-   },
-   {
-    "stance": "Unsorted",
-    "pieces": 7,
-    "share_of_rubriced": 2.2
+    "share_of_rubriced": 2.7
    }
   ],
   "rubrics_by_stance": {
@@ -1564,6 +1582,7 @@
     "Defining the Challenge",
     "Public Perception and Statistical Realities",
     "Setting the Stage",
+    "The Big Reboot",
     "The Culture Around Us",
     "What Do We Know?",
     "What Does It All Mean?",
@@ -1588,6 +1607,7 @@
     "Wrenches in the Gears"
    ],
    "Prescribing a fix": [
+    "Better Prompts, Better Services",
     "Decisions, Decisions, Decisions",
     "If I Had a Hammer...",
     "New Solutions",
@@ -1622,19 +1642,24 @@
     "The Great Debate"
    ],
    "Unsorted": [
-    "Etc."
+    "Etc.",
+    "Retraining Our Systems"
    ]
   }
  },
  "curation": {
-  "in_curated_issue": 512,
+  "in_curated_issue": 538,
   "share": 51.6,
-  "standalone": 480,
-  "n_issues_and_series": 33,
+  "standalone": 504,
+  "n_issues_and_series": 34,
   "named_series_top": [
    {
+    "series": "ai-and-the-city",
+    "pieces": 26
+   },
+   {
     "series": "data-stories",
-    "pieces": 23
+    "pieces": 24
    },
    {
     "series": "whither-new-york",
@@ -1675,10 +1700,6 @@
    {
     "series": "congestion-pricing",
     "pieces": 10
-   },
-   {
-    "series": "crime-in-2023-and-2024",
-    "pieces": 10
    }
   ]
  },
@@ -1693,109 +1714,109 @@
    "2026"
   ],
   "early_pieces": 200,
-  "late_pieces": 566,
+  "late_pieces": 616,
   "beats": [
    {
     "beat": "City government & governance",
-    "pieces": 266,
+    "pieces": 283,
     "early": 9.5,
     "late": 33.4,
     "change": 23.9
    },
    {
     "beat": "Politics & elections",
-    "pieces": 69,
+    "pieces": 72,
     "early": 0.5,
-    "late": 10.1,
-    "change": 9.6
-   },
-   {
-    "beat": "Money, budgets & the economy",
-    "pieces": 91,
-    "early": 3.5,
-    "late": 12.2,
-    "change": 8.7
+    "late": 9.7,
+    "change": 9.2
    },
    {
     "beat": "Housing",
-    "pieces": 83,
+    "pieces": 90,
     "early": 3.0,
-    "late": 11.7,
-    "change": 8.7
+    "late": 11.9,
+    "change": 8.9
+   },
+   {
+    "beat": "Money, budgets & the economy",
+    "pieces": 95,
+    "early": 3.5,
+    "late": 11.9,
+    "change": 8.4
+   },
+   {
+    "beat": "Technology",
+    "pieces": 65,
+    "early": 1.5,
+    "late": 8.8,
+    "change": 7.3
    },
    {
     "beat": "Transportation",
-    "pieces": 78,
+    "pieces": 83,
     "early": 2.0,
     "late": 7.8,
     "change": 5.8
    },
    {
     "beat": "Education & youth",
-    "pieces": 49,
+    "pieces": 51,
     "early": 2.5,
-    "late": 6.4,
-    "change": 3.9
-   },
-   {
-    "beat": "State, federal & beyond NYC",
-    "pieces": 40,
-    "early": 2.0,
-    "late": 5.7,
+    "late": 6.2,
     "change": 3.7
    },
    {
-    "beat": "Technology",
-    "pieces": 39,
-    "early": 1.5,
-    "late": 4.9,
+    "beat": "State, federal & beyond NYC",
+    "pieces": 41,
+    "early": 2.0,
+    "late": 5.4,
     "change": 3.4
    },
    {
     "beat": "Race, gender & inequality",
-    "pieces": 31,
+    "pieces": 34,
     "early": 4.0,
-    "late": 3.4,
-    "change": -0.6
+    "late": 3.6,
+    "change": -0.4
    },
    {
     "beat": "Land use & the built city",
-    "pieces": 161,
+    "pieces": 169,
     "early": 18.5,
     "late": 15.7,
     "change": -2.8
    },
    {
-    "beat": "History & the long view",
-    "pieces": 157,
-    "early": 20.0,
-    "late": 13.8,
-    "change": -6.2
+    "beat": "Policing",
+    "pieces": 73,
+    "early": 13.0,
+    "late": 6.0,
+    "change": -7.0
    },
    {
-    "beat": "Policing",
-    "pieces": 72,
-    "early": 13.0,
-    "late": 6.4,
-    "change": -6.6
+    "beat": "History & the long view",
+    "pieces": 158,
+    "early": 20.0,
+    "late": 12.8,
+    "change": -7.2
    },
    {
     "beat": "Culture & city life",
-    "pieces": 99,
+    "pieces": 100,
     "early": 14.5,
-    "late": 7.8,
-    "change": -6.7
+    "late": 7.3,
+    "change": -7.2
    },
    {
     "beat": "Courts & prosecution",
-    "pieces": 119,
+    "pieces": 120,
     "early": 17.0,
-    "late": 8.1,
-    "change": -8.9
+    "late": 7.6,
+    "change": -9.4
    },
    {
     "beat": "Jails & incarceration",
-    "pieces": 69,
+    "pieces": 70,
     "early": 11.5,
     "late": 2.1,
     "change": -9.4
@@ -1804,29 +1825,49 @@
     "beat": "Health, mental health & drugs",
     "pieces": 63,
     "early": 16.0,
-    "late": 3.0,
-    "change": -13.0
+    "late": 2.8,
+    "change": -13.2
    },
    {
     "beat": "Crime & violence",
-    "pieces": 261,
-    "early": 40.0,
-    "late": 20.5,
-    "change": -19.5
+    "pieces": 264,
+    "early": 40.5,
+    "late": 19.5,
+    "change": -21.0
    }
   ]
  },
  "named_in_headline": [
   {
    "name": "Mamdani",
-   "headlines": 69,
-   "share": 7.0,
+   "headlines": 74,
+   "share": 7.1,
    "by_year": {
     "2025": 32,
-    "2026": 37
+    "2026": 42
    },
    "first": "2025-02-02",
    "titles": [
+    {
+     "date": "2026-12-23",
+     "title": "One Year In, What Has Zohran Mamdani Accomplished?"
+    },
+    {
+     "date": "2026-12-23",
+     "title": "Mamdani’s New York — as of the Start of 2027 — in 11 Charts"
+    },
+    {
+     "date": "2026-12-16",
+     "title": "Power and Identity in Mamdani's New York"
+    },
+    {
+     "date": "2026-11-12",
+     "title": "How Strong Are the Winds at Mamdani’s Back?"
+    },
+    {
+     "date": "2026-11-09",
+     "title": "Is Zohran Mamdani’s Coalition Reshaping American Politics?"
+    },
     {
      "date": "2026-11-05",
      "title": "The Fiscal Significance of Mamdani’s Union Contracts"
@@ -2107,12 +2148,12 @@
   },
   {
    "name": "Adams",
-   "headlines": 19,
-   "share": 1.9,
+   "headlines": 18,
+   "share": 1.7,
    "by_year": {
     "2023": 1,
     "2024": 7,
-    "2025": 11
+    "2025": 10
    },
    "first": "2023-09-27",
    "titles": [
@@ -2135,10 +2176,6 @@
     {
      "date": "2025-07-16",
      "title": "Does Eric Adams Have a Chance?"
-    },
-    {
-     "date": "2025-06-12",
-     "title": "Adrienne Adams Interview Transcript"
     },
     {
      "date": "2025-04-04",
@@ -2197,7 +2234,7 @@
   {
    "name": "Trump",
    "headlines": 19,
-   "share": 1.9,
+   "share": 1.8,
    "by_year": {
     "2024": 2,
     "2025": 13,
@@ -2346,126 +2383,151 @@
  "headline_words": [
   {
    "word": "mamdani",
-   "headlines": 69,
-   "share": 7.0
+   "headlines": 74,
+   "share": 7.1
   },
   {
    "word": "crime",
-   "headlines": 47,
-   "share": 4.7
+   "headlines": 48,
+   "share": 4.6
   },
   {
    "word": "mayor",
-   "headlines": 34,
+   "headlines": 35,
    "share": 3.4
   },
   {
    "word": "jail",
    "headlines": 33,
-   "share": 3.3
+   "share": 3.2
+  },
+  {
+   "word": "housing",
+   "headlines": 29,
+   "share": 2.8
   },
   {
    "word": "public",
-   "headlines": 27,
+   "headlines": 28,
    "share": 2.7
   },
   {
    "word": "conversation",
    "headlines": 27,
-   "share": 2.7
-  },
-  {
-   "word": "housing",
-   "headlines": 26,
    "share": 2.6
   },
   {
    "word": "zohran",
-   "headlines": 22,
-   "share": 2.2
+   "headlines": 24,
+   "share": 2.3
   },
   {
-   "word": "violence",
-   "headlines": 21,
+   "word": "government",
+   "headlines": 22,
    "share": 2.1
   },
   {
    "word": "safety",
-   "headlines": 21,
+   "headlines": 22,
    "share": 2.1
   },
   {
-   "word": "government",
+   "word": "violence",
    "headlines": 21,
-   "share": 2.1
+   "share": 2.0
   },
   {
    "word": "state",
    "headlines": 19,
-   "share": 1.9
+   "share": 1.8
   },
   {
    "word": "trump",
    "headlines": 19,
-   "share": 1.9
+   "share": 1.8
   },
   {
    "word": "adams",
    "headlines": 19,
-   "share": 1.9
-  },
-  {
-   "word": "police",
-   "headlines": 18,
    "share": 1.8
   },
   {
    "word": "better",
    "headlines": 18,
-   "share": 1.8
+   "share": 1.7
+  },
+  {
+   "word": "police",
+   "headlines": 18,
+   "share": 1.7
   },
   {
    "word": "gun",
    "headlines": 17,
-   "share": 1.7
-  },
-  {
-   "word": "policy",
-   "headlines": 17,
-   "share": 1.7
+   "share": 1.6
   },
   {
    "word": "rikers",
    "headlines": 16,
-   "share": 1.6
+   "share": 1.5
+  },
+  {
+   "word": "policy",
+   "headlines": 16,
+   "share": 1.5
+  },
+  {
+   "word": "data",
+   "headlines": 15,
+   "share": 1.4
   },
   {
    "word": "congestion",
    "headlines": 15,
-   "share": 1.5
+   "share": 1.4
   },
   {
    "word": "eric",
    "headlines": 15,
-   "share": 1.5
+   "share": 1.4
+  },
+  {
+   "word": "urban",
+   "headlines": 13,
+   "share": 1.2
   },
   {
    "word": "pricing",
    "headlines": 13,
-   "share": 1.3
+   "share": 1.2
   },
   {
    "word": "transcript",
    "headlines": 13,
-   "share": 1.3
+   "share": 1.2
   },
   {
    "word": "interview",
    "headlines": 13,
-   "share": 1.3
+   "share": 1.2
   },
   {
-   "word": "data",
+   "word": "note",
+   "headlines": 12,
+   "share": 1.2
+  },
+  {
+   "word": "time",
+   "headlines": 12,
+   "share": 1.2
+  },
+  {
+   "word": "people",
+   "headlines": 12,
+   "share": 1.2
+  },
+  {
+   "word": "politics",
    "headlines": 12,
    "share": 1.2
   },
@@ -2475,22 +2537,37 @@
    "share": 1.2
   },
   {
-   "word": "urban",
-   "headlines": 12,
-   "share": 1.2
+   "word": "needs",
+   "headlines": 11,
+   "share": 1.1
+  },
+  {
+   "word": "reality",
+   "headlines": 11,
+   "share": 1.1
+  },
+  {
+   "word": "justice",
+   "headlines": 11,
+   "share": 1.1
+  },
+  {
+   "word": "need",
+   "headlines": 11,
+   "share": 1.1
+  },
+  {
+   "word": "big",
+   "headlines": 11,
+   "share": 1.1
+  },
+  {
+   "word": "really",
+   "headlines": 11,
+   "share": 1.1
   },
   {
    "word": "law",
-   "headlines": 11,
-   "share": 1.1
-  },
-  {
-   "word": "time",
-   "headlines": 11,
-   "share": 1.1
-  },
-  {
-   "word": "politics",
    "headlines": 11,
    "share": 1.1
   },
@@ -2500,83 +2577,43 @@
    "share": 1.1
   },
   {
-   "word": "people",
-   "headlines": 11,
-   "share": 1.1
-  },
-  {
-   "word": "note",
-   "headlines": 11,
-   "share": 1.1
-  },
-  {
    "word": "square",
    "headlines": 11,
    "share": 1.1
-  },
-  {
-   "word": "way",
-   "headlines": 10,
-   "share": 1.0
-  },
-  {
-   "word": "problem",
-   "headlines": 10,
-   "share": 1.0
-  },
-  {
-   "word": "big",
-   "headlines": 10,
-   "share": 1.0
-  },
-  {
-   "word": "need",
-   "headlines": 10,
-   "share": 1.0
-  },
-  {
-   "word": "needs",
-   "headlines": 10,
-   "share": 1.0
-  },
-  {
-   "word": "reality",
-   "headlines": 10,
-   "share": 1.0
   }
  ],
  "headline_signal_test": {
-  "argument_pieces": 843,
-  "excluded_non_argument": 149,
-  "base_rate_data_analysis": 6.3,
-  "base_rate_opinion": 93.7,
+  "argument_pieces": 889,
+  "excluded_non_argument": 153,
+  "base_rate_data_analysis": 6.1,
+  "base_rate_opinion": 93.9,
   "rows": [
    {
     "signal": "analysis signal",
-    "headlines": 50,
-    "share_of_argument": 5.9,
-    "pct_data_analysis": 48.0,
+    "headlines": 54,
+    "share_of_argument": 6.1,
+    "pct_data_analysis": 46.3,
     "lift_vs_base": 7.6
    },
    {
     "signal": "opinion signal",
-    "headlines": 76,
-    "share_of_argument": 9.0,
-    "pct_data_analysis": 1.3,
+    "headlines": 81,
+    "share_of_argument": 9.1,
+    "pct_data_analysis": 1.2,
     "lift_vs_base": 0.2
    },
    {
     "signal": "both",
     "headlines": 3,
-    "share_of_argument": 0.4,
+    "share_of_argument": 0.3,
     "pct_data_analysis": 33.3,
-    "lift_vs_base": 5.3
+    "lift_vs_base": 5.5
    },
    {
     "signal": "no signal",
-    "headlines": 714,
-    "share_of_argument": 84.7,
-    "pct_data_analysis": 3.8,
+    "headlines": 751,
+    "share_of_argument": 84.5,
+    "pct_data_analysis": 3.6,
     "lift_vs_base": 0.6
    }
   ],
@@ -2597,14 +2634,23 @@
   }
  },
  "bench": {
-  "primary_bylines": 450,
-  "wrote_once": 316,
-  "wrote_once_share": 70.2
+  "primary_bylines": 473,
+  "wrote_once": 325,
+  "wrote_once_share": 68.7
  },
- "history_only_pieces": 114,
+ "history_only_pieces": 115,
  "pieces_with_no_subject_tag": {
-  "count": 48,
+  "count": 49,
   "examples": [
+   {
+    "title": "Tom Suozzi on Immigration Reform, Housing Supply and Bipartisanship",
+    "date": "2026-12-08",
+    "topics": [
+     "Interview",
+     "New York Editorial Board"
+    ],
+    "type": "q&a"
+   },
    {
     "title": "Letitia James on Donald Trump, Defending State Law and Her Case for Reelection as New York Attorney General",
     "date": "2026-10-21",
@@ -2817,58 +2863,49 @@
      "New York Editorial Board"
     ],
     "type": "q&a"
-   },
-   {
-    "title": "Justin Brannan Interview Transcript",
-    "date": "2025-06-09",
-    "topics": [
-     "Interview",
-     "New York Editorial Board"
-    ],
-    "type": "q&a"
    }
   ]
  },
  "subtopics": [
   {
    "beat": "City government & governance",
-   "pieces": 266,
-   "classified_pct": 59,
+   "pieces": 283,
+   "classified_pct": 58,
    "subtopics": [
     {
      "name": "General / mixed",
-     "n": 108,
-     "share": 40.6,
+     "n": 118,
+     "share": 41.7,
      "examples": [
-      "The City Needs 700,000 New Homes — Here’s 57,000",
-      "The Real Path to Better Government Technology",
-      "A Smarter Way To Roll Out the Pied-à-Terre Surcharge"
+      "Seven Years to Build a Bathroom?",
+      "Why Every New Yorker Should Care About The EMS Staffing Crisis",
+      "The New York City Public Housing Preservation Trust Explained"
      ]
     },
     {
      "name": "Mayoral power & leadership",
-     "n": 100,
-     "share": 37.6,
+     "n": 104,
+     "share": 36.7,
      "examples": [
-      "What Does Zohran Mamdani’s Office of Mass Engagement Really Do?",
-      "Make the Governor Responsible for New York’s Schools",
-      "Why Cities Need to Stay in Their Lane"
+      "One Year In, What Has Zohran Mamdani Accomplished?",
+      "New York’s Battery Fires Are an Emergency. The Mayor Should Act Like It.",
+      "Power and Identity in Mamdani's New York"
      ]
     },
     {
      "name": "Agency operations & delivery",
-     "n": 29,
-     "share": 10.9,
+     "n": 32,
+     "share": 11.3,
      "examples": [
-      "The Fiscal Significance of Mamdani’s Union Contracts",
-      "6 Policy Reforms to Make Childcare Dollars Go Further for Families",
-      "Mamdani’s Childcare Strategy Should Focus on Equity"
+      "Mamdani’s New York — as of the Start of 2027 — in 11 Charts",
+      "Between Hype and Reality: What AI Can and Can’t Fix in City Hall",
+      "Deliverance from Bureaucratic Purgatory?"
      ]
     },
     {
      "name": "Charter revision & structure",
      "n": 11,
-     "share": 4.1,
+     "share": 3.9,
      "examples": [
       "13 Fixes for New York City Government That Go Beyond the Charter",
       "What Mamdani's Efficiency Commission Got Right — and Where it Fell Short",
@@ -2878,7 +2915,7 @@
     {
      "name": "Appointments & personnel",
      "n": 10,
-     "share": 3.8,
+     "share": 3.5,
      "examples": [
       "Dan Garodnick on What Comes After Yes",
       "Stanley Richards on the Past, Present and Future of Rikers Island",
@@ -2888,7 +2925,7 @@
     {
      "name": "Council, comptroller & the rest",
      "n": 4,
-     "share": 1.5,
+     "share": 1.4,
      "examples": [
       "Why the City Council Must Confirm John Mangin"
      ]
@@ -2914,13 +2951,13 @@
   },
   {
    "beat": "Crime & violence",
-   "pieces": 261,
-   "classified_pct": 68,
+   "pieces": 264,
+   "classified_pct": 69,
    "subtopics": [
     {
      "name": "Gun violence & shootings",
      "n": 89,
-     "share": 34.1,
+     "share": 33.7,
      "examples": [
       "Taking Gun Violence Seriously",
       "The Crisis We Fail to Name",
@@ -2929,8 +2966,8 @@
     },
     {
      "name": "General / mixed",
-     "n": 83,
-     "share": 31.8,
+     "n": 81,
+     "share": 30.7,
      "examples": [
       "We Move What We Measure: Campus Safety Requires Reliable Data",
       "For Inspiration on Mayor Mamdani’s Vision for Community Safety, Look to Newark",
@@ -2939,28 +2976,28 @@
     },
     {
      "name": "Disorder & quality of life",
-     "n": 40,
-     "share": 15.3,
+     "n": 41,
+     "share": 15.5,
      "examples": [
+      "AI to Improve Quality of Life",
       "New York Needs a Better Noise Strategy",
-      "New York Families Are Doing Better Than You’ve Heard",
-      "About This Project"
+      "New York Families Are Doing Better Than You’ve Heard"
      ]
     },
     {
      "name": "Subway & transit crime",
-     "n": 21,
-     "share": 8.0,
+     "n": 25,
+     "share": 9.5,
      "examples": [
-      "What To Do (and Not To Do) About Subway Safety",
-      "Subway Safety: What the Data Show",
-      "When Buses and Subways Were Free"
+      "Where Is Subway Crime the Worst?",
+      "How Safe Are the Subways?",
+      "Daniel Penny and Jordan Neely, Through Cracked Looking Glass"
      ]
     },
     {
      "name": "Murders & major felonies",
      "n": 13,
-     "share": 5.0,
+     "share": 4.9,
      "examples": [
       "Did Federal Local Fiscal Recovery Funding Drive America’s Postpandemic Homicide Decline?",
       "New York’s Devilish Assault Problem",
@@ -2970,7 +3007,7 @@
     {
      "name": "Crime trends & the data",
      "n": 12,
-     "share": 4.6,
+     "share": 4.5,
      "examples": [
       "Reality Check: Why Do New York City’s Crime Numbers Change?",
       "The State of Crime in New York City: 2025 and Beyond",
@@ -2989,53 +3026,53 @@
   },
   {
    "beat": "Land use & the built city",
-   "pieces": 161,
-   "classified_pct": 47,
+   "pieces": 169,
+   "classified_pct": 49,
    "subtopics": [
     {
      "name": "General / mixed",
-     "n": 85,
-     "share": 52.8,
+     "n": 86,
+     "share": 50.9,
      "examples": [
       "Let’s Be Honest. LinkNYC Has Been a Failure.",
       "This Shapeshifting City",
-      "The Road to Producing More Housing Passes Through Meaningful Local Zoning Reforms"
+      "Zohran Mamdani's Promise and the Reality of Supermarket Prices"
      ]
     },
     {
      "name": "Neighborhood change",
-     "n": 21,
-     "share": 13.0,
+     "n": 23,
+     "share": 13.6,
      "examples": [
-      "From San Juan Hill to Lincoln Center and Back",
-      "Sustaining the Joyful City: A New York City Social Infrastructure Agenda",
-      "New York's Nameless Knights"
+      "Nearness of Neighbors",
+      "AI to Connect Neighbors",
+      "From San Juan Hill to Lincoln Center and Back"
      ]
     },
     {
      "name": "Streets & the public realm",
-     "n": 20,
-     "share": 12.4,
+     "n": 23,
+     "share": 13.6,
      "examples": [
-      "Making Micromobility Work",
-      "How To Make Driverless Ride-Hail Work in New York",
-      "An Agenda for New York City’s Sidewalks"
+      "AI to Advance Vision Zero",
+      "The Best Street Safety Fix New York Isn’t Using",
+      "What the Election Demands of Us All"
      ]
     },
     {
      "name": "Parks & public space",
-     "n": 11,
-     "share": 6.8,
+     "n": 13,
+     "share": 7.7,
      "examples": [
-      "The Lifeguard Fiefdom",
-      "Urban Design as Social Infrastructure",
-      "We Need Housing — and Green Spaces, Too"
+      "Seven Years to Build a Bathroom?",
+      "A New Rec Center Comes to Play",
+      "The Lifeguard Fiefdom"
      ]
     },
     {
      "name": "Architecture & design",
      "n": 10,
-     "share": 6.2,
+     "share": 5.9,
      "examples": [
       "Much More Than Two Towers",
       "New York Needs New Ornamental Architecture",
@@ -3045,7 +3082,7 @@
     {
      "name": "Lessons from other cities",
      "n": 8,
-     "share": 5.0,
+     "share": 4.7,
      "examples": [
       "Borrow and Steal: The Art of Reinvention in Nantes",
       "Speeding Up the Bus: Reality Behind the Rhetoric",
@@ -3055,7 +3092,7 @@
     {
      "name": "Big projects & megadevelopment",
      "n": 4,
-     "share": 2.5,
+     "share": 2.4,
      "examples": [
       "A Bolder Development Strategy for a Crowded New York",
       "Time to Build Big Again",
@@ -3074,23 +3111,23 @@
   },
   {
    "beat": "History & the long view",
-   "pieces": 157,
+   "pieces": 158,
    "classified_pct": 41,
    "subtopics": [
     {
      "name": "General / mixed",
-     "n": 93,
-     "share": 59.2,
+     "n": 94,
+     "share": 59.5,
      "examples": [
+      "The Developer Giveaway That Built New York City As We Know It",
       "It Wasn’t the Dutch Who Shaped New Amsterdam",
-      "The Other Time New York Bled Orange and Blue",
-      "From San Juan Hill to Lincoln Center and Back"
+      "The Other Time New York Bled Orange and Blue"
      ]
     },
     {
      "name": "Crime & justice history",
      "n": 24,
-     "share": 15.3,
+     "share": 15.2,
      "examples": [
       "What is the Future of ‘Renewable Rikers’ Island?",
       "The Case Against Futility",
@@ -3120,7 +3157,7 @@
     {
      "name": "Social & cultural history",
      "n": 7,
-     "share": 4.5,
+     "share": 4.4,
      "examples": [
       "What New York Can Learn from the NIMBYs of the 19th Century",
       "A City of Winners and Losers: New York in the 1980s",
@@ -3139,13 +3176,13 @@
   },
   {
    "beat": "Courts & prosecution",
-   "pieces": 119,
+   "pieces": 120,
    "classified_pct": 57,
    "subtopics": [
     {
      "name": "General / mixed",
      "n": 51,
-     "share": 42.9,
+     "share": 42.5,
      "examples": [
       "Daniel Penny and Jordan Neely, Through Cracked Looking Glass",
       "New York’s Devilish Assault Problem",
@@ -3155,7 +3192,7 @@
     {
      "name": "Corruption & public integrity",
      "n": 18,
-     "share": 15.1,
+     "share": 15.0,
      "examples": [
       "Money and Politics in New York City: A Frontline Perspective",
       "Adams’ Abdication Has New York City at Trump’s Mercy"
@@ -3163,16 +3200,17 @@
     },
     {
      "name": "Prosecutors & DAs",
-     "n": 14,
-     "share": 11.8,
+     "n": 15,
+     "share": 12.5,
      "examples": [
+      "AI to Advance Criminal Justice Reform",
       "Reality Check: How Safe are Manhattan (and Brooklyn)?"
      ]
     },
     {
      "name": "Evidence & what works",
      "n": 13,
-     "share": 10.9,
+     "share": 10.8,
      "examples": [
       "Criminal Risk Assessment and the Character Trap",
       "Evidence Over Intuition"
@@ -3181,7 +3219,7 @@
     {
      "name": "Courts & judges",
      "n": 10,
-     "share": 8.4,
+     "share": 8.3,
      "examples": [
       "Criminal Court Judges Should Be Experts in Criminal Law"
      ]
@@ -3236,13 +3274,13 @@
   },
   {
    "beat": "Culture & city life",
-   "pieces": 99,
-   "classified_pct": 46,
+   "pieces": 100,
+   "classified_pct": 47,
    "subtopics": [
     {
      "name": "General / mixed",
      "n": 53,
-     "share": 53.5,
+     "share": 53.0,
      "examples": [
       "From San Juan Hill to Lincoln Center and Back",
       "Borrow and Steal: The Art of Reinvention in Nantes",
@@ -3252,7 +3290,7 @@
     {
      "name": "Arts & institutions",
      "n": 19,
-     "share": 19.2,
+     "share": 19.0,
      "examples": [
       "Bullets Have No Sex: The Rise of Women Gunfighters in Cinema",
       "How to Survive in New York City, According to Spider-Man",
@@ -3262,7 +3300,7 @@
     {
      "name": "Books & ideas",
      "n": 11,
-     "share": 11.1,
+     "share": 11.0,
      "examples": [
       "Taking Gun Violence Seriously",
       "Pragmatic Philanthropy: Appreciating Nathan Straus",
@@ -3272,7 +3310,7 @@
     {
      "name": "Sports",
      "n": 7,
-     "share": 7.1,
+     "share": 7.0,
      "examples": [
       "The Other Time New York Bled Orange and Blue",
       "New York is the Town and the Team is the Knicks",
@@ -3281,9 +3319,10 @@
     },
     {
      "name": "City life & its rituals",
-     "n": 4,
-     "share": 4.0,
+     "n": 5,
+     "share": 5.0,
      "examples": [
+      "The Urban Optimist’s Holiday Gift Guide",
       "The Urban Optimist’s Holiday Gift Guide"
      ]
     },
@@ -3316,13 +3355,13 @@
   },
   {
    "beat": "Money, budgets & the economy",
-   "pieces": 91,
-   "classified_pct": 71,
+   "pieces": 95,
+   "classified_pct": 72,
    "subtopics": [
     {
      "name": "The city budget & fiscal health",
      "n": 32,
-     "share": 35.2,
+     "share": 33.7,
      "examples": [
       "The Fiscal Significance of Mamdani’s Union Contracts",
       "Did Federal Local Fiscal Recovery Funding Drive America’s Postpandemic Homicide Decline?",
@@ -3331,38 +3370,38 @@
     },
     {
      "name": "General / mixed",
-     "n": 26,
-     "share": 28.6,
+     "n": 27,
+     "share": 28.4,
      "examples": [
+      "Nearness of Neighbors",
       "After the Mamdani Rent Freeze",
-      "The Myth of Millionaire Flight",
-      "Taxing Land: An Old Idea is New Again"
+      "The Myth of Millionaire Flight"
      ]
     },
     {
      "name": "Jobs, wages & labor",
-     "n": 14,
-     "share": 15.4,
+     "n": 16,
+     "share": 16.8,
      "examples": [
-      "Time to Take on Small Business Insurance Premiums",
-      "Complexity on the Menu: The State of New York City's Restaurant Industry",
-      "The Lifeguard Fiefdom"
+      "Union Members and Bots, Holding Hands",
+      "What Jobs Will AI Really Replace?",
+      "Time to Take on Small Business Insurance Premiums"
      ]
     },
     {
      "name": "The economic engine",
-     "n": 13,
-     "share": 14.3,
+     "n": 14,
+     "share": 14.7,
      "examples": [
+      "Generate Economic Gains for Every New Yorker",
       "New York City’s Prime Economic Challenge: Middle-Class Family Affordability",
-      "Economic Growth vs. Economic Justice: A False Choice",
-      "Economic Justice Starts With Young People"
+      "Economic Growth vs. Economic Justice: A False Choice"
      ]
     },
     {
      "name": "Cost of living & prices",
      "n": 5,
-     "share": 5.5,
+     "share": 5.3,
      "examples": [
       "Zohran Mamdani's Promise and the Reality of Supermarket Prices",
       "Put a Price on Street Parking, Generate Billions",
@@ -3379,53 +3418,53 @@
   },
   {
    "beat": "Housing",
-   "pieces": 83,
+   "pieces": 90,
    "classified_pct": 69,
    "subtopics": [
     {
      "name": "Supply, zoning & building more",
-     "n": 32,
-     "share": 38.6,
+     "n": 35,
+     "share": 38.9,
      "examples": [
-      "Appreciate Mamdani’s Housing Achievement",
-      "The Road to Producing More Housing Passes Through Meaningful Local Zoning Reforms",
-      "A Bolder Development Strategy for a Crowded New York"
+      "New York City Needs More than a Housing Production Strategy",
+      "The New York City Public Housing Preservation Trust Explained",
+      "What the Election Demands of Us All"
      ]
     },
     {
      "name": "General / mixed",
-     "n": 26,
-     "share": 31.3,
+     "n": 28,
+     "share": 31.1,
      "examples": [
-      "What Does Zohran Mamdani’s Office of Mass Engagement Really Do?",
-      "Why the City Council Must Confirm John Mangin",
-      "The Prosperity Equation"
+      "YIMBYs Were Some of the Biggest Winners on Election Night. Now Comes the Hard Part.",
+      "The Developer Giveaway That Built New York City As We Know It",
+      "What Does Zohran Mamdani’s Office of Mass Engagement Really Do?"
      ]
     },
     {
      "name": "Affordability & subsidy",
-     "n": 7,
-     "share": 8.4,
+     "n": 8,
+     "share": 8.9,
      "examples": [
+      "The Price of Bird Glass",
       "The Big Hole in Mamdani’s Housing Plan",
-      "Mamdani’s Affordability Dilemma: The Challenge of Making New York City Housing Less Expensive",
-      "Flip the Script, and the Ballot, for Housing"
+      "Mamdani’s Affordability Dilemma: The Challenge of Making New York City Housing Less Expensive"
      ]
     },
     {
      "name": "Rent regulation & the freeze",
-     "n": 7,
-     "share": 8.4,
+     "n": 8,
+     "share": 8.9,
      "examples": [
+      "New York Froze the Rent, and Now It Has to Save the Buildings.",
       "When Rent Regulation Makes Sense",
-      "After the Rent Freeze: What Happens to New York City’s Regulated Housing Stock Now and in the Future",
-      "After the Mamdani Rent Freeze"
+      "After the Rent Freeze: What Happens to New York City’s Regulated Housing Stock Now and in the Future"
      ]
     },
     {
      "name": "Living here: renters & buildings",
      "n": 4,
-     "share": 4.8,
+     "share": 4.4,
      "examples": [
       "Why Your Pre-War Radiator Runs Hot, Clangs at 3 a.m. and is Painted Silver",
       "It's a Jungle Out There",
@@ -3435,7 +3474,7 @@
     {
      "name": "The pied-à-terre surcharge",
      "n": 3,
-     "share": 3.6,
+     "share": 3.3,
      "examples": [
       "The City Needs 700,000 New Homes — Here’s 57,000",
       "A Smarter Way To Roll Out the Pied-à-Terre Surcharge",
@@ -3445,7 +3484,7 @@
     {
      "name": "Public housing & NYCHA",
      "n": 2,
-     "share": 2.4,
+     "share": 2.2,
      "examples": [
       "Anchors of Opportunity?"
      ]
@@ -3453,7 +3492,7 @@
     {
      "name": "Homeownership & landlords",
      "n": 2,
-     "share": 2.4,
+     "share": 2.2,
      "examples": [
       "Landlords: The ‘Good,’ the ‘Bad’ and the Ugly Financial Realities",
       "The Real Story of Co-op City"
@@ -3463,23 +3502,23 @@
   },
   {
    "beat": "Transportation",
-   "pieces": 78,
-   "classified_pct": 67,
+   "pieces": 83,
+   "classified_pct": 69,
    "subtopics": [
     {
      "name": "Subway service & the system",
-     "n": 29,
-     "share": 37.2,
+     "n": 31,
+     "share": 37.3,
      "examples": [
-      "Taxing Land: An Old Idea is New Again",
-      "Put a Price on Street Parking, Generate Billions",
-      "New York's Nameless Knights"
+      "Where Is Subway Crime the Worst?",
+      "How Safe Are the Subways?",
+      "Taxing Land: An Old Idea is New Again"
      ]
     },
     {
      "name": "General / mixed",
      "n": 26,
-     "share": 33.3,
+     "share": 31.3,
      "examples": [
       "Let’s Be Honest. LinkNYC Has Been a Failure.",
       "Making Micromobility Work",
@@ -3488,25 +3527,26 @@
     },
     {
      "name": "Congestion pricing",
-     "n": 14,
-     "share": 17.9,
+     "n": 15,
+     "share": 18.1,
      "examples": []
     },
     {
      "name": "Buses",
-     "n": 6,
-     "share": 7.7,
+     "n": 7,
+     "share": 8.4,
      "examples": [
+      "New York's Buses Only Get Substantially Faster When Cars Give Up Space",
       "Speeding Up the Bus: Reality Behind the Rhetoric",
-      "How Mamdani Can Deliver Free Buses — and Subways, Too",
-      "When Buses and Subways Were Free"
+      "How Mamdani Can Deliver Free Buses — and Subways, Too"
      ]
     },
     {
      "name": "Streets, bikes & micromobility",
-     "n": 3,
-     "share": 3.8,
+     "n": 4,
+     "share": 4.8,
      "examples": [
+      "The Best Street Safety Fix New York Isn’t Using",
       "Daylight Savings: A Safer, Cheaper and Quicker Way to Design Intersections",
       "Safe Only at Certain Speeds"
      ]
@@ -3515,23 +3555,23 @@
   },
   {
    "beat": "Policing",
-   "pieces": 72,
-   "classified_pct": 69,
+   "pieces": 73,
+   "classified_pct": 68,
    "subtopics": [
     {
      "name": "General / mixed",
-     "n": 22,
-     "share": 30.6,
+     "n": 23,
+     "share": 31.5,
      "examples": [
+      "AI to Advance Criminal Justice Reform",
       "What Gender Reveals About Police Firearm Use",
-      "A Sweeping Critique of America's Justice System",
-      "New Mexico: Surprising Proving Ground for Two Big Mamdani Ideas?"
+      "A Sweeping Critique of America's Justice System"
      ]
     },
     {
      "name": "The NYPD on the street",
      "n": 20,
-     "share": 27.8,
+     "share": 27.4,
      "examples": [
       "Cities Aren’t Putting Police Officers Where They’re Needed Most",
       "The Knicks, the Hooligans and the Cops",
@@ -3541,7 +3581,7 @@
     {
      "name": "Community safety & non-police response",
      "n": 10,
-     "share": 13.9,
+     "share": 13.7,
      "examples": [
       "For Inspiration on Mayor Mamdani’s Vision for Community Safety, Look to Newark",
       "Modern Community Safety Includes More than Police",
@@ -3551,7 +3591,7 @@
     {
      "name": "Street lighting",
      "n": 10,
-     "share": 13.9,
+     "share": 13.7,
      "examples": [
       "The Big Picture",
       "How to Get It Done",
@@ -3561,7 +3601,7 @@
     {
      "name": "Strategy & deployment",
      "n": 7,
-     "share": 9.7,
+     "share": 9.6,
      "examples": [
       "Did NYPD's Zone Strategy Cause Crime to Drop?",
       "The NYPD’s Crime-Reduction Strategy: Chief of Department Michael LiPetri in Conversation",
@@ -3593,69 +3633,24 @@
    ]
   },
   {
-   "beat": "Jails & incarceration",
-   "pieces": 69,
-   "classified_pct": 65,
-   "subtopics": [
-    {
-     "name": "Rikers & closure",
-     "n": 25,
-     "share": 36.2,
-     "examples": [
-      "Closing Rikers Is the (Relatively) Easy Part",
-      "What Rikers’ Receiver Should Do Now",
-      "Stanley Richards on the Past, Present and Future of Rikers Island"
-     ]
-    },
-    {
-     "name": "General / mixed",
-     "n": 24,
-     "share": 34.8,
-     "examples": [
-      "A Sweeping Critique of America's Justice System",
-      "The Unlikely Tool That Could Transform Second-Chance Hiring",
-      "The State of Crime in New York City: 2025 and Beyond"
-     ]
-    },
-    {
-     "name": "Receivership & oversight",
-     "n": 8,
-     "share": 11.6,
-     "examples": []
-    },
-    {
-     "name": "Deaths & conditions in custody",
-     "n": 6,
-     "share": 8.7,
-     "examples": []
-    },
-    {
-     "name": "Jail population & who is held",
-     "n": 6,
-     "share": 8.7,
-     "examples": []
-    }
-   ]
-  },
-  {
    "beat": "Politics & elections",
-   "pieces": 69,
+   "pieces": 72,
    "classified_pct": 83,
    "subtopics": [
     {
      "name": "Mamdani: from win to City Hall",
-     "n": 18,
-     "share": 26.1,
+     "n": 20,
+     "share": 27.8,
      "examples": [
-      "The Midterms Taught New York a Lesson About Character",
-      "Why Cities Need to Stay in Their Lane",
-      "The Hidden Privacy Cost of New York’s Pied-à-Terre Tax"
+      "How Strong Are the Winds at Mamdani’s Back?",
+      "Is Zohran Mamdani’s Coalition Reshaping American Politics?",
+      "The Midterms Taught New York a Lesson About Character"
      ]
     },
     {
      "name": "The 2025 mayoral race",
      "n": 16,
-     "share": 23.2,
+     "share": 22.2,
      "examples": [
       "Money and Politics in New York City: A Frontline Perspective",
       "Two Mayoral Debates: Not Nearly Enough",
@@ -3665,7 +3660,7 @@
     {
      "name": "General / mixed",
      "n": 12,
-     "share": 17.4,
+     "share": 16.7,
      "examples": [
       "The Origins of ‘Lived Experience’",
       "2025: A Look Back",
@@ -3673,31 +3668,131 @@
      ]
     },
     {
+     "name": "Elections & how we vote",
+     "n": 9,
+     "share": 12.5,
+     "examples": [
+      "What the Election Demands of Us All",
+      "Will New York City Ever Get Open Primaries?",
+      "For Cities, Aggressive Partisan Gerrymandering Has a Silver Lining"
+     ]
+    },
+    {
      "name": "Trump & the city",
      "n": 9,
-     "share": 13.0,
+     "share": 12.5,
      "examples": [
       "Trump vs. Civil Society",
       "How Trump Twists the Uses of the National Guard"
      ]
     },
     {
-     "name": "Elections & how we vote",
-     "n": 8,
-     "share": 11.6,
-     "examples": [
-      "Will New York City Ever Get Open Primaries?",
-      "For Cities, Aggressive Partisan Gerrymandering Has a Silver Lining",
-      "A True Mandate for New York City"
-     ]
-    },
-    {
      "name": "The political landscape",
      "n": 6,
-     "share": 8.7,
+     "share": 8.3,
      "examples": [
       "Is Eric Adams Our Last Tabloid Mayor?",
       "New York’s Five Political Types"
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "Jails & incarceration",
+   "pieces": 70,
+   "classified_pct": 66,
+   "subtopics": [
+    {
+     "name": "Rikers & closure",
+     "n": 25,
+     "share": 35.7,
+     "examples": [
+      "Closing Rikers Is the (Relatively) Easy Part",
+      "What Rikers’ Receiver Should Do Now",
+      "Stanley Richards on the Past, Present and Future of Rikers Island"
+     ]
+    },
+    {
+     "name": "General / mixed",
+     "n": 24,
+     "share": 34.3,
+     "examples": [
+      "A Sweeping Critique of America's Justice System",
+      "The Unlikely Tool That Could Transform Second-Chance Hiring",
+      "The State of Crime in New York City: 2025 and Beyond"
+     ]
+    },
+    {
+     "name": "Receivership & oversight",
+     "n": 8,
+     "share": 11.4,
+     "examples": []
+    },
+    {
+     "name": "Deaths & conditions in custody",
+     "n": 6,
+     "share": 8.6,
+     "examples": []
+    },
+    {
+     "name": "Jail population & who is held",
+     "n": 6,
+     "share": 8.6,
+     "examples": []
+    },
+    {
+     "name": "Reentry & second chances",
+     "n": 1,
+     "share": 1.4,
+     "examples": [
+      "AI to Help Lift People Up"
+     ]
+    }
+   ]
+  },
+  {
+   "beat": "Technology",
+   "pieces": 65,
+   "classified_pct": 71,
+   "subtopics": [
+    {
+     "name": "AI & the city",
+     "n": 34,
+     "share": 52.3,
+     "examples": [
+      "AI and the City: A Data Story",
+      "Between Hype and Reality: What AI Can and Can’t Fix in City Hall",
+      "AI to Advance Criminal Justice Reform"
+     ]
+    },
+    {
+     "name": "General / mixed",
+     "n": 19,
+     "share": 29.2,
+     "examples": [
+      "New York’s Battery Fires Are an Emergency. The Mayor Should Act Like It.",
+      "Editor’s Note",
+      "Deliverance from Bureaucratic Purgatory?"
+     ]
+    },
+    {
+     "name": "Government technology",
+     "n": 9,
+     "share": 13.8,
+     "examples": [
+      "The Real Path to Better Government Technology",
+      "How Guadalajara Killed the Paper Permit",
+      "How the MTA Built Its New App In-House"
+     ]
+    },
+    {
+     "name": "Robotaxis & autonomous vehicles",
+     "n": 3,
+     "share": 4.6,
+     "examples": [
+      "How To Make Driverless Ride-Hail Work in New York",
+      "A Different Waymo Future Is Possible",
+      "Tokyo and London are Test-Driving Waymo. New York, Take Notes."
      ]
     }
    ]
@@ -3755,33 +3850,33 @@
   },
   {
    "beat": "Education & youth",
-   "pieces": 49,
-   "classified_pct": 65,
+   "pieces": 51,
+   "classified_pct": 63,
    "subtopics": [
     {
-     "name": "K-12 schools",
-     "n": 17,
-     "share": 34.7,
+     "name": "General / mixed",
+     "n": 19,
+     "share": 37.3,
      "examples": [
-      "There’s No Tenable Way To Integrate New York’s Schools from the Top Down",
-      "Make the Governor Responsible for New York’s Schools",
-      "Finding New Ideas for Campus Sexual Assault Prevention"
+      "Emily Oster on What Went Wrong With New York’s Reading Scores",
+      "AI to Help Students Learn and Teachers Teach",
+      "A Terrible Human Problem — With Some Technological Responses"
      ]
     },
     {
-     "name": "General / mixed",
+     "name": "K-12 schools",
      "n": 17,
-     "share": 34.7,
+     "share": 33.3,
      "examples": [
-      "A Terrible Human Problem — With Some Technological Responses",
-      "How Big a Problem Is Sexual Assault on Campus?",
-      "We Move What We Measure: Campus Safety Requires Reliable Data"
+      "Tough Truths About Integration and Education",
+      "There’s No Tenable Way To Integrate New York’s Schools from the Top Down",
+      "Make the Governor Responsible for New York’s Schools"
      ]
     },
     {
      "name": "Youth programs & summer jobs",
      "n": 10,
-     "share": 20.4,
+     "share": 19.6,
      "examples": [
       "Mamdani Is Hitting Many Milestones on Childcare. Except One.",
       "Economic Justice Starts With Young People",
@@ -3791,7 +3886,7 @@
     {
      "name": "Childcare & early childhood",
      "n": 4,
-     "share": 8.2,
+     "share": 7.8,
      "examples": [
       "6 Policy Reforms to Make Childcare Dollars Go Further for Families",
       "Mamdani’s Childcare Strategy Should Focus on Equity",
@@ -3808,23 +3903,23 @@
   },
   {
    "beat": "State, federal & beyond NYC",
-   "pieces": 40,
-   "classified_pct": 92,
+   "pieces": 41,
+   "classified_pct": 93,
    "subtopics": [
     {
      "name": "Washington & the feds",
-     "n": 15,
-     "share": 37.5,
+     "n": 16,
+     "share": 39.0,
      "examples": [
+      "City Limits",
       "Did Federal Local Fiscal Recovery Funding Drive America’s Postpandemic Homicide Decline?",
-      "How Unchecked Immigration Enforcement Risks Making U.S. Cities Less Safe",
-      "How ICE Puts the NYPD in an Impossible Position"
+      "How Unchecked Immigration Enforcement Risks Making U.S. Cities Less Safe"
      ]
     },
     {
      "name": "Albany & the state",
      "n": 14,
-     "share": 35.0,
+     "share": 34.1,
      "examples": [
       "Make the Governor Responsible for New York’s Schools",
       "How New Jersey Got a Head Start on AI",
@@ -3834,7 +3929,7 @@
     {
      "name": "Immigration & migrants",
      "n": 7,
-     "share": 17.5,
+     "share": 17.1,
      "examples": [
       "When ICE Comes to Town: The Role of Law, Local Police and Neighbors",
       "Cities Aren’t Putting Police Officers Where They’re Needed Most",
@@ -3844,7 +3939,7 @@
     {
      "name": "General / mixed",
      "n": 3,
-     "share": 7.5,
+     "share": 7.3,
      "examples": [
       "Borrow and Steal: The Art of Reinvention in Nantes",
       "How Guadalajara Killed the Paper Permit",
@@ -3854,7 +3949,7 @@
     {
      "name": "Other cities & the world",
      "n": 1,
-     "share": 2.5,
+     "share": 2.4,
      "examples": [
       "London’s Quest for Low-Traffic Neighborhoods"
      ]
@@ -3862,71 +3957,24 @@
    ]
   },
   {
-   "beat": "Technology",
-   "pieces": 39,
-   "classified_pct": 59,
-   "subtopics": [
-    {
-     "name": "General / mixed",
-     "n": 16,
-     "share": 41.0,
-     "examples": [
-      "Let’s Be Honest. LinkNYC Has Been a Failure.",
-      "A Terrible Human Problem — With Some Technological Responses",
-      "The Hidden Privacy Cost of New York’s Pied-à-Terre Tax"
-     ]
-    },
-    {
-     "name": "AI & the city",
-     "n": 11,
-     "share": 28.2,
-     "examples": [
-      "What a Better Public School AI Policy Would Look Like",
-      "How New Jersey Got a Head Start on AI",
-      "What AI Can Do for Cities"
-     ]
-    },
-    {
-     "name": "Government technology",
-     "n": 9,
-     "share": 23.1,
-     "examples": [
-      "The Real Path to Better Government Technology",
-      "How Guadalajara Killed the Paper Permit",
-      "How the MTA Built Its New App In-House"
-     ]
-    },
-    {
-     "name": "Robotaxis & autonomous vehicles",
-     "n": 3,
-     "share": 7.7,
-     "examples": [
-      "How To Make Driverless Ride-Hail Work in New York",
-      "A Different Waymo Future Is Possible",
-      "Tokyo and London are Test-Driving Waymo. New York, Take Notes."
-     ]
-    }
-   ]
-  },
-  {
    "beat": "Race, gender & inequality",
-   "pieces": 31,
+   "pieces": 34,
    "classified_pct": 100,
    "subtopics": [
     {
      "name": "Race & the city",
-     "n": 17,
-     "share": 54.8,
+     "n": 20,
+     "share": 58.8,
      "examples": [
-      "There’s No Tenable Way To Integrate New York’s Schools from the Top Down",
-      "Unpacking the Triggers",
-      "Percy Sutton, Eric Adams and the State of Black Political Power in New York"
+      "Nearness of Neighbors",
+      "Power and Identity in Mamdani's New York",
+      "Tough Truths About Integration and Education"
      ]
     },
     {
      "name": "Inequality & class",
      "n": 13,
-     "share": 41.9,
+     "share": 38.2,
      "examples": [
       "New York, for Better and Worse",
       "The Other Side of Affordability",
@@ -3936,7 +3984,7 @@
     {
      "name": "Gender & women",
      "n": 1,
-     "share": 3.2,
+     "share": 2.9,
      "examples": []
     }
    ]
