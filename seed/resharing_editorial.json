@@ -7,22 +7,26 @@
    "label": "Early January · the year opens at City Hall",
    "picks": [
     {
-     "slug": "new-york-city-deputy-mayors-on-how-things-really-get-done",
-     "title": "How Things Really Get Done"
+     "slug": "mamdani-2026-accomplishments",
+     "title": "One Year In, What Has Zohran Mamdani Accomplished?"
     }
    ],
-   "why": "Why now: January is when an administration's promises meet its first budget and its first crisis. Four people who have actually run the building saying what that feels like is the most useful thing Vital City can put in front of a new year.",
+   "why": "Why now: the calendar marks the first anniversary of Mamdani's inauguration, and Aaron Short's piece is the ledger for it: what the mayor has gotten done, and the big promises and problems still open. It is the one piece in the archive written for exactly this day.",
    "also": [
     {
-     "slug": "zohran-mamdanis-real-world-constraints",
-     "title": "Zohran Mamdani's Real-World Constraints"
+     "slug": "mamdani-nyc-2026-data",
+     "title": "Mamdani's New York, as of the Start of 2027, in 11 Charts"
+    },
+    {
+     "slug": "new-york-city-deputy-mayors-on-how-things-really-get-done",
+     "title": "How Things Really Get Done"
     },
     {
      "slug": "zohran-mamdanis-good-fortune",
      "title": "How Strong Are the Winds at Mamdani's Back?"
     }
    ],
-   "also_note": "Also: Zohran Mamdani's Real-World Constraints (13,075 views), on the limits of mayoral power, which every January tests. For the first-anniversary peg itself, Ross Barkan's How Strong Are the Winds at Mamdani's Back? argues the mayor's first year ran on luck that may not last.",
+   "also_note": "Also: the 11-chart companion on rent, pay, safety and city services in the first year, for a post that leads with numbers. How Things Really Get Done (3,273 views), four former deputy mayors on running the building, is the pick for this slot in a January without an anniversary. Ross Barkan's How Strong Are the Winds at Mamdani's Back? argues the first year ran on luck that may not last.",
    "match": {
     "window": [
      "01-01",
@@ -145,6 +149,10 @@
    "why": "Why now: the RGB vote is the one night a year when rent regulation is front-page news and the coverage is almost entirely two-sided shouting. A piece arguing that rents are simultaneously too high for tenants and too low to maintain buildings is the contrarian post of that week, every year.",
    "also": [
     {
+     "slug": "nyc-affordable-housing-building-maintenance",
+     "title": "New York Froze the Rent, and Now It Has to Save the Buildings"
+    },
+    {
      "slug": "when-government-built-homes-for-people",
      "title": "What Can We Learn from Social Housing?"
     },
@@ -153,7 +161,7 @@
      "title": "The Property Tax Cannot Stand"
     }
    ],
-   "also_note": "Also: What Can We Learn from Social Housing? (536 views) on Mitchell-Lama, and The Property Tax Cannot Stand (505 views).",
+   "also_note": "Also: New York Froze the Rent, and Now It Has to Save the Buildings, on the more than 900,000 New Yorkers in aging rent-stabilized buildings the freeze could push into decline. With a freeze in place it is the piece for the board's preliminary vote in May as much as the final one. What Can We Learn from Social Housing? (536 views) on Mitchell-Lama, and The Property Tax Cannot Stand (505 views).",
    "match": {
     "window": [
      "06-01",
@@ -906,6 +914,32 @@
     ]
    },
    "id": "moment-18"
+  },
+  {
+   "kind": "moment",
+   "label": "Mid-January and late April · the ten-year capital strategy",
+   "picks": [
+    {
+     "slug": "nyc-parks-construction-project-delays",
+     "title": "Seven Years to Build a Bathroom?"
+    }
+   ],
+   "why": "Why now: the ten-year capital strategy says what the city means to build over the next decade, and almost nobody reads it. Khaled Eltokhy's piece on why parks projects take years to finish is the reminder that a line in the plan is not a thing in the ground, and that the time between the two is where capital money goes wrong.",
+   "also": [],
+   "also_note": "",
+   "match": {
+    "window": [
+     "01-10",
+     "04-30"
+    ],
+    "strands": [],
+    "keywords": [
+     "ten-year capital strategy"
+    ],
+    "post_offset_days": 3,
+    "offset_reason": "The draft lands with the preliminary budget, which owns the day; the capital post works better once the budget coverage has passed."
+   },
+   "id": "moment-19"
   }
  ]
 }
